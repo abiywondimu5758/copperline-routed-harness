@@ -1,7 +1,9 @@
 {
-  "status": "awaiting-coordinator",
-  "approved": false,
-  "basis": null,
+  "status": "approved",
+  "approved": true,
+  "basis": "User explicitly confirmed in this chat that the coordinator approved both different local model authors counting as two providers and published API reference prices satisfying the 3x comparison.",
   "approvedPool": "local Ollama; Qwen3.8 27B + GPT-OSS 20B",
-  "paidSpendLimitUsd": 0
+  "paidSpendLimitUsd": 0,
+  "approvalSource": "User report of coordinator confirmation, 2026-12-11; direct coordinator message not independently captured.",
+  "executionAuthorization": "User explicitly requested A, B and Best on all five heldout tasks, with zero API spend and unload before loading another model."
 }
