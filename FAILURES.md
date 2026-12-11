@@ -1,0 +1,11 @@
+# Failures and prediction scoring
+
+No official held-out task has started. The frozen pre-run predictions are P1=0.05, P2=0.15 and P3=0.02. Outcomes and Brier score are **unscored**, with coverage 0/3. The authored development smokes and deliberately injected missing-file errors predate this prediction window and are not prediction hits.
+
+## Development/integration issues retained as evidence
+
+- Earlier Harbor setup failures and unsupported Docker Desktop dynamic egress controls remain in reports/harbor-smoke and KNOWN_GAPS.md. Offline fixtures use explicit static network_mode:none; this does not prove official task network policies will work on this host.
+- Initial A/B/Best adapter validation rejected undeclared custom option fields. The adapter now supplies a PiOptions-derived schema. This was an authored fixture setup error, not a held-out or provider failure. The launch records are retained; no real inference was involved.
+- The privacy scrub initially also changed a synthetic address expectation and placeholder test port. The unit case was corrected to use generated synthetic addresses and a generic fixture port, with no private server value retained.
+
+The official runner stores first-attempt raw Harbor exceptions, verifier outcomes, native request failures and usage receipts. It stops on missing accounting, verifier or cleanup evidence instead of silently retrying. Every task_started record is retained, and resume does not re-run an already started pair. Pending or ambiguous prediction outcomes stay unknown. Review causal evidence before assigning an occurrence to P1/P2/P3; a generic 401 or 429 alone is insufficient. Compute the mean of (p-y)^2 only for fully resolved outcomes, report coverage, and do not claim a complete three-event score until the evaluation window is complete.

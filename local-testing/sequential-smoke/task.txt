@@ -1,0 +1,10 @@
+This is a tiny authored DEVELOPMENT smoke test, not a held-out evaluation. Work only in docs/.
+
+You must use Copperline's actual subtask tools to do this:
+1. Read docs/router-utils.js using the read tool.
+2. Call copperline_subtask exactly once with id "repair-utils", objective "Fix docs/router-utils.js so summarizeStatuses counts HTTP 200-299 as success, 400-499 as clientError, and 500-599 as serverError, ignoring all other values, including strings, floats, null, and missing statuses. Preserve the export and do not mutate the input.", allowedPaths ["docs"], context "The file docs/router-utils.js is supplied in the child workspace. Return a scoped code edit. This is a development fixture. No parent history is supplied.", acceptance ["Correct boundary counts", "Invalid/noninteger statuses ignored", "No input mutation"], budgetUsd 0, timeoutMs 150000.
+3. If the child returns proposal_ready, use copperline_apply_subtask with that recorded id. Do not replace this step with your own edit. If the child fails, report that failure honestly and stop.
+4. Read the resulting docs/router-utils.js to check the edit.
+5. Finish with a short summary of the change. Say that independent acceptance tests have not been run by you.
+
+Use read, copperline_subtask and copperline_apply_subtask. Do not use bash or external services. The child can use only read/edit/write tools. Keep this small. The current run is deliberately pinned to one model; do not request another model or change routing policy.

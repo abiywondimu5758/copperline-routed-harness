@@ -1,0 +1,7 @@
+{
+  "status": "awaiting-coordinator",
+  "approved": false,
+  "basis": null,
+  "approvedPool": "local Ollama; Qwen3.8 27B + GPT-OSS 20B",
+  "paidSpendLimitUsd": 0
+}

@@ -1,0 +1,11 @@
+{
+  "piPackage": "@earendil-works/pi-coding-agent",
+  "piVersion": "1.8.0",
+  "piImageSha256": "be14e736179c3ce49d7aff108862f1c80a85712cc9155d517cc04d0184500c8f",
+  "harborVersion": "0.28.0",
+  "harborWheelSha256": "5b31e27e83a6cb793b3c38bd30f5e159bc9abc3c547e96fe7d65b66fa2432512",
+  "pythonVersion": "3.13.18",
+  "adapter": "copperline_harbor.adapter:CopperlineFixturePi",
+  "upstreamAdapter": "harbor.agents.installed.pi.Pi",
+  "evaluation": "authored integration fixtures only; no heldout inference"
+}

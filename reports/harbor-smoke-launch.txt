@@ -1,0 +1,198 @@
+LiteLLM could not resolve model 'offline/frontier'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+{
+  "schema_version": 2,
+  "job_name": "copperline-smoke-20261211-132041",
+  "jobs_dir": "<PROJECT_ROOT>/reports/harbor-smoke",
+  "n_samples": 1,
+  "install_only": false,
+  "skip_credential_checks": true,
+  "timeout_multiplier": 1.0,
+  "agent_timeout_multiplier": null,
+  "verifier_timeout_multiplier": null,
+  "agent_setup_timeout_multiplier": null,
+  "environment_build_timeout_multiplier": null,
+  "debug": false,
+  "n_concurrent_trials": 1,
+  "quiet": false,
+  "retry": {
+    "max_retries": 0,
+    "include_exceptions": null,
+    "exclude_exceptions": [
+      "APIResponseValidationError",
+      "AgentAuthenticationError",
+      "AgentSafetyRefusalError",
+      "AgentTimeoutError",
+      "AgentVersionTooOldError",
+      "ApiProviderResourceNotFoundError",
+      "AuthenticationError",
+      "BadRequestError",
+      "BudgetExceededError",
+      "CancelledError",
+      "ContentPolicyViolationError",
+      "ContextLengthExceededError",
+      "ContextWindowExceededError",
+      "DspyImportError",
+      "MissingExtraError",
+      "ModelNotFoundError",
+      "NonZeroAgentExitCodeError",
+      "NotFoundError",
+      "OutputLengthExceededError",
+      "OutputTokenExceededError",
+      "PermissionDeniedError",
+      "RegradeError",
+      "RewardFileEmptyError",
+      "RewardFileNotFoundError",
+      "ServiceOperationsUnsupportedError",
+      "UnprocessableEntityError",
+      "UnsupportedModelParametersError",
+      "UnsupportedParamsError",
+      "VercelScopeError",
+      "VerifierOutputParseError",
+      "VerifierTimeoutError"
+    ],
+    "wait_multiplier": 1.0,
+    "min_wait_sec": 1.0,
+    "max_wait_sec": 60.0
+  },
+  "override_error_policy": {},
+  "environment": {
+    "type": "docker",
+    "import_path": null,
+    "force_build": false,
+    "delete": true,
+    "stream": false,
+    "record": false,
+    "cpu_enforcement_policy": "auto",
+    "memory_enforcement_policy": "auto",
+    "override_cpus": null,
+    "override_memory_mb": null,
+    "override_storage_mb": null,
+    "override_gpus": null,
+    "override_tpu": null,
+    "mounts": null,
+    "extra_docker_compose": [
+      "<PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml"
+    ],
+    "kwargs": {},
+    "extra_allowed_hosts": []
+  },
+  "verifier": {
+    "override_timeout_sec": null,
+    "max_timeout_sec": null,
+    "disable": false
+  },
+  "metrics": [],
+  "agents": [
+    {
+      "name": null,
+      "import_path": "copperline_harbor.adapter:CopperlineFixturePi",
+      "model_name": "offline/frontier",
+      "base_url": null,
+      "model_api_key_name": null,
+      "model_api_format": null,
+      "skip_model_parsing": false,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "version": "1.8.0",
+        "skip_install": true
+      },
+      "mcp_servers": []
+    }
+  ],
+  "user_agent": null,
+  "datasets": [],
+  "tasks": [
+    {
+      "path": "<PROJECT_ROOT>/harbor/smoke-task",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    }
+  ],
+  "artifacts": [],
+  "extra_instruction_paths": [],
+  "extra_instructions": [],
+  "source_jobs": []
+}
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:15 0:00:00{
+  "status": "passed",
+  "kind": "actual Harbor local-fixture integration; not heldout results",
+  "harborVersion": "0.28.0",
+  "piVersion": "1.8.0",
+  "adapter": "copperline_harbor.adapter:CopperlineFixturePi (subclasses upstream Pi)",
+  "job": "reports/harbor-smoke/copperline-smoke-20261211-132041",
+  "verifierReward": 1,
+  "network": "Docker static network_mode:none; active addresses/routes checked",
+  "actualSpendUsd": 0,
+  "realInference": false,
+  "sourceSha256": {
+    "src/subtask-executor.js": "31b238aa86e88a7a5c62862db5f57cd4e984317be8cb9a6a9d4961c1d4a89f80",
+    "src/guarded-router.mjs": "5766da6438c4ab857ca42626707fa9f78a6a0c990679145d6a47f75c6167256e",
+    "src/ollama-gateway.mjs": "9d14f2141dadac27ae5406965d314a4492889fde922b08447535f4d84e2a1716",
+    "src/safeguards.mjs": "306a35d5c71793143774261e8ae91386fe969f7a7ab6b4856d5abe4ebcd66938",
+    "src/subtask-spec.js": "037a0f9204a413cacf35c23083a5e0600f5a4fff7a9c5436311362f1962464b2",
+    "src/router.js": "66d16a2240c00851fc6a428ba41e50a0c283f10a976657030591034d87eb266f",
+    "src/recovery.mjs": "7a4486b114f453fa6a0ba4ddde37311e7b14ff5911c7fd9432abb6e131787938",
+    "src/child-guard.js": "c8c2207980df73ee5e65f02407e70bf7990293aa4443a02f85fc0985351ef1b9",
+    "src/ollama-connection.js": "9c74b41b0b7a850f0aa8fb7b9887fe969c4c27248668da861fdf5237c08fe979",
+    "src/fixture-connection.js": "8e8be3c9e368e898c3127616628bcde320887dd65c57119263ce8a7537c5cbd1",
+    "src/scope.js": "4a4b90882a8fd074385578763283dabbe809773709d245b07eb6910a66af21cb",
+    "src/extension.js": "10fe47a01edb2a39b9070d333aee518233d4c3b6649459a8cb47bcbbd02d45cb"
+  },
+  "extensionLoaded": true,
+  "parentAndChildUsageReconciled": true,
+  "rootReceipt": {
+    "kind": "task_receipt",
+    "task": 1,
+    "modelMix": {
+      "economy": 3,
+      "frontier": 3
+    },
+    "childReceipts": [
+      {
+        "kind": "task_receipt",
+        "task": 1,
+        "modelMix": {
+          "economy": 3
+        },
+        "childReceipts": [],
+        "outputTokens": 30,
+        "inputTokens": 300,
+        "cacheReadTokens": 0,
+        "observedCostEstimateSubtotalUsd": 0,
+        "accountingComplete": true,
+        "haltReason": null,
+        "cacheHitRate": 0,
+        "pinnedNextCallCounterfactualEstimateUsd": 0,
+        "cacheAccounting": "Observed fixture usage",
+        "priceBasis": "Configured reference prices",
+        "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+        "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+      }
+    ],
+    "outputTokens": 60,
+    "inputTokens": 600,
+    "cacheReadTokens": 0,
+    "observedCostEstimateSubtotalUsd": 0,
+    "accountingComplete": true,
+    "haltReason": null,
+    "cacheHitRate": 0,
+    "pinnedNextCallCounterfactualEstimateUsd": 0,
+    "cacheAccounting": "Observed fixture usage",
+    "priceBasis": "Configured reference prices",
+    "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+    "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+  }
+}

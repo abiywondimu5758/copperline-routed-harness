@@ -1,0 +1,168 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a263f8-77d3-7797-a4d0-e579831c0bd8",
+  "agent": {
+    "name": "copperline-fixture-pi",
+    "version": "1.8.0",
+    "model_name": "offline/frontier"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T07:19:17.819Z",
+      "source": "user",
+      "message": "Local integration fixture, not a SWE-rebench or held-out evaluation task.\nUse the registered scoped child tool to write docs/answer.txt with \"child verified\", then apply the validated proposal. The fixture provider scripts this sequence so the test measures integration and isolation, not language-model task quality.",
+      "extra": {
+        "pi_event_id": "2d409d73",
+        "pi_parent_id": "d904c3df"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T07:19:17.921Z",
+      "source": "agent",
+      "model_name": "offline/frontier",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "parent-t1",
+          "function_name": "copperline_subtask",
+          "arguments": {
+            "id": "doc-child",
+            "objective": "Write docs/answer.txt with child verified",
+            "allowedPaths": [
+              "docs"
+            ],
+            "context": "The required text is child verified.",
+            "acceptance": [
+              "docs/answer.txt contains child verified"
+            ],
+            "budgetUsd": 0.2,
+            "timeoutMs": 15000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "parent-t1",
+            "content": "{\"id\":\"doc-child\",\"status\":\"proposal_ready\",\"exitCode\":0,\"timedOut\":false,\"outputLimitExceeded\":false,\"wallMs\":523,\"taskAccepted\":false,\"acceptanceChecksRun\":false,\"estimatedCostUsd\":0,\"accountingComplete\":true,\"changes\":[{\"path\":\"docs/answer.txt\",\"beforeSha256\":null,\"afterSha256\":\"49d5c558d1aa23af4d2f306dca8191304fb8d7edbfd65b1a1da66ac8ad0f9412\",\"contentBase64\":\"Y2hpbGQgdmVyaWZpZWQK\"}],\"output\":\"Fixture completed; independent verifier must check the file.\",\"failure\":null}",
+            "extra": {
+              "tool_name": "copperline_subtask",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1cded01f",
+        "pi_parent_id": "2d409d73",
+        "provider": "offline",
+        "api": "openai-completions",
+        "response_id": "parent-1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T07:19:18.496Z",
+      "source": "agent",
+      "model_name": "offline/frontier",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "parent-t2",
+          "function_name": "copperline_apply_subtask",
+          "arguments": {
+            "id": "doc-child"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "parent-t2",
+            "content": "{\"changed\":[\"docs/answer.txt\"],\"acceptanceChecksRun\":false}",
+            "extra": {
+              "tool_name": "copperline_apply_subtask",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "59f6e67e",
+        "pi_parent_id": "65af8881",
+        "provider": "offline",
+        "api": "openai-completions",
+        "response_id": "parent-2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T07:19:18.505Z",
+      "source": "agent",
+      "model_name": "offline/frontier",
+      "message": "Fixture completed; independent verifier must check the file.",
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "90ece304",
+        "pi_parent_id": "3eb6f369",
+        "provider": "offline",
+        "api": "openai-completions",
+        "response_id": "parent-3",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "stop"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 300,
+    "total_completion_tokens": 30,
+    "total_cached_tokens": 0,
+    "total_steps": 4,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 330
+    }
+  }
+}

@@ -1,0 +1,16 @@
+schema_version = "1.4"
+[metadata]
+author_name = "Copperline local integration fixture"
+difficulty = "easy"
+category = "integration-smoke"
+[agent]
+timeout_sec = 90
+[verifier]
+timeout_sec = 30
+[environment]
+docker_image = "copperline-harbor-smoke:1.8.0"
+# Network isolation is enforced by the task compose network_mode:none.
+# Harbor dynamic egress policy is unavailable on this Docker Desktop kernel.
+workdir = "/app"
+cpus = 1
+memory_mb = 1024

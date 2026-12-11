@@ -1,0 +1,808 @@
+{
+  "status": "passed",
+  "realInference": false,
+  "network": "Docker --network none; scripted native Ollama fixture",
+  "cashSpendUsd": 0,
+  "piVersion": "1.8.0",
+  "checks": [
+    "actual Pi parent and fresh-context child use local transport",
+    "both exact model IDs selected",
+    "native tool history translated and tool calls applied",
+    "scope proposal independently verified",
+    "parent history excluded from child",
+    "per-caller token receipts remain isolated",
+    "unknown cache split yields null hit rate",
+    "zero local cash cost kept distinct from hardware cost"
+  ],
+  "calls": [
+    {
+      "who": "parent",
+      "n": 1,
+      "model": "qwen3.8:27b",
+      "context": 16384,
+      "parentHistoryLeaked": false
+    },
+    {
+      "who": "child",
+      "n": 1,
+      "model": "gpt-oss:20b",
+      "context": 16384,
+      "parentHistoryLeaked": false
+    },
+    {
+      "who": "child",
+      "n": 2,
+      "model": "gpt-oss:20b",
+      "context": 16384,
+      "parentHistoryLeaked": false
+    },
+    {
+      "who": "parent",
+      "n": 2,
+      "model": "qwen3.8:27b",
+      "context": 16384,
+      "parentHistoryLeaked": false
+    },
+    {
+      "who": "parent",
+      "n": 3,
+      "model": "qwen3.8:27b",
+      "context": 16384,
+      "parentHistoryLeaked": false
+    }
+  ],
+  "trace": [
+    {
+      "kind": "extension_loaded",
+      "piVersion": "1.8.0",
+      "execution": "ollama-local",
+      "policyVersion": "ollama-local-dev-1"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 1,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      }
+    },
+    {
+      "kind": "subtask_dispatch",
+      "id": "local-child",
+      "engine": "signals",
+      "engineInput": {
+        "scope": "ordinary",
+        "cleanTurns": 0,
+        "freshContext": true
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "rule": "fresh_context_engine_advice",
+      "model": "economy",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 250,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 250,
+        "outputTokens": 2048
+      },
+      "prefixEstimateMethod": "spec and copied-file bytes/3; Pi tools/system overhead not exact",
+      "cacheState": "fresh context, no inherited warm prefix"
+    },
+    {
+      "kind": "subtask_start",
+      "id": "local-child",
+      "spec": {
+        "id": "local-child",
+        "objective": "Write docs/answer.txt",
+        "allowedPaths": [
+          "docs"
+        ],
+        "context": "Write the text local child verified followed by a newline.",
+        "acceptance": [
+          "File content verified externally"
+        ],
+        "budgetUsd": 0,
+        "timeoutMs": 15000
+      },
+      "historyIncluded": false,
+      "budgetReservationUsd": 0,
+      "contextMethod": "written spec + scoped file snapshot + Pi own system/tools",
+      "paidSpendLimitUsd": 0
+    },
+    {
+      "kind": "extension_loaded",
+      "piVersion": "1.8.0",
+      "execution": "ollama-local",
+      "policyVersion": "ollama-local-dev-1",
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 1,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "id": 1,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796990834852,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 0,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "economy",
+      "model": "economy",
+      "effort": "low",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": null,
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "ollama-2"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": false,
+      "inputPartitionBasis": "all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown",
+      "latencyMs": 57,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision",
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 2,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 2048
+      },
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "id": 2,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796990834911,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 120,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 1
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "economy",
+      "model": "economy",
+      "effort": "low",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "stop",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "ollama-3"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": false,
+      "inputPartitionBasis": "all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown",
+      "latencyMs": 7,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision",
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "task_receipt",
+      "task": 1,
+      "modelMix": {
+        "economy": 2
+      },
+      "childReceipts": [],
+      "outputTokens": 20,
+      "inputTokens": 200,
+      "cacheReadTokens": 0,
+      "observedCostEstimateSubtotalUsd": 0,
+      "accountingComplete": true,
+      "haltReason": null,
+      "cacheHitRate": null,
+      "pinnedNextCallCounterfactualEstimateUsd": 0,
+      "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+      "priceBasis": "Zero local API charge; hardware/electricity not measured",
+      "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+      "taskOutcome": "agent_loop_ended; acceptance tests must establish success",
+      "childId": "local-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "subtask_end",
+      "id": "local-child",
+      "status": "proposal_ready",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputLimitExceeded": false,
+      "wallMs": 451,
+      "taskAccepted": false,
+      "acceptanceChecksRun": false,
+      "receipt": {
+        "kind": "task_receipt",
+        "task": 1,
+        "modelMix": {
+          "economy": 2
+        },
+        "childReceipts": [],
+        "outputTokens": 20,
+        "inputTokens": 200,
+        "cacheReadTokens": 0,
+        "observedCostEstimateSubtotalUsd": 0,
+        "accountingComplete": true,
+        "haltReason": null,
+        "cacheHitRate": null,
+        "pinnedNextCallCounterfactualEstimateUsd": 0,
+        "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+        "priceBasis": "Zero local API charge; hardware/electricity not measured",
+        "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+        "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+      },
+      "estimatedCostUsd": 0,
+      "accountingComplete": true,
+      "changes": [
+        {
+          "path": "docs/answer.txt",
+          "beforeSha256": null,
+          "afterSha256": "a40090aa4b8b963cee2a841e287c67adc697ecc97315b84c37ac728ea9f78496",
+          "contentBase64": "bG9jYWwgY2hpbGQgdmVyaWZpZWQK"
+        }
+      ],
+      "output": "Completed fixture. Semantic correctness requires independent checks.",
+      "failure": null
+    },
+    {
+      "id": 1,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796990834459,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 0,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": null,
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "ollama-1"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": false,
+      "inputPartitionBasis": "all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown",
+      "latencyMs": 512,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 2,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 395,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 395,
+        "outputTokens": 2048
+      }
+    },
+    {
+      "kind": "subtask_applied",
+      "id": "local-child",
+      "changed": [
+        "docs/answer.txt"
+      ],
+      "taskAccepted": false
+    },
+    {
+      "id": 2,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796990834973,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 395,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 1,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 395,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 395,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 395,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "ollama-4"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": false,
+      "inputPartitionBasis": "all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown",
+      "latencyMs": 8,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 3,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 2048
+      }
+    },
+    {
+      "id": 3,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796990834981,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 125,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 1
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "stop",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "ollama-5"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": false,
+      "inputPartitionBasis": "all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown",
+      "latencyMs": 6,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "task_receipt",
+      "task": 1,
+      "modelMix": {
+        "economy": 2,
+        "frontier": 3
+      },
+      "childReceipts": [
+        {
+          "kind": "task_receipt",
+          "task": 1,
+          "modelMix": {
+            "economy": 2
+          },
+          "childReceipts": [],
+          "outputTokens": 20,
+          "inputTokens": 200,
+          "cacheReadTokens": 0,
+          "observedCostEstimateSubtotalUsd": 0,
+          "accountingComplete": true,
+          "haltReason": null,
+          "cacheHitRate": null,
+          "pinnedNextCallCounterfactualEstimateUsd": 0,
+          "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+          "priceBasis": "Zero local API charge; hardware/electricity not measured",
+          "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+          "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+        }
+      ],
+      "outputTokens": 50,
+      "inputTokens": 500,
+      "cacheReadTokens": 0,
+      "observedCostEstimateSubtotalUsd": 0,
+      "accountingComplete": true,
+      "haltReason": null,
+      "cacheHitRate": null,
+      "pinnedNextCallCounterfactualEstimateUsd": 0,
+      "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+      "priceBasis": "Zero local API charge; hardware/electricity not measured",
+      "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+      "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+    }
+  ]
+}

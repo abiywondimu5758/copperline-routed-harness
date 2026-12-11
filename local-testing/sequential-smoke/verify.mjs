@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const {summarizeStatuses:f}=await import(pathToFileURL(process.argv[2]));
+const checks=[];
+const check=(name,fn)=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:String(error)});}};
+check('empty',()=>assert.deepEqual(f([]),{success:0,clientError:0,serverError:0}));
+check('boundaries',()=>assert.deepEqual(f([199,200,299,300,399,400,499,500,599,600].map(status=>({status}))),{success:2,clientError:2,serverError:2}));
+check('invalid values',()=>assert.deepEqual(f([null,{},undefined,{status:'200'},{status:200.5},{status:NaN},{status:Infinity},{status:false}]),{success:0,clientError:0,serverError:0}));
+check('mixed repetition',()=>assert.deepEqual(f([{status:201},{status:201},{status:404},{status:503}]),{success:2,clientError:1,serverError:1}));
+check('input not mutated',()=>{const records=Object.freeze([Object.freeze({status:200}),Object.freeze({status:500})]);assert.deepEqual(f(records),{success:1,clientError:0,serverError:1});});
+console.log(JSON.stringify({status:checks.every(c=>c.passed)?'passed':'failed',checks},null,2));process.exitCode=checks.every(c=>c.passed)?0:1;

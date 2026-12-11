@@ -1,0 +1,3 @@
+{"id":"job-2","caller":"child-doc-child","status":"delivered","httpStatus":200,"category":"success","receipt":{"status":"complete","uncachedInputTokens":100,"cacheReadTokens":0,"outputTokens":10,"estimatedCostMicroUsd":0,"allowSavingsClaim":true}}
+{"id":"job-3","caller":"child-doc-child","status":"delivered","httpStatus":200,"category":"success","receipt":{"status":"complete","uncachedInputTokens":100,"cacheReadTokens":0,"outputTokens":10,"estimatedCostMicroUsd":0,"allowSavingsClaim":true}}
+{"id":"job-4","caller":"child-doc-child","status":"delivered","httpStatus":200,"category":"success","receipt":{"status":"complete","uncachedInputTokens":100,"cacheReadTokens":0,"outputTokens":10,"estimatedCostMicroUsd":0,"allowSavingsClaim":true}}

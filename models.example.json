@@ -1,0 +1,7 @@
+{
+  "status": "illustrative prices and model identifiers; replace and verify before live use",
+  "models": {
+    "frontier": {"provider": "anthropic", "id": "REPLACE_WITH_AVAILABLE_MODEL", "tier": 2, "efforts": ["off", "low", "medium", "high"], "input": 3, "cacheRead": 0.3, "cacheWrite": 3.75, "output": 15, "cacheTtlMs": 300000, "cacheMinTokens": 1024},
+    "economy": {"provider": "openai", "id": "REPLACE_WITH_AVAILABLE_MODEL", "tier": 1, "efforts": ["off"], "input": 0.4, "cacheRead": 0.1, "cacheWrite": 0.4, "output": 1.6, "cacheTtlMs": 300000, "cacheMinTokens": 1024}
+  }
+}

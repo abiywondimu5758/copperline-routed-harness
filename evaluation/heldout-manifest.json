@@ -26,14 +26,15 @@
   "plannedTaskConfigurationPairs": 15,
   "tasksRun": 0,
   "problemDetailsOpened": false,
-  "predictionsCommitted": false,
+  "predictionsCommitted": true,
   "heldoutExecutionEnabled": false,
   "pendingGates": [
-    "Finish actual general Harbor evaluation adapter and A/B/Best runner",
     "Resolve local-model two-provider and nominal-price eligibility with coordinator",
     "Freeze policy and models before heldout evaluation",
-    "Create and commit PREDICTIONS.md with actual git history evidence before first heldout run",
     "Receive user authorization to start the official evaluation"
   ],
-  "idListSha256": "bd666cabdeb23998b367732b0c1e0f9835ef9d5c2f5b15d7c427036f3a0d97f0"
+  "idListSha256": "bd666cabdeb23998b367732b0c1e0f9835ef9d5c2f5b15d7c427036f3a0d97f0",
+  "predictionCommit": "5cbb4188048f3f23b94daee1fede6ddcfc86c3f6",
+  "runnerImplemented": true,
+  "runnerOfflineFixtureVerified": true
 }

@@ -1,0 +1,276 @@
+{
+  "requests": [
+    {
+      "id": "job-1",
+      "caller": "parent",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "0c77dcebca5e25a21f9a630cd86bd5a101a84562043d3b1bccad1b24480ce164"
+    },
+    {
+      "id": "job-2",
+      "caller": "child-doc-child",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "e1ad2977411f826e4957c5dc5381d29486b88de8dbb6b9e5dd880b0f4eb73f67"
+    },
+    {
+      "id": "job-3",
+      "caller": "child-doc-child",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "0622d75824f304178a2c13e651e545a55de604878b165c02576a098b6560dab8"
+    },
+    {
+      "id": "job-4",
+      "caller": "child-doc-child",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "0785b245fc811ae4e5ce3a65da81dc53775dc7af9c67e5e15ec3fe42bcd99fa8"
+    },
+    {
+      "id": "job-5",
+      "caller": "parent",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "ce23480d2f774b8355eff5a5b127beb5adecd1651280a59645eae6dc24319a08"
+    },
+    {
+      "id": "job-6",
+      "caller": "parent",
+      "status": "delivered",
+      "deliveries": 1,
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "bodySha256": "592efdb08fff9ccec9648c60779ac75112c56d09e9a5cf3448f544b13e2fc748"
+    }
+  ],
+  "events": [
+    {
+      "kind": "retained",
+      "id": "job-1",
+      "caller": "parent",
+      "bodySha256": "0c77dcebca5e25a21f9a630cd86bd5a101a84562043d3b1bccad1b24480ce164",
+      "sequence": 1
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-1",
+      "caller": "parent",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 2
+    },
+    {
+      "kind": "delivery",
+      "id": "job-1",
+      "caller": "parent",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 3
+    },
+    {
+      "kind": "retained",
+      "id": "job-2",
+      "caller": "child-doc-child",
+      "bodySha256": "e1ad2977411f826e4957c5dc5381d29486b88de8dbb6b9e5dd880b0f4eb73f67",
+      "sequence": 4
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-2",
+      "caller": "child-doc-child",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 5
+    },
+    {
+      "kind": "delivery",
+      "id": "job-2",
+      "caller": "child-doc-child",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 6
+    },
+    {
+      "kind": "retained",
+      "id": "job-3",
+      "caller": "child-doc-child",
+      "bodySha256": "0622d75824f304178a2c13e651e545a55de604878b165c02576a098b6560dab8",
+      "sequence": 7
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-3",
+      "caller": "child-doc-child",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 8
+    },
+    {
+      "kind": "delivery",
+      "id": "job-3",
+      "caller": "child-doc-child",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 9
+    },
+    {
+      "kind": "retained",
+      "id": "job-4",
+      "caller": "child-doc-child",
+      "bodySha256": "0785b245fc811ae4e5ce3a65da81dc53775dc7af9c67e5e15ec3fe42bcd99fa8",
+      "sequence": 10
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-4",
+      "caller": "child-doc-child",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 11
+    },
+    {
+      "kind": "delivery",
+      "id": "job-4",
+      "caller": "child-doc-child",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 12
+    },
+    {
+      "kind": "retained",
+      "id": "job-5",
+      "caller": "parent",
+      "bodySha256": "ce23480d2f774b8355eff5a5b127beb5adecd1651280a59645eae6dc24319a08",
+      "sequence": 13
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-5",
+      "caller": "parent",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 14
+    },
+    {
+      "kind": "delivery",
+      "id": "job-5",
+      "caller": "parent",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 15
+    },
+    {
+      "kind": "retained",
+      "id": "job-6",
+      "caller": "parent",
+      "bodySha256": "592efdb08fff9ccec9648c60779ac75112c56d09e9a5cf3448f544b13e2fc748",
+      "sequence": 16
+    },
+    {
+      "kind": "dispatch",
+      "id": "job-6",
+      "caller": "parent",
+      "credentialAlias": "v1",
+      "account": "shared-local-account",
+      "sequence": 17
+    },
+    {
+      "kind": "delivery",
+      "id": "job-6",
+      "caller": "parent",
+      "receipt": {
+        "status": "complete",
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "outputTokens": 10,
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": true
+      },
+      "sequence": 18
+    }
+  ],
+  "limits": [
+    "Single coordinator process; no cross-host distributed coordination",
+    "In-memory retained bodies; crash/restart durability not implemented",
+    "Fixed accelerated test windows, not real provider token-bucket parity",
+    "Gateway receipts are reference estimates, not vendor billing"
+  ]
+}

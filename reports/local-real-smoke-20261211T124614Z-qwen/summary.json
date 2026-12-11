@@ -1,0 +1,99 @@
+{
+  "purpose": "authored development smoke; not official heldout",
+  "model": "qwen3.8:27b",
+  "status": "passed",
+  "checks": {
+    "independentCodeTests": true,
+    "piExitedSuccessfully": true,
+    "singleModelOnly": true,
+    "subtaskProposal": true,
+    "subtaskApplied": true,
+    "parentAndChildReceipts": true,
+    "routingPinned": true,
+    "accountingComplete": true,
+    "modelUnloadedBeforeNextRun": true
+  },
+  "apiCashSpendUsd": 0,
+  "hardwareElectricityCost": "not measured",
+  "heldoutTasks": 0,
+  "runtimeError": null,
+  "piExitCode": 0,
+  "wallSecondsIncludingUnload": 59.535783459,
+  "deliveredCalls": 9,
+  "failedCalls": 0,
+  "parentCalls": 5,
+  "childCalls": 4,
+  "inputTokens": 19601,
+  "outputTokens": 1074,
+  "medianCallWallSeconds": 3.919,
+  "medianNativeGenerationTokensPerSecond": 66.40449189496285,
+  "loadSeconds": 11.255676732,
+  "cacheHitRate": null,
+  "switches": 0,
+  "parentReceipt": {
+    "kind": "task_receipt",
+    "task": 1,
+    "modelMix": {
+      "frontier": 9
+    },
+    "childReceipts": [
+      {
+        "kind": "task_receipt",
+        "task": 1,
+        "modelMix": {
+          "frontier": 4
+        },
+        "childReceipts": [],
+        "outputTokens": 531,
+        "inputTokens": 7691,
+        "cacheReadTokens": 5448,
+        "observedCostEstimateSubtotalUsd": 0,
+        "accountingComplete": true,
+        "haltReason": null,
+        "cacheHitRate": null,
+        "pinnedNextCallCounterfactualEstimateUsd": 0,
+        "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+        "priceBasis": "Zero local API charge; hardware/electricity not measured",
+        "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+        "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+      }
+    ],
+    "outputTokens": 1074,
+    "inputTokens": 19601,
+    "cacheReadTokens": 14297,
+    "observedCostEstimateSubtotalUsd": 0,
+    "accountingComplete": true,
+    "haltReason": null,
+    "cacheHitRate": null,
+    "pinnedNextCallCounterfactualEstimateUsd": 0,
+    "cacheAccounting": "Native cache split may be unavailable; no cache-hit-rate or savings claim",
+    "priceBasis": "Zero local API charge; hardware/electricity not measured",
+    "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+    "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+  },
+  "evidenceDirectory": "<PROJECT_ROOT>/reports/local-real-smoke-20261211T124614Z-qwen",
+  "successfulParentToolCalls": [
+    "read",
+    "copperline_subtask",
+    "copperline_apply_subtask",
+    "read"
+  ],
+  "parentToolErrors": 0,
+  "medianPiTurnSeconds": 5.308,
+  "ollamaReportedResidentGpuBytes": 31472064912,
+  "ollamaReportedResidentBytes": 31472064912,
+  "sourceSha256": {
+    "src/child-guard.js": "c8c2207980df73ee5e65f02407e70bf7990293aa4443a02f85fc0985351ef1b9",
+    "src/extension.js": "d643290ac6c6d3f85d47eee1ac2f31c856cf52c4fc511aed84a78dda56fcac83",
+    "src/fixture-connection.js": "8e8be3c9e368e898c3127616628bcde320887dd65c57119263ce8a7537c5cbd1",
+    "src/guarded-router.mjs": "5766da6438c4ab857ca42626707fa9f78a6a0c990679145d6a47f75c6167256e",
+    "src/ollama-connection.js": "9c74b41b0b7a850f0aa8fb7b9887fe969c4c27248668da861fdf5237c08fe979",
+    "src/ollama-gateway.mjs": "bbc4e85c8c9f4ab50f4cca0d5c6661438f972d43486799bf4086e7d22df569eb",
+    "src/recovery.mjs": "7a4486b114f453fa6a0ba4ddde37311e7b14ff5911c7fd9432abb6e131787938",
+    "src/router.js": "66d16a2240c00851fc6a428ba41e50a0c283f10a976657030591034d87eb266f",
+    "src/safeguards.mjs": "306a35d5c71793143774261e8ae91386fe969f7a7ab6b4856d5abe4ebcd66938",
+    "src/scope.js": "4a4b90882a8fd074385578763283dabbe809773709d245b07eb6910a66af21cb",
+    "src/subtask-executor.js": "c3ca80680e3f69cd9ab243e83aed0de09c1160309a086e277b43b477b9ecf165",
+    "src/subtask-spec.js": "037a0f9204a413cacf35c23083a5e0600f5a4fff7a9c5436311362f1962464b2"
+  }
+}

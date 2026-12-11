@@ -1,0 +1,28 @@
+{
+  "status": "failed",
+  "checks": [
+    {
+      "name": "empty",
+      "passed": true
+    },
+    {
+      "name": "boundaries",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   clientError: 3,\n+   serverError: 1,\n+   success: 3\n-   clientError: 2,\n-   serverError: 2,\n-   success: 2\n  }\n"
+    },
+    {
+      "name": "invalid values",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    clientError: 0,\n    serverError: 0,\n+   success: 2\n-   success: 0\n  }\n"
+    },
+    {
+      "name": "mixed repetition",
+      "passed": true
+    },
+    {
+      "name": "input not mutated",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   clientError: 1,\n+   serverError: 0,\n-   clientError: 0,\n-   serverError: 1,\n    success: 1\n  }\n"
+    }
+  ]
+}

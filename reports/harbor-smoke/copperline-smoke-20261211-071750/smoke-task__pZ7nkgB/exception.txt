@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 664, in _prepare
+    await self._setup_agent()
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 1931, in _setup_agent
+    await asyncio.wait_for(
+    ...<2 lines>...
+    )
+  File "<PROJECT_ROOT>/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1197, in setup
+    await self.configure(environment)
+  File "<PROJECT_ROOT>/copperline_harbor/adapter.py", line 26, in configure
+    await self.exec_as_agent(environment,command='node -e \'const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")\'')
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): node -e 'const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")'
+stdout: [eval]:1
+const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")
+                                                                                             ^
+
+Error: Loopback-only network required
+    at [eval]:1:100
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.11.1
+
+stderr: None

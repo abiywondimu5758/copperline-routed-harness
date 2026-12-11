@@ -1,0 +1,31 @@
+Skipping install, using the agent in the image
+Running command: node -e 'const fs=require("fs"),os=require("os");const n=os.networkInterfaces();if(Object.values(n).flat().some(a=>!a.internal))throw Error("External address denied");if(fs.readFileSync("/proc/net/route","utf8").trim().split("\n").length>1)throw Error("External route denied");console.log(JSON.stringify({interfaces:n,externalRoutes:0}));'
+Command outputs captured
+docker compose cp failed; retrying upload with tar stream: Docker compose command failed for environment smoke-task. Command: docker compose --project-name smoke-task__vy2jpfp__env --project-directory <PROJECT_ROOT>/harbor/smoke-task/environment -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmps2yiufti/smoke-task__Vy2jPfP__env-docker-compose-resources.json -f <PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-prebuilt.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpd4ncaoc1/docker-compose-environment.json -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpv86f4gdc/docker-compose-mounts.json cp <PROJECT_ROOT>/src/. main:/copperline/src. Return code: 1. Stdout:  smoke-task__vy2jpfp__env-main-1 Copying <PROJECT_ROOT>/src/. to smoke-task__vy2jpfp__env-main-1:/copperline/src
+Error response from daemon: Could not find the file /copperline in container e5345033886a34b4d09ec08a797277afd98eb19aa2d416414bd4679e19343b57
+. Stderr: None. 
+docker compose cp failed; retrying upload with tar stream: Docker compose command failed for environment smoke-task. Command: docker compose --project-name smoke-task__vy2jpfp__env --project-directory <PROJECT_ROOT>/harbor/smoke-task/environment -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmps2yiufti/smoke-task__Vy2jPfP__env-docker-compose-resources.json -f <PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-prebuilt.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpd4ncaoc1/docker-compose-environment.json -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpv86f4gdc/docker-compose-mounts.json cp /var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/harbor-agent-config-6f8b2ig_/network-verification.json main:/logs/agent/copperline/network-verification.json. Return code: 1. Stdout:  smoke-task__vy2jpfp__env-main-1 Copying /var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/harbor-agent-config-6f8b2ig_/network-verification.json to smoke-task__vy2jpfp__env-main-1:/logs/agent/copperline/network-verification.json
+Error response from daemon: Could not find the file /logs/agent/copperline in container e5345033886a34b4d09ec08a797277afd98eb19aa2d416414bd4679e19343b57
+. Stderr: None. 
+Running command: mkdir -p /logs/agent/copperline /app/docs; COPPERLINE_FIXTURE_ROOT=/logs/agent/copperline nohup node /copperline/scripts/mock-runtime.mjs > /logs/agent/copperline/fixture.log 2>&1 & echo $! > /logs/agent/copperline/fixture.pid
+Command outputs captured
+Running command: node -e 'const fs=require("fs");let n=0;const t=setInterval(()=>{if(fs.existsSync('"'"'/logs/agent/copperline/ready'"'"')){clearInterval(t);process.exit(0);}if(++n>100)process.exit(1);},50);'
+Command outputs captured
+Running command: node -e 'require("fs").writeFileSync('"'"'/logs/agent/copperline/settings.json'"'"',JSON.stringify({extensions:["/copperline/src/extension.js"]}))'
+Command outputs captured
+Running command: pi_instruction_9df9b516757a495fae5dfd8e8ccf248f="$PI_INSTRUCTION_9DF9B516757A495FAE5DFD8E8CCF248F"; unset PI_INSTRUCTION_9DF9B516757A495FAE5DFD8E8CCF248F; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_9df9b516757a495fae5dfd8e8ccf248f" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider offline --model offline/frontier 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Running command: kill -TERM "$(cat /logs/agent/copperline/fixture.pid)"
+Command outputs captured
+Wrote Pi trajectory to <PROJECT_ROOT>/reports/harbor-smoke/copperline-smoke-20261211-120717/smoke-task__Vy2jPfP/agent/trajectory.json
+Collecting main service artifacts

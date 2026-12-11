@@ -1,0 +1,156 @@
+{
+  "purpose": "official matrix plan only; no task downloads or inference",
+  "executionEnabled": false,
+  "paidSpendLimitUsd": 0,
+  "taskCount": 5,
+  "configurationCount": 3,
+  "pairs": [
+    {
+      "configuration": "A",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "taskPackage": "swe-rebench/nesquena__hermes-webui-330_interface"
+    },
+    {
+      "configuration": "A",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "taskPackage": "swe-rebench/pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "configuration": "A",
+      "taskId": "copier-org__copier-2646",
+      "taskPackage": "swe-rebench/copier-org__copier-2646"
+    },
+    {
+      "configuration": "A",
+      "taskId": "olofk__fusesoc-776_interface",
+      "taskPackage": "swe-rebench/olofk__fusesoc-776_interface"
+    },
+    {
+      "configuration": "A",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "taskPackage": "swe-rebench/sigma67__ytmusicapi-909_interface"
+    },
+    {
+      "configuration": "B",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "taskPackage": "swe-rebench/nesquena__hermes-webui-330_interface"
+    },
+    {
+      "configuration": "B",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "taskPackage": "swe-rebench/pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "configuration": "B",
+      "taskId": "copier-org__copier-2646",
+      "taskPackage": "swe-rebench/copier-org__copier-2646"
+    },
+    {
+      "configuration": "B",
+      "taskId": "olofk__fusesoc-776_interface",
+      "taskPackage": "swe-rebench/olofk__fusesoc-776_interface"
+    },
+    {
+      "configuration": "B",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "taskPackage": "swe-rebench/sigma67__ytmusicapi-909_interface"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "taskPackage": "swe-rebench/nesquena__hermes-webui-330_interface"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "taskPackage": "swe-rebench/pyinfra-dev__pyinfra-1679_interface"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "copier-org__copier-2646",
+      "taskPackage": "swe-rebench/copier-org__copier-2646"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "olofk__fusesoc-776_interface",
+      "taskPackage": "swe-rebench/olofk__fusesoc-776_interface"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "taskPackage": "swe-rebench/sigma67__ytmusicapi-909_interface"
+    }
+  ],
+  "prediction": {
+    "commit": "5cbb4188048f3f23b94daee1fede6ddcfc86c3f6",
+    "committedAt": "2026-12-11T16:05:11+03:00",
+    "predictionFileSha256": "5e4a5e3e9d16110ef66db45fc7442d5843e56484b4d3747fde8b53e12c72daa6",
+    "predictionDataSha256": "8e949d25191df5434f9a2dacf3dbb295e39471d6a7cbb52a3021f34da12e7daa"
+  },
+  "repositoryCommit": "5cbb4188048f3f23b94daee1fede6ddcfc86c3f6",
+  "workingTreeClean": false,
+  "parameters": {
+    "version": "1",
+    "access": "local-ollama-only",
+    "cashBudgetUsd": 0,
+    "sequentialResidency": true,
+    "concurrentTrials": 1,
+    "samples": 1,
+    "automaticRetries": 0,
+    "contextTokens": 16384,
+    "maxOutputTokens": 2048,
+    "maxRequestsPerTask": 128,
+    "taskTimeoutSeconds": 1800,
+    "configurationOrder": [
+      "A",
+      "B",
+      "Best"
+    ],
+    "configurations": {
+      "A": {
+        "model": "qwen3.8:27b",
+        "routing": false,
+        "effort": "high"
+      },
+      "B": {
+        "model": "gpt-oss:20b",
+        "routing": false,
+        "effort": "low"
+      },
+      "Best": {
+        "initialModel": "qwen3.8:27b",
+        "routing": true,
+        "engine": "signals"
+      }
+    },
+    "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+    "limitations": [
+      "16K context and 2048-token response cap are common to all configurations",
+      "Local Qwen native reasoning is binary; Pi high maps to think:true",
+      "No claim that local hosting satisfies official provider/price rules before coordinator approval"
+    ]
+  },
+  "policySha256": "90f1a10c3dd161167e8b76840a4f6a2ba5820b93bc8479197b85f05b11c232a3",
+  "parametersSha256": "7a939eb708c1a3d9914a22701640579554ac4c159126fae2c0667a08f1ee780a",
+  "eligibility": {
+    "status": "awaiting-coordinator",
+    "approved": false,
+    "basis": null,
+    "approvedPool": "local Ollama; Qwen3.8 27B + GPT-OSS 20B",
+    "paidSpendLimitUsd": 0
+  },
+  "gates": [
+    "explicit --execute --authorize-heldout",
+    "coordinator eligibility approval with source",
+    "clean committed source and privacy audit",
+    "unchanged committed predictions",
+    "private connection file outside repository",
+    "exact task content hashes resolved once after authorization"
+  ],
+  "officialRunsStarted": false,
+  "selectedConfigurations": [
+    "A",
+    "B",
+    "Best"
+  ]
+}

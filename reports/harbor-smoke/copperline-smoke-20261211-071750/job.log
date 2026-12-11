@@ -1,0 +1,23 @@
+Skipping install, using the agent in the image
+Running command: node -e 'const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")'
+Command failed
+Trial smoke-task__pZ7nkgB failed: Command failed (exit 1): node -e 'const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")'
+stdout: [eval]:1
+const fs=require("fs");const n=fs.readdirSync("/sys/class/net");if(n.length!==1||n[0]!=="lo")throw Error("Loopback-only network required");console.log("verified loopback-only network")
+                                                                                             ^
+
+Error: Loopback-only network required
+    at [eval]:1:100
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.11.1
+
+stderr: None
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy

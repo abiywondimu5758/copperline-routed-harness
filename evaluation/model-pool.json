@@ -1,0 +1,93 @@
+{
+  "version": "2026-12-11",
+  "status": "selected; live execution blocked pending verified zero-spend accounts and live adapter",
+  "priceBasis": "Published standard list rates in USD per million tokens; not cash paid on free/trial access",
+  "cashSpendingLimitUsd": 0,
+  "allowPaidFallback": false,
+  "models": {
+    "frontier": {
+      "provider": "cerebras",
+      "id": "qwen-3.8-27b",
+      "tier": 2,
+      "efforts": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "input": 0.99,
+      "output": 1.49,
+      "cacheRead": null,
+      "cacheWrite": null,
+      "cacheTtlMs": 0,
+      "cacheMinTokens": 65537,
+      "contextWindow": 65536,
+      "maxTokens": 8192,
+      "api": "openai-completions",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "apiKeyEnv": "CEREBRAS_API_KEY",
+      "access": "promotional-trial-only; no purchased credits",
+      "accountVerified": false,
+      "source": "https://inference-docs.cerebras.ai/models/qwen-3.8-27b.md"
+    },
+    "economy": {
+      "provider": "groq",
+      "id": "openai/gpt-oss-20b",
+      "tier": 1,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "input": 0.17,
+      "output": 0.36,
+      "cacheRead": null,
+      "cacheWrite": null,
+      "cacheTtlMs": 0,
+      "cacheMinTokens": 131073,
+      "contextWindow": 131072,
+      "maxTokens": 8192,
+      "api": "openai-completions",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": "GROQ_API_KEY",
+      "access": "free-plan-only",
+      "accountVerified": false,
+      "source": "https://console.groq.com/docs/models"
+    }
+  },
+  "comparison": {
+    "inputRatio": 5.823529411764706,
+    "outputRatio": 4.138888888888889,
+    "minimumRequired": 3,
+    "bothDirectionsPass": true,
+    "cashRatio": null
+  },
+  "runs": {
+    "A": {
+      "pin": "frontier",
+      "effort": "high"
+    },
+    "B": {
+      "pin": "economy",
+      "effort": "low"
+    },
+    "Best": {
+      "engine": "signals",
+      "initial": "frontier",
+      "initialEffort": "high"
+    }
+  },
+  "sources": [
+    "https://www.cerebras.ai/pricing",
+    "https://console.groq.com/docs/rate-limits",
+    "https://console.groq.com/docs/billing-faqs"
+  ],
+  "remainingGates": [
+    "verify account billing states and trial balance",
+    "supply secrets privately to container gateway",
+    "implement and test live gateway integration for parent and child",
+    "confirm cached-input prices/receipt semantics or disable cache discounts explicitly",
+    "validate tool calling and effort mappings on non-heldout smoke only",
+    "commit predictions before heldout runs"
+  ]
+}

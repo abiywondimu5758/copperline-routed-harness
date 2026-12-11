@@ -1,0 +1,20 @@
+{
+  "name": "copperline-routed-harness",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "experiment": "node scripts/experiments.js",
+    "test:subtask-container": "docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,size=128m --mount type=bind,source=${PWD},target=/project,readonly --entrypoint node copperline-pi:1.8.0 /project/tests/subtask-e2e.mjs",
+    "smoke:harbor": ".venv/bin/python scripts/run-harbor-smoke.py"
+  },
+  "pi": {
+    "extensions": [
+      "./src/extension.js"
+    ]
+  }
+}

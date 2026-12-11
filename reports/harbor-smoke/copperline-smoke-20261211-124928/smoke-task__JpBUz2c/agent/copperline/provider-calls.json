@@ -1,0 +1,38 @@
+[
+  {
+    "caller": "parent",
+    "n": 1,
+    "model": "frontier",
+    "parentHistoryLeaked": false
+  },
+  {
+    "caller": "child-doc-child",
+    "n": 1,
+    "model": "economy",
+    "parentHistoryLeaked": false
+  },
+  {
+    "caller": "child-doc-child",
+    "n": 2,
+    "model": "economy",
+    "parentHistoryLeaked": false
+  },
+  {
+    "caller": "child-doc-child",
+    "n": 3,
+    "model": "economy",
+    "parentHistoryLeaked": false
+  },
+  {
+    "caller": "parent",
+    "n": 2,
+    "model": "frontier",
+    "parentHistoryLeaked": false
+  },
+  {
+    "caller": "parent",
+    "n": 3,
+    "model": "frontier",
+    "parentHistoryLeaked": false
+  }
+]

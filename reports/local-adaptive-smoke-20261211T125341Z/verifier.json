@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "checkpoint-1",
+      "passed": true
+    },
+    {
+      "name": "checkpoint-2",
+      "passed": true
+    },
+    {
+      "name": "checkpoint-3",
+      "passed": true
+    },
+    {
+      "name": "expected-missing-a.txt remains absent",
+      "passed": true
+    },
+    {
+      "name": "expected-missing-b.txt remains absent",
+      "passed": true
+    }
+  ]
+}

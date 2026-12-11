@@ -1,0 +1,34 @@
+{
+  "selectionCheck": "passed",
+  "providers": [
+    "cerebras",
+    "groq"
+  ],
+  "inputSpread": 5.823529411764706,
+  "outputSpread": 4.138888888888889,
+  "credentialsPresent": {
+    "CEREBRAS_API_KEY": false,
+    "GROQ_API_KEY": false
+  },
+  "liveReady": false,
+  "reason": [
+    "verify account billing states and trial balance",
+    "supply secrets privately to container gateway",
+    "implement and test live gateway integration for parent and child",
+    "confirm cached-input prices/receipt semantics or disable cache discounts explicitly",
+    "validate tool calling and effort mappings on non-heldout smoke only",
+    "commit predictions before heldout runs"
+  ],
+  "networkRequests": 0,
+  "piRegistryValidation": {
+    "status": "passed",
+    "piVersion": "1.8.0",
+    "networkMode": "none",
+    "credentials": "dummy-local-only",
+    "modelsListed": [
+      "cerebras/qwen-3.8-27b",
+      "groq/openai/gpt-oss-20b"
+    ],
+    "inferenceCalls": 0
+  }
+}

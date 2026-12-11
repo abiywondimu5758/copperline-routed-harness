@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "engine": "signals",
+  "allowedModels": [
+    "frontier",
+    "economy"
+  ],
+  "pinnedModel": "frontier",
+  "defaultModel": "frontier",
+  "budgetUsd": 2,
+  "latencyTargetMs": 30000,
+  "minimumConfidence": 0.8,
+  "sensitivePaths": [
+    "payments",
+    "auth"
+  ],
+  "sensitiveTier": 2,
+  "unknownScopeTier": 2,
+  "stepUp": {
+    "failedCommands": 2,
+    "failedTests": 1,
+    "noProgressTurns": 3
+  },
+  "stepDownAfterCleanTurns": 3,
+  "minimumSwitchSavingsUsd": 0.001,
+  "liveSpendingLimitUsd": 0,
+  "liveAccessMode": "free-only"
+}

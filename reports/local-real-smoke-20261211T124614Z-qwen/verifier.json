@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "empty",
+      "passed": true
+    },
+    {
+      "name": "boundaries",
+      "passed": true
+    },
+    {
+      "name": "invalid values",
+      "passed": true
+    },
+    {
+      "name": "mixed repetition",
+      "passed": true
+    },
+    {
+      "name": "input not mutated",
+      "passed": true
+    }
+  ]
+}

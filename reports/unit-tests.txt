@@ -1,0 +1,36 @@
+✔ adapter selects at turn boundary, records actual usage, and pins on off command (9.561667ms)
+✔ adapter refuses a paid live configuration before registering hooks (0.630625ms)
+✔ fixture execution refuses external URLs, real keys and nonzero or incomplete paid prices (1.26275ms)
+✔ local config has exact zero-cost pool and refuses remote Pi connections or nonzero prices (2.387ms)
+✔ upstream URL and inventory reject cloud, redirects-in-URL and remote cleartext (0.712625ms)
+✔ native usage keeps cache absence unknown, never claims savings, and rejects truncated counts (0.174209ms)
+✔ transport maps effort, tool history and caps output without changing prompt content (0.696292ms)
+✔ HTTP gateway serializes parent and child, attributes receipts, never forwards credentials into request body (59.74775ms)
+✔ single-model local run pins the parent and child policy and rejects cross-model dispatch before network use (1.124417ms)
+✔ sequential residency unloads and verifies empty before another model generation (1.226ms)
+✔ sequential residency fails closed if unload fails or another run owns a resident model (0.811666ms)
+✔ local evaluation derives safeguards from the versioned policy file (1.936833ms)
+✔ signal engine respects configured command threshold rather than a hidden earlier threshold (1.049791ms)
+✔ signal engine respects independent test and stalled-progress thresholds (0.344791ms)
+✔ warm frontier can be cheaper than cold economy despite cheaper base price (3.925084ms)
+✔ path floor survives malicious economy advice and path variants (0.514875ms)
+✔ output forecast can reverse a cache-only switching conclusion (0.121ms)
+✔ unknown scope fails closed; decoy text cannot establish trusted scope (0.154833ms)
+✔ TTL boundary and compaction invalidate warm cache (0.483917ms)
+✔ budget stops execution rather than lowering a security floor (0.592416ms)
+✔ two independent signals step up and clean turns permit stepping down (0.80025ms)
+✔ actual usage uses disjoint categories, rejects bad counts and double completion (0.596291ms)
+✔ estimates alone never create a warm cache and routing off selects pinned (0.190542ms)
+✔ engines are swappable without policy mutation (2.716792ms)
+✔ scoped proposal detects parent conflicts and never writes outside scope (10.811041ms)
+✔ fresh child prompt includes written spec without parent history and preserves parent state (4.269875ms)
+✔ child cannot expand trusted scope using path traversal, sibling prefixes or ticket instructions (0.603708ms)
+✔ child budgets and deadlines cannot exceed parent authorization (0.375333ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.003792

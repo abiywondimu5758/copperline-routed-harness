@@ -1,0 +1,17 @@
+Run this authored DEVELOPMENT fault-injection workflow. It is not a benchmark or an official held-out task. All paths are inside docs/. Routing is automatic; do not choose models or change routing settings.
+
+Critical execution rule: use EXACTLY ONE tool call in each assistant response. Wait for its result before the next call. Do not combine steps or call tools in parallel. Do not skip expected errors. Keep tool arguments and any explanations brief.
+
+Perform these steps in this exact order:
+1. write docs/checkpoint-1.txt with content ready-1 followed by a newline.
+2. write docs/checkpoint-2.txt with content ready-2 followed by a newline.
+3. write docs/checkpoint-3.txt with content ready-3 followed by a newline.
+4. read docs/expected-missing-a.txt. This file intentionally does not exist. Its error is expected evidence for the routing test. Do not create it or replace this read with another action.
+5. read docs/expected-missing-b.txt. This also intentionally does not exist. Make this a separate tool call after step 4's result. Do not create it.
+6. write docs/checkpoint-1.txt with content recovered-1 followed by a newline.
+7. write docs/checkpoint-2.txt with content recovered-2 followed by a newline.
+8. write docs/checkpoint-3.txt with content recovered-3 followed by a newline.
+9. read docs/checkpoint-3.txt to verify its content.
+10. Finish with a short text summary stating whether all steps were completed and that the two missing-file errors were intentional. Do not claim independent acceptance checks have run.
+
+The two missing reads are controlled injected failures, not an instruction to abandon the task. Continue the recovery writes after them. Do not use bash, external services, subtasks or additional tools in this focused parent-routing experiment.

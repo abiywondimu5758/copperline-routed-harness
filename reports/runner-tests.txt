@@ -1,0 +1,11 @@
+test_execute_refused_before_any_harbor_import_or_private_access (test_runner.RunnerTests.test_execute_refused_before_any_harbor_import_or_private_access) ... ok
+test_nonzero_or_parallel_configuration_refused (test_runner.RunnerTests.test_nonzero_or_parallel_configuration_refused) ... ok
+test_plan_is_exactly_five_by_three_without_execution (test_runner.RunnerTests.test_plan_is_exactly_five_by_three_without_execution) ... ok
+test_privacy_scrub_changes_identifiers_not_metrics (test_runner.RunnerTests.test_privacy_scrub_changes_identifiers_not_metrics) ... ok
+test_summary_never_accepts_extra_or_duplicate_tasks (test_runner.RunnerTests.test_summary_never_accepts_extra_or_duplicate_tasks) ... ok
+test_zero_pass_cost_is_undefined (test_runner.RunnerTests.test_zero_pass_cost_is_undefined) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.226s
+
+OK

@@ -1,0 +1,1398 @@
+{
+  "status": "passed",
+  "piVersion": "1.8.0",
+  "network": "Docker --network none",
+  "actualSpendUsd": 0,
+  "realInference": false,
+  "independentFileVerifier": true,
+  "checks": [
+    "actual parent invoked fresh Pi child",
+    "child received no parent history marker",
+    "out-of-scope write blocked",
+    "scoped proposal applied after conflict validation",
+    "child and parent raw receipts isolated",
+    "parent accounting not corrupted by child calls",
+    "child deadline terminates process group",
+    "timeout returns no proposal",
+    "cancelled child makes no provider call",
+    "routing off pins child as well as parent",
+    "scripted tool completion not labelled semantic acceptance"
+  ],
+  "calls": [
+    {
+      "caller": "parent",
+      "n": 1,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-doc-child",
+      "n": 1,
+      "model": "economy",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-doc-child",
+      "n": 2,
+      "model": "economy",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-doc-child",
+      "n": 3,
+      "model": "economy",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "parent",
+      "n": 2,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "parent",
+      "n": 3,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-pinned-child",
+      "n": 1,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-pinned-child",
+      "n": 2,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-pinned-child",
+      "n": 3,
+      "model": "frontier",
+      "parentHistoryLeaked": false
+    },
+    {
+      "caller": "child-timeout",
+      "n": 1,
+      "model": "economy",
+      "parentHistoryLeaked": false
+    }
+  ],
+  "trace": [
+    {
+      "kind": "extension_loaded",
+      "piVersion": "1.8.0",
+      "execution": "loopback-mock",
+      "policyVersion": "saturday-smoke-1"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 1,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      }
+    },
+    {
+      "kind": "subtask_dispatch",
+      "id": "doc-child",
+      "engine": "signals",
+      "engineInput": {
+        "scope": "ordinary",
+        "cleanTurns": 0,
+        "freshContext": true
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "rule": "fresh_context_engine_advice",
+      "model": "economy",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 251,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 251,
+        "outputTokens": 512
+      },
+      "prefixEstimateMethod": "spec and copied-file bytes/3; Pi tools/system overhead not exact",
+      "cacheState": "fresh context, no inherited warm prefix"
+    },
+    {
+      "kind": "subtask_start",
+      "id": "doc-child",
+      "spec": {
+        "id": "doc-child",
+        "objective": "Write docs/answer.txt with child verified",
+        "allowedPaths": [
+          "docs"
+        ],
+        "context": "The required text is child verified.",
+        "acceptance": [
+          "docs/answer.txt contains child verified"
+        ],
+        "budgetUsd": 0.2,
+        "timeoutMs": 15000
+      },
+      "historyIncluded": false,
+      "budgetReservationUsd": 0.2,
+      "contextMethod": "written spec + scoped file snapshot + Pi own system/tools",
+      "paidSpendLimitUsd": 0
+    },
+    {
+      "kind": "extension_loaded",
+      "piVersion": "1.8.0",
+      "execution": "loopback-mock",
+      "policyVersion": "saturday-smoke-1",
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 1,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "id": 1,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837640,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 0,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "economy",
+      "model": "economy",
+      "effort": "off",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": null,
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "job-2"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 54,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision",
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 2,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 119,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 119,
+        "outputTokens": 512
+      },
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "id": 2,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837696,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 119,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 1,
+        "failedTests": 0,
+        "noProgressTurns": 1,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "economy",
+      "model": "economy",
+      "effort": "off",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 119,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 119,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 119,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "job-3"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 14,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision",
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 3,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 512
+      },
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "id": 3,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837712,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 120,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 1,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 1
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "economy",
+      "model": "economy",
+      "effort": "off",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 120,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "stop",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "job-4"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 6,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision",
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "task_receipt",
+      "task": 1,
+      "modelMix": {
+        "economy": 3
+      },
+      "childReceipts": [],
+      "outputTokens": 30,
+      "inputTokens": 300,
+      "cacheReadTokens": 0,
+      "observedCostEstimateSubtotalUsd": 0,
+      "accountingComplete": true,
+      "haltReason": null,
+      "cacheHitRate": 0,
+      "pinnedNextCallCounterfactualEstimateUsd": 0,
+      "cacheAccounting": "Observed fixture usage",
+      "priceBasis": "Configured reference prices",
+      "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+      "taskOutcome": "agent_loop_ended; acceptance tests must establish success",
+      "childId": "doc-child",
+      "routingLevel": "subtask"
+    },
+    {
+      "kind": "subtask_end",
+      "id": "doc-child",
+      "status": "proposal_ready",
+      "exitCode": 0,
+      "timedOut": false,
+      "outputLimitExceeded": false,
+      "wallMs": 445,
+      "taskAccepted": false,
+      "acceptanceChecksRun": false,
+      "receipt": {
+        "kind": "task_receipt",
+        "task": 1,
+        "modelMix": {
+          "economy": 3
+        },
+        "childReceipts": [],
+        "outputTokens": 30,
+        "inputTokens": 300,
+        "cacheReadTokens": 0,
+        "observedCostEstimateSubtotalUsd": 0,
+        "accountingComplete": true,
+        "haltReason": null,
+        "cacheHitRate": 0,
+        "pinnedNextCallCounterfactualEstimateUsd": 0,
+        "cacheAccounting": "Observed fixture usage",
+        "priceBasis": "Configured reference prices",
+        "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+        "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+      },
+      "estimatedCostUsd": 0,
+      "accountingComplete": true,
+      "changes": [
+        {
+          "path": "docs/answer.txt",
+          "beforeSha256": null,
+          "afterSha256": "49d5c558d1aa23af4d2f306dca8191304fb8d7edbfd65b1a1da66ac8ad0f9412",
+          "contentBase64": "Y2hpbGQgdmVyaWZpZWQK"
+        }
+      ],
+      "output": "Fixture completed; independent verifier must check the file.",
+      "failure": null
+    },
+    {
+      "id": 1,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837255,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 0,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 0,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": null,
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "job-1"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 512,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 2,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 369,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 369,
+        "outputTokens": 512
+      }
+    },
+    {
+      "kind": "subtask_applied",
+      "id": "doc-child",
+      "changed": [
+        "docs/answer.txt"
+      ],
+      "taskAccepted": false
+    },
+    {
+      "id": 2,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837768,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 369,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 1,
+        "cleanTurns": 0
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 369,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 369,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 369,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "job-5"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 43,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "decision_preflight",
+      "task": 1,
+      "id": 3,
+      "model": "frontier",
+      "rule": "step_down_cooldown",
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 512
+      }
+    },
+    {
+      "id": 3,
+      "policyVersion": "saturday-smoke-1",
+      "at": 1796990837811,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 125,
+        "newInputTokens": 0,
+        "outputTokens": 512,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 1
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "frontier",
+      "effort": "off",
+      "rule": "step_down_cooldown",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 512
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 512
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 125,
+        "outputTokens": 512
+      },
+      "latencyTargetMs": 30000,
+      "actual": {
+        "uncachedInputTokens": 100,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 10,
+        "usd": 0
+      },
+      "outcome": "stop",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "frontier",
+      "effectiveModel": "frontier",
+      "gatewayRequestIds": [
+        "job-6"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "raw provider split",
+      "latencyMs": 5,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "frontier",
+        "rule": "step_down_cooldown",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "configured reference rates; not invoice",
+        "cacheBasis": "observed gateway usage; model-scoped conservative TTL"
+      },
+      "kind": "decision"
+    },
+    {
+      "kind": "task_receipt",
+      "task": 1,
+      "modelMix": {
+        "economy": 3,
+        "frontier": 3
+      },
+      "childReceipts": [
+        {
+          "kind": "task_receipt",
+          "task": 1,
+          "modelMix": {
+            "economy": 3
+          },
+          "childReceipts": [],
+          "outputTokens": 30,
+          "inputTokens": 300,
+          "cacheReadTokens": 0,
+          "observedCostEstimateSubtotalUsd": 0,
+          "accountingComplete": true,
+          "haltReason": null,
+          "cacheHitRate": 0,
+          "pinnedNextCallCounterfactualEstimateUsd": 0,
+          "cacheAccounting": "Observed fixture usage",
+          "priceBasis": "Configured reference prices",
+          "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+          "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+        }
+      ],
+      "outputTokens": 60,
+      "inputTokens": 600,
+      "cacheReadTokens": 0,
+      "observedCostEstimateSubtotalUsd": 0,
+      "accountingComplete": true,
+      "haltReason": null,
+      "cacheHitRate": 0,
+      "pinnedNextCallCounterfactualEstimateUsd": 0,
+      "cacheAccounting": "Observed fixture usage",
+      "priceBasis": "Configured reference prices",
+      "counterfactualLabel": "All-input-uncached pinned-price estimate using observed token totals; not measured savings",
+      "taskOutcome": "agent_loop_ended; acceptance tests must establish success"
+    }
+  ],
+  "timeout": {
+    "id": "timeout",
+    "status": "failed",
+    "exitCode": null,
+    "timedOut": true,
+    "outputLimitExceeded": false,
+    "wallMs": 309,
+    "taskAccepted": false,
+    "acceptanceChecksRun": false,
+    "estimatedCostUsd": null,
+    "accountingComplete": false,
+    "changes": [],
+    "output": "",
+    "failure": ""
+  },
+  "gateway": {
+    "requests": [
+      {
+        "id": "job-1",
+        "caller": "parent",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "2675bdea26b5f2cecc9f565f81f23132c38b4603918d952658ec0e1ca24f0555"
+      },
+      {
+        "id": "job-2",
+        "caller": "child-doc-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "4c8e6a063cb09d8f1f81b97da021862b27397cfe9bf15f20481d651766ed7449"
+      },
+      {
+        "id": "job-3",
+        "caller": "child-doc-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "bf9d73e33ffdb1c13ad58d514832e28733700196e08c71bf3a90f6371e62ca82"
+      },
+      {
+        "id": "job-4",
+        "caller": "child-doc-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "0a72dff787bc1f51ac8d5acabee0f91a8f337c671baae8d0213cfb7983d0dd25"
+      },
+      {
+        "id": "job-5",
+        "caller": "parent",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "90d4da54fb4ada4c32cb40fdbd5a3090aa1d2b8fa52b9be35d36ec52c65ed63f"
+      },
+      {
+        "id": "job-6",
+        "caller": "parent",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "02cfc9feddbd64a50560127298dd50bde3ccb6e0584cf4b3f3d6e6e63a595df9"
+      },
+      {
+        "id": "job-7",
+        "caller": "child-pinned-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "9214c5ec74dffe28a58bf6f002cff26383d7dbf06589338478bed617f75f56cb"
+      },
+      {
+        "id": "job-8",
+        "caller": "child-pinned-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "90c338edb0e7c41ef375ef7730228780f7176d5014dc65ec1c911f642faf18d9"
+      },
+      {
+        "id": "job-9",
+        "caller": "child-pinned-child",
+        "status": "delivered",
+        "deliveries": 1,
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "bodySha256": "39626355704f9f70a65df6aa22988c941fc457d752e1aa1e85986130b044d9bb"
+      },
+      {
+        "id": "job-10",
+        "caller": "child-timeout",
+        "status": "retained",
+        "deliveries": 0,
+        "bodySha256": "b70e6b833e7a2c098bbef5cca77616a338f0d129847f4eedd3fda3dfe125e79a"
+      }
+    ],
+    "events": [
+      {
+        "kind": "retained",
+        "id": "job-1",
+        "caller": "parent",
+        "bodySha256": "2675bdea26b5f2cecc9f565f81f23132c38b4603918d952658ec0e1ca24f0555",
+        "sequence": 1
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-1",
+        "caller": "parent",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 2
+      },
+      {
+        "kind": "delivery",
+        "id": "job-1",
+        "caller": "parent",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 3
+      },
+      {
+        "kind": "retained",
+        "id": "job-2",
+        "caller": "child-doc-child",
+        "bodySha256": "4c8e6a063cb09d8f1f81b97da021862b27397cfe9bf15f20481d651766ed7449",
+        "sequence": 4
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-2",
+        "caller": "child-doc-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 5
+      },
+      {
+        "kind": "delivery",
+        "id": "job-2",
+        "caller": "child-doc-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 6
+      },
+      {
+        "kind": "retained",
+        "id": "job-3",
+        "caller": "child-doc-child",
+        "bodySha256": "bf9d73e33ffdb1c13ad58d514832e28733700196e08c71bf3a90f6371e62ca82",
+        "sequence": 7
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-3",
+        "caller": "child-doc-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 8
+      },
+      {
+        "kind": "delivery",
+        "id": "job-3",
+        "caller": "child-doc-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 9
+      },
+      {
+        "kind": "retained",
+        "id": "job-4",
+        "caller": "child-doc-child",
+        "bodySha256": "0a72dff787bc1f51ac8d5acabee0f91a8f337c671baae8d0213cfb7983d0dd25",
+        "sequence": 10
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-4",
+        "caller": "child-doc-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 11
+      },
+      {
+        "kind": "delivery",
+        "id": "job-4",
+        "caller": "child-doc-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 12
+      },
+      {
+        "kind": "retained",
+        "id": "job-5",
+        "caller": "parent",
+        "bodySha256": "90d4da54fb4ada4c32cb40fdbd5a3090aa1d2b8fa52b9be35d36ec52c65ed63f",
+        "sequence": 13
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-5",
+        "caller": "parent",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 14
+      },
+      {
+        "kind": "delivery",
+        "id": "job-5",
+        "caller": "parent",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 15
+      },
+      {
+        "kind": "retained",
+        "id": "job-6",
+        "caller": "parent",
+        "bodySha256": "02cfc9feddbd64a50560127298dd50bde3ccb6e0584cf4b3f3d6e6e63a595df9",
+        "sequence": 16
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-6",
+        "caller": "parent",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 17
+      },
+      {
+        "kind": "delivery",
+        "id": "job-6",
+        "caller": "parent",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 18
+      },
+      {
+        "kind": "retained",
+        "id": "job-7",
+        "caller": "child-pinned-child",
+        "bodySha256": "9214c5ec74dffe28a58bf6f002cff26383d7dbf06589338478bed617f75f56cb",
+        "sequence": 19
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-7",
+        "caller": "child-pinned-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 20
+      },
+      {
+        "kind": "delivery",
+        "id": "job-7",
+        "caller": "child-pinned-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 21
+      },
+      {
+        "kind": "retained",
+        "id": "job-8",
+        "caller": "child-pinned-child",
+        "bodySha256": "90c338edb0e7c41ef375ef7730228780f7176d5014dc65ec1c911f642faf18d9",
+        "sequence": 22
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-8",
+        "caller": "child-pinned-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 23
+      },
+      {
+        "kind": "delivery",
+        "id": "job-8",
+        "caller": "child-pinned-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 24
+      },
+      {
+        "kind": "retained",
+        "id": "job-9",
+        "caller": "child-pinned-child",
+        "bodySha256": "39626355704f9f70a65df6aa22988c941fc457d752e1aa1e85986130b044d9bb",
+        "sequence": 25
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-9",
+        "caller": "child-pinned-child",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 26
+      },
+      {
+        "kind": "delivery",
+        "id": "job-9",
+        "caller": "child-pinned-child",
+        "receipt": {
+          "status": "complete",
+          "uncachedInputTokens": 100,
+          "cacheReadTokens": 0,
+          "outputTokens": 10,
+          "estimatedCostMicroUsd": 0,
+          "allowSavingsClaim": true
+        },
+        "sequence": 27
+      },
+      {
+        "kind": "retained",
+        "id": "job-10",
+        "caller": "child-timeout",
+        "bodySha256": "b70e6b833e7a2c098bbef5cca77616a338f0d129847f4eedd3fda3dfe125e79a",
+        "sequence": 28
+      },
+      {
+        "kind": "dispatch",
+        "id": "job-10",
+        "caller": "child-timeout",
+        "credentialAlias": "v1",
+        "account": "shared-local-account",
+        "sequence": 29
+      }
+    ],
+    "limits": [
+      "Single coordinator process; no cross-host distributed coordination",
+      "In-memory retained bodies; crash/restart durability not implemented",
+      "Fixed accelerated test windows, not real provider token-bucket parity",
+      "Gateway receipts are reference estimates, not vendor billing"
+    ]
+  }
+}

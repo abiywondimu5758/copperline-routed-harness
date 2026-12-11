@@ -1,0 +1,171 @@
+import http from 'node:http';
+import https from 'node:https';
+import fs from 'node:fs';
+import {LOCAL_MODELS} from './ollama-connection.js';
+const integer=n=>Number.isSafeInteger(n)&&n>=0;
+export function validateOllamaUrl(value,{allowTailnetHttp=false,allowHostBridge=false}={}){
+ const u=new URL(value);
+ if(u.username||u.password||u.search||u.hash||!['http:','https:'].includes(u.protocol))throw Error('Invalid Ollama base URL');
+ if(!u.pathname.replace(/\/$/,'').endsWith('/v1'))throw Error('Ollama base URL must end in /v1');
+ // Plain HTTP is allowed only through a loopback tunnel. Remote endpoints need TLS.
+ const ip=u.hostname.split('.').map(Number),tailnet=ip.length===4&&ip.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&ip[0]===100&&ip[1]>=64&&ip[1]<=127;
+ if(u.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&!(allowTailnetHttp&&tailnet)&&!(allowHostBridge&&u.hostname==='host.docker.internal'))throw Error('Remote Ollama endpoint requires HTTPS or a loopback tunnel');
+ if(u.hostname==='ollama.com'||u.hostname.endsWith('.ollama.com'))throw Error('Ollama cloud endpoint refused');
+ return u;
+}
+export function verifyLocalInventory(tags,shows){
+ const result={};
+ for(const model of LOCAL_MODELS){
+  const item=tags.models?.find(m=>m.name===model),show=shows[model];
+  if(!item||!integer(item.size)||item.size===0||!/^sha256:[a-f0-9]{64}$|^[a-f0-9]{64}$/.test(item.digest??''))throw Error('Downloaded model and digest required: '+model);
+  if(item.remote_host||item.remote_model||show?.remote_host||show?.remote_model)throw Error('Cloud alias refused');
+  if(show?.details?.format!=='gguf'||!show.capabilities?.includes('tools'))throw Error('Local GGUF tool model required: '+model);
+  result[model]={digest:item.digest,size:item.size,details:show.details,capabilities:show.capabilities};
+ }
+ return result;
+}
+export function localReceipt(raw){
+ if(!raw?.done||raw.done_reason!=='stop'||!integer(raw.prompt_eval_count)||!integer(raw.eval_count))return{status:'incomplete',reason:'missing_ollama_counts_or_incomplete_generation',allowSavingsClaim:false};
+ if(raw.prompt_eval_cached_count!==undefined&&(!integer(raw.prompt_eval_cached_count)||raw.prompt_eval_cached_count>raw.prompt_eval_count))return{status:'incomplete',reason:'invalid_native_cache_count',allowSavingsClaim:false};
+ const cacheKnown=integer(raw.prompt_eval_cached_count)&&raw.prompt_eval_cached_count<=raw.prompt_eval_count;
+ const cached=cacheKnown?raw.prompt_eval_cached_count:0;
+ return{status:'complete',totalInputTokens:raw.prompt_eval_count,uncachedInputTokens:raw.prompt_eval_count-cached,cacheReadTokens:cached,cacheWriteTokens:0,outputTokens:raw.eval_count,
+  cacheAccountingKnown:cacheKnown,inputPartitionBasis:cacheKnown?'native_ollama_cached_count':'all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown',estimatedCostMicroUsd:0,allowSavingsClaim:false,priceBasis:'zero API charge on verified local Ollama; electricity and hardware not measured'};
+}
+export function nativeRequest(body,{contextTokens=16384,maxOutputTokens=2048}={}){
+ if(!LOCAL_MODELS.includes(body.model)||!Array.isArray(body.messages))throw Error('Model outside exact local pool or missing messages');
+ if(body.tools?.some(t=>t.type!=='function'))throw Error('Only local function-tool declarations supported');
+ const names=new Map();
+ const messages=body.messages.map(m=>{
+  const next={role:m.role==='developer'?'system':m.role,content:m.content??''};
+  if(!['system','user','assistant','tool'].includes(next.role)||typeof next.content!=='string'&&!Array.isArray(next.content))throw Error('Unsupported message shape');
+  // Text-only development pool. Reject image blocks rather than silently omit them.
+  if(Array.isArray(next.content)){if(next.content.some(b=>b.type!=='text'))throw Error('Text-only Ollama development pool');next.content=next.content.map(b=>b.text).join('\n');}
+  if(typeof m.reasoning_content==='string')next.thinking=m.reasoning_content;
+  if(m.tool_calls)next.tool_calls=m.tool_calls.map(t=>{
+   names.set(t.id,t.function.name);
+   return{function:{name:t.function.name,arguments:typeof t.function.arguments==='string'?JSON.parse(t.function.arguments):t.function.arguments}};
+  });
+  if(next.role==='tool'){next.tool_name=names.get(m.tool_call_id)??m.name;if(!next.tool_name)throw Error('Unknown tool result attribution');}
+  return next;
+ });
+ const effort=body.reasoning_effort??'none';
+ if(!['none','minimal','low','medium','high'].includes(effort))throw Error('Unsupported reasoning effort');
+ const requested=body.max_completion_tokens??body.max_tokens??maxOutputTokens;
+ if(!integer(requested)||requested<1)throw Error('Invalid output limit');
+ return{model:body.model,messages,...(body.tools?{tools:body.tools}:{}),stream:false,keep_alive:'5m',
+  think:body.model==='gpt-oss:20b'?(['none','minimal'].includes(effort)?'low':effort):!['none','minimal'].includes(effort),
+  options:{num_ctx:contextTokens,num_predict:Math.min(requested,maxOutputTokens),temperature:body.temperature??0}};
+}
+export function completionResponse(raw,body,id){
+ if(raw.model!==body.model)throw Error('Upstream model identity mismatch');
+ const message={role:'assistant',content:raw.message?.content??null};
+ if(raw.message?.thinking)message.reasoning_content=raw.message.thinking;
+ if(raw.message?.tool_calls?.length)message.tool_calls=raw.message.tool_calls.map((t,i)=>({id:`${id}-tool-${i}`,type:'function',function:{name:t.function.name,arguments:JSON.stringify(t.function.arguments)}}));
+ const finish=raw.done_reason==='length'?'length':message.tool_calls?'tool_calls':'stop';
+ const usage=integer(raw.prompt_eval_count)&&integer(raw.eval_count)?{prompt_tokens:raw.prompt_eval_count,completion_tokens:raw.eval_count,total_tokens:raw.prompt_eval_count+raw.eval_count,...(integer(raw.prompt_eval_cached_count)?{prompt_tokens_details:{cached_tokens:raw.prompt_eval_cached_count}}:{})}:undefined;
+ const base={id,created:Math.floor(Date.now()/1000),model:body.model};
+ if(!body.stream)return{contentType:'application/json',body:JSON.stringify({...base,object:'chat.completion',choices:[{index:0,message,finish_reason:finish}],usage})};
+ const delta={...message};if(delta.tool_calls)delta.tool_calls=delta.tool_calls.map((t,index)=>({...t,index}));
+ const chunk=(choices,usage)=>'data: '+JSON.stringify({...base,object:'chat.completion.chunk',choices,...(usage?{usage}:{})})+'\n\n';
+ return{contentType:'text/event-stream',body:chunk([{index:0,delta,finish_reason:null}])+chunk([{index:0,delta:{},finish_reason:finish}])+chunk([],usage)+'data: [DONE]\n\n'};
+}
+// Core HTTP clients never consult HTTP_PROXY/HTTPS_PROXY or follow redirects.
+export function directFetch(url,options){
+ return new Promise((resolve,reject)=>{
+  const u=new URL(url),transport=u.protocol==='https:'?https:http;
+  const req=transport.request(u,{method:options.method,headers:options.headers,signal:options.signal},res=>{
+   let body='',size=0;res.on('data',chunk=>{size+=chunk.length;if(size>16*1024*1024){res.destroy(Error('Upstream response too large'));return;}body+=chunk;});
+   res.on('error',reject);res.on('end',()=>resolve({ok:res.statusCode>=200&&res.statusCode<300,status:res.statusCode,json:async()=>JSON.parse(body)}));
+  });req.on('error',reject);req.end(options.body);
+ });
+}
+export class OllamaGateway{
+ constructor({baseUrl,token,receiptPath,contextTokens=16384,maxOutputTokens=2048,timeoutMs=180000,fetchImpl=directFetch,allowTailnetHttp=false,allowHostBridge=false,maxRequests=40,allowedModels=LOCAL_MODELS,sequentialResidency=false,residencyEvent=()=>{}}){
+  const u=validateOllamaUrl(baseUrl,{allowTailnetHttp,allowHostBridge});u.pathname=u.pathname.replace(/\/v1\/?$/,'');this.root=u.toString().replace(/\/$/,'');
+  if(!integer(contextTokens)||contextTokens<1024||contextTokens>16384||!integer(maxOutputTokens)||maxOutputTokens<1||maxOutputTokens>2048)throw Error('Local development bounds exceeded');
+  if(!Array.isArray(allowedModels)||!allowedModels.length||allowedModels.some(m=>!LOCAL_MODELS.includes(m)))throw Error('Invalid local dispatch allowlist');
+  this.allowedModels=[...allowedModels];this.sequentialResidency=sequentialResidency;this.residencyEvent=residencyEvent;this.activeModel=null;this.ownedModels=new Set();
+  this.token=token;this.receiptPath=receiptPath;this.fetch=fetchImpl;this.options={contextTokens,maxOutputTokens};this.timeoutMs=timeoutMs;this.sequence=0;this.maxRequests=maxRequests;this.tail=Promise.resolve();
+ }
+ async remote(route,data){
+  const response=await this.fetch(this.root+route,{method:data?'POST':'GET',headers:{'content-type':'application/json',...(this.token?{authorization:'Bearer '+this.token}:{})},...(data?{body:JSON.stringify(data)}:{}),redirect:'error',signal:AbortSignal.timeout(this.timeoutMs)});
+  if(!response.ok){const e=Error('Ollama upstream request failed');e.status=response.status;throw e;}
+  return response.json();
+ }
+ async inspect(){
+  const tags=await this.remote('/api/tags'),shows={};
+  for(const model of LOCAL_MODELS)shows[model]=await this.remote('/api/show',{model});
+  const models=verifyLocalInventory(tags,shows);return{version:await this.remote('/api/version'),models,apiCashSpendUsd:0};
+ }
+ async residency(kind,extra={}){
+  const snapshot=await this.remote('/api/ps');
+  const models=(snapshot.models??[]).map(m=>({name:m.name??m.model,digest:m.digest,sizeVram:m.size_vram,contextLength:m.context_length}));
+  this.residencyEvent({kind,at:Date.now(),models,...extra});return models;
+ }
+ async unloadOwned(model){
+  if(!this.ownedModels.has(model))throw Error('Refusing to unload a model not owned by this runtime');
+  this.residencyEvent({kind:'model_unload_start',at:Date.now(),model});
+  await this.remote('/api/generate',{model,keep_alive:0,stream:false});
+  for(let n=0;n<30;n++){
+   const models=await this.residency('model_unload_check',{unloadedModel:model});
+   if(!models.length){this.residencyEvent({kind:'model_unload_verified',at:Date.now(),model});if(this.activeModel===model)this.activeModel=null;return;}
+   if(models.some(m=>m.name!==model))throw Error('Unexpected resident model appeared during unload');
+   await new Promise(r=>setTimeout(r,200));
+  }
+  throw Error('Model unload was not verified; refusing next load');
+ }
+ async prepareResidency(model){
+  const before=await this.residency('residency_before',{requestedModel:model});
+  if(before.length>1)throw Error('Multiple models already resident; refusing inference');
+  if(before.length){
+   const previous=before[0].name;
+   if(!this.ownedModels.has(previous))throw Error('Resident model belongs to another run; refusing inference');
+   if(previous!==model)await this.unloadOwned(previous);
+  }
+  this.ownedModels.add(model);
+  this.residencyEvent({kind:'generation_start',at:Date.now(),model});
+ }
+ async releaseOwned(){
+  const models=await this.residency('cleanup_residency');
+  if(models.length>1||models.some(m=>!this.ownedModels.has(m.name)))throw Error('Unexpected cleanup residency; manual review required');
+  for(const m of models)await this.unloadOwned(m.name);
+ }
+ async dispatch(caller,body){
+  const id='ollama-'+(++this.sequence),requestStarted=Date.now();let row;
+  try{
+   if(this.sequence>this.maxRequests){const e=Error('Local development request limit reached');e.status=429;throw e;}
+   if(!this.allowedModels.includes(body.model))throw Error('Model blocked by single-model dispatch gate');
+   const native=nativeRequest(body,this.options);
+   // Recheck each call, so replacing a local tag with a cloud alias fails closed.
+   const inventory=await this.inspect();
+   if(this.inventory&&JSON.stringify(this.inventory.models)!==JSON.stringify(inventory.models))throw Error('Local model inventory changed during run');
+   this.inventory=inventory;
+   const switchStarted=Date.now();if(this.sequentialResidency)await this.prepareResidency(body.model);
+   const residencyPreparationMs=Date.now()-switchStarted;
+   const start=Date.now(),raw=await this.remote('/api/chat',native);
+   if(this.sequentialResidency){
+    const resident=await this.residency('generation_end',{model:body.model});
+    if(resident.length!==1||resident[0].name!==body.model)throw Error('Unexpected residency after inference');
+    this.activeModel=body.model;
+   }
+   const response=completionResponse(raw,body,id),receipt=localReceipt(raw);
+   row={id,caller,status:'delivered',category:'success',receipt,model:body.model,digest:inventory.models[body.model].digest,wallMs:Date.now()-start,requestWallMs:Date.now()-requestStarted,residencyPreparationMs,loadDurationNs:raw.load_duration??null,totalDurationNs:raw.total_duration??null,promptEvalDurationNs:raw.prompt_eval_duration??null,evalDurationNs:raw.eval_duration??null,nativeCounts:{prompt:raw.prompt_eval_count??null,cached:raw.prompt_eval_cached_count??null,output:raw.eval_count??null},thinkingRequested:native.think,contextTokens:native.options.num_ctx,maxOutputTokens:native.options.num_predict};
+   return{status:200,...response};
+  }catch(error){
+   const status=error.status??502;
+   row={id,caller,status:'failed',httpStatus:status,category:status===401?'authentication':status===403?'permission':status===429?'quota':'transport_outcome_unknown',receipt:{status:'incomplete'},fallbackModelSelected:false};
+   return{status,contentType:'application/json',body:JSON.stringify({error:{message:'Local Ollama request refused or failed; no fallback was used'}})};
+  }finally{if(row&&this.receiptPath)fs.appendFileSync(this.receiptPath(caller),JSON.stringify(row)+'\n');}
+ }
+ createServer(){return http.createServer(async(req,res)=>{
+  try{
+   const match=/^\/(parent|child-[a-zA-Z0-9_-]+)\/v1\/chat\/completions$/.exec(req.url);
+   if(req.method!=='POST'||!match){res.writeHead(404);res.end();return;}
+   let body='',size=0;for await(const chunk of req){size+=chunk.length;if(size>16*1024*1024)throw Error('Request too large');body+=chunk;}
+   const parsed=JSON.parse(body);nativeRequest(parsed,this.options);
+   const pending=this.tail.then(()=>this.dispatch(match[1],parsed));this.tail=pending.catch(()=>{});
+   const r=await pending;res.writeHead(r.status,{'content-type':r.contentType});res.end(r.body);
+  }catch{res.writeHead(400,{'content-type':'application/json'});res.end(JSON.stringify({error:{message:'Invalid local gateway request'}}));}
+ });}
+}

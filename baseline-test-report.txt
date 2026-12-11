@@ -1,0 +1,25 @@
+✔ adapter selects at turn boundary, records actual usage, and pins on off command (3.830083ms)
+✔ adapter refuses a paid live configuration before registering hooks (0.707333ms)
+✔ signal engine respects configured command threshold rather than a hidden earlier threshold (0.903708ms)
+✔ signal engine respects independent test and stalled-progress thresholds (0.699333ms)
+✔ warm frontier can be cheaper than cold economy despite cheaper base price (1.41325ms)
+✔ path floor survives malicious economy advice and path variants (0.3345ms)
+✔ output forecast can reverse a cache-only switching conclusion (0.081792ms)
+✔ unknown scope fails closed; decoy text cannot establish trusted scope (0.115709ms)
+✔ TTL boundary and compaction invalidate warm cache (0.209666ms)
+✔ budget stops execution rather than lowering a security floor (0.213959ms)
+✔ two independent signals step up and clean turns permit stepping down (0.204208ms)
+✔ actual usage uses disjoint categories, rejects bad counts and double completion (0.1975ms)
+✔ estimates alone never create a warm cache and routing off selects pinned (0.133209ms)
+✔ engines are swappable without policy mutation (0.604291ms)
+✔ fresh child prompt includes written spec without parent history and preserves parent state (1.108792ms)
+✔ child cannot expand trusted scope using path traversal, sibling prefixes or ticket instructions (0.365042ms)
+✔ child budgets and deadlines cannot exceed parent authorization (0.222459ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.39525

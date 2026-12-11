@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "sourceAudit": true,
+  "exportAudit": true,
+  "zipPrivateIdentifierMatches": 0,
+  "gitAuthorIdentity": "project pseudonym",
+  "redactionsDisclosedIn": "PRIVACY.md",
+  "privateConnectionSettings": "external file, not archived",
+  "predictionCommit": "5cbb4188048f3f23b94daee1fede6ddcfc86c3f6",
+  "officialHeldoutTasksRun": 0,
+  "realInferenceRequestsDuringRunnerWork": 0
+}

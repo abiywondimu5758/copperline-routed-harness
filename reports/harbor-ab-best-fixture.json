@@ -1,0 +1,209 @@
+{
+  "official": false,
+  "complete": true,
+  "plannedPairs": 3,
+  "recordedPairs": 3,
+  "configurations": {
+    "A": {
+      "costBreakdownUsd": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "cacheHitRate": 0.0,
+      "medianLlmCallSeconds": 0.003,
+      "medianTaskWallSeconds": 15.793475,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 0,
+      "passed": 1,
+      "requiredTasks": 1,
+      "recordedTasks": 1,
+      "apiCostPerPassedTaskUsd": 0.0,
+      "perTask": [
+        {
+          "configuration": "A",
+          "taskId": "authored-integration-fixture",
+          "integrityComplete": true,
+          "reward": 1.0,
+          "passed": true,
+          "exceptionType": null,
+          "accountingComplete": true,
+          "inputTokens": 600,
+          "outputTokens": 60,
+          "cachedInputTokens": 0,
+          "uncachedInputTokens": 600,
+          "cacheHitRate": 0.0,
+          "paidApiCostUsd": 0,
+          "paidApiCostBreakdown": {
+            "uncachedInput": 0,
+            "cachedInput": 0,
+            "cacheWrite": 0,
+            "output": 0
+          },
+          "priceBasis": "zero local API prices; hardware/electricity excluded",
+          "llmCallLatenciesMs": [
+            4,
+            2,
+            2,
+            3,
+            4,
+            3
+          ],
+          "medianLlmCallSeconds": 0.003,
+          "taskWallSeconds": 15.793475,
+          "agentWallSeconds": 1.383093,
+          "switchCount": 0,
+          "physicalModelSwitchCount": 0,
+          "freshContextAssignments": 1,
+          "modelMix": {
+            "qwen3.8:27b": 6
+          },
+          "rawJob": "reports/harbor-matrix-fixture-20261211-132306/fixture-A",
+          "cleanup": {
+            "status": "passed",
+            "ownedModelsReleased": true,
+            "apiCashSpendUsd": 0
+          },
+          "rawResultSha256": "280220402d4aacf743acf7a1adeb81abab7a4745402335fb5b7bc458fc94895b"
+        }
+      ]
+    },
+    "B": {
+      "costBreakdownUsd": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "cacheHitRate": 0.0,
+      "medianLlmCallSeconds": 0.003,
+      "medianTaskWallSeconds": 15.653078,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 0,
+      "passed": 1,
+      "requiredTasks": 1,
+      "recordedTasks": 1,
+      "apiCostPerPassedTaskUsd": 0.0,
+      "perTask": [
+        {
+          "configuration": "B",
+          "taskId": "authored-integration-fixture",
+          "integrityComplete": true,
+          "reward": 1.0,
+          "passed": true,
+          "exceptionType": null,
+          "accountingComplete": true,
+          "inputTokens": 600,
+          "outputTokens": 60,
+          "cachedInputTokens": 0,
+          "uncachedInputTokens": 600,
+          "cacheHitRate": 0.0,
+          "paidApiCostUsd": 0,
+          "paidApiCostBreakdown": {
+            "uncachedInput": 0,
+            "cachedInput": 0,
+            "cacheWrite": 0,
+            "output": 0
+          },
+          "priceBasis": "zero local API prices; hardware/electricity excluded",
+          "llmCallLatenciesMs": [
+            4,
+            3,
+            2,
+            29,
+            3,
+            2
+          ],
+          "medianLlmCallSeconds": 0.003,
+          "taskWallSeconds": 15.653078,
+          "agentWallSeconds": 1.350308,
+          "switchCount": 0,
+          "physicalModelSwitchCount": 0,
+          "freshContextAssignments": 1,
+          "modelMix": {
+            "gpt-oss:20b": 6
+          },
+          "rawJob": "reports/harbor-matrix-fixture-20261211-132306/fixture-B",
+          "cleanup": {
+            "status": "passed",
+            "ownedModelsReleased": true,
+            "apiCashSpendUsd": 0
+          },
+          "rawResultSha256": "37c18bf42904885fdc5679c2b1752a7236b68b07fdad2e3ccacea3ece913dc86"
+        }
+      ]
+    },
+    "Best": {
+      "costBreakdownUsd": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "cacheHitRate": 0.0,
+      "medianLlmCallSeconds": 0.0035,
+      "medianTaskWallSeconds": 15.65969,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 2,
+      "passed": 1,
+      "requiredTasks": 1,
+      "recordedTasks": 1,
+      "apiCostPerPassedTaskUsd": 0.0,
+      "perTask": [
+        {
+          "configuration": "Best",
+          "taskId": "authored-integration-fixture",
+          "integrityComplete": true,
+          "reward": 1.0,
+          "passed": true,
+          "exceptionType": null,
+          "accountingComplete": true,
+          "inputTokens": 600,
+          "outputTokens": 60,
+          "cachedInputTokens": 0,
+          "uncachedInputTokens": 600,
+          "cacheHitRate": 0.0,
+          "paidApiCostUsd": 0,
+          "paidApiCostBreakdown": {
+            "uncachedInput": 0,
+            "cachedInput": 0,
+            "cacheWrite": 0,
+            "output": 0
+          },
+          "priceBasis": "zero local API prices; hardware/electricity excluded",
+          "llmCallLatenciesMs": [
+            5,
+            2,
+            3,
+            5,
+            4,
+            2
+          ],
+          "medianLlmCallSeconds": 0.0035,
+          "taskWallSeconds": 15.65969,
+          "agentWallSeconds": 1.377479,
+          "switchCount": 0,
+          "physicalModelSwitchCount": 2,
+          "freshContextAssignments": 1,
+          "modelMix": {
+            "qwen3.8:27b": 3,
+            "gpt-oss:20b": 3
+          },
+          "rawJob": "reports/harbor-matrix-fixture-20261211-132306/fixture-Best",
+          "cleanup": {
+            "status": "passed",
+            "ownedModelsReleased": true,
+            "apiCashSpendUsd": 0
+          },
+          "rawResultSha256": "ae651d7f9c56df83324757ce1da603d1b130dafb9f99a5ff9ba67736bda572e9"
+        }
+      ]
+    }
+  },
+  "claims": "No ranking or savings conclusion without complete comparable heldout evidence",
+  "status": "passed",
+  "realInference": false,
+  "network": "all task containers network_mode:none",
+  "job": "reports/harbor-matrix-fixture-20261211-132306"
+}
