@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "preparedDate": "2026-12-11",
+  "basis": "pre-heldout; prior authored local development evidence only",
+  "window": "first A/B/Best attempt on each of the five exact heldout IDs",
+  "requiredFirstAttempts": 15,
+  "conditionalConfiguration": "local Ollama; Qwen3.8 27B and GPT-OSS 20B; serialized requests; sequential model residency; zero API spending",
+  "events": [
+    {"id":"P1","incident":"long_lived_adapter_stale_credential","probability":0.05,"positiveEvidence":"retained invalid credential plus healthy upstream and successful fresh credential","exclusions":["unexplained 401 or 403","intentional development fault"]},
+    {"id":"P2","incident":"provider_usage_contract_incompatibility","probability":0.15,"positiveEvidence":"delivered reply with incompatible required usage fields or proven loss/misclassification of supplied token/cache fields","exclusions":["optional cache count explicitly unknown","intentional development fault"]},
+    {"id":"P3","incident":"aggregate_shared_provider_quota","probability":0.02,"positiveEvidence":"verified shared upstream request/token quota exhausted by aggregate workers","exclusions":["local maximum-call guard","GPU load delay","generic 429 without quota evidence","intentional development fault"]}
+  ],
+  "unobservedOutcome": null,
+  "brierScore": null,
+  "coverage": "0/3; no official heldout attempts",
+  "revisionRule": "configuration changes require a new genuine pre-run commit; preserve prior versions"
+}

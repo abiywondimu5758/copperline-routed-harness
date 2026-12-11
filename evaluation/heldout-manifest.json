@@ -1,0 +1,39 @@
+{
+  "dataset": "swe-rebench",
+  "purpose": "official shared heldout list; exclude from tuning",
+  "receivedDate": "2026-12-11",
+  "source": "User-supplied URLs and screenshot of lead tutor announcement in all-announcement, 2026-12-11 14:33 Africa/Addis_Ababa",
+  "taskIds": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+  ],
+  "urls": [
+    "https://hub.harborframework.com/tasks/swe-rebench/nesquena__hermes-webui-330_interface",
+    "https://hub.harborframework.com/tasks/swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+    "https://hub.harborframework.com/tasks/swe-rebench/copier-org__copier-2646",
+    "https://hub.harborframework.com/tasks/swe-rebench/olofk__fusesoc-776_interface",
+    "https://hub.harborframework.com/tasks/swe-rebench/sigma67__ytmusicapi-909_interface"
+  ],
+  "taskCount": 5,
+  "requiredConfigurations": [
+    "A",
+    "B",
+    "Best"
+  ],
+  "plannedTaskConfigurationPairs": 15,
+  "tasksRun": 0,
+  "problemDetailsOpened": false,
+  "predictionsCommitted": false,
+  "heldoutExecutionEnabled": false,
+  "pendingGates": [
+    "Finish actual general Harbor evaluation adapter and A/B/Best runner",
+    "Resolve local-model two-provider and nominal-price eligibility with coordinator",
+    "Freeze policy and models before heldout evaluation",
+    "Create and commit PREDICTIONS.md with actual git history evidence before first heldout run",
+    "Receive user authorization to start the official evaluation"
+  ],
+  "idListSha256": "bd666cabdeb23998b367732b0c1e0f9835ef9d5c2f5b15d7c427036f3a0d97f0"
+}
