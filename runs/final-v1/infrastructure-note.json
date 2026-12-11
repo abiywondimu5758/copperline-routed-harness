@@ -1,0 +1,13 @@
+{
+  "kind": "infrastructure attempt before any model execution",
+  "runId": "final-v1",
+  "configuration": "A",
+  "taskId": "nesquena__hermes-webui-330_interface",
+  "cause": "NVM-installed Pi was absent from a fresh shell PATH during adapter configure",
+  "inferenceRequests": 0,
+  "verifierOutcome": null,
+  "treatment": "retain original setup failure; start full comparable matrix after bootstrap-only correction",
+  "modelsPolicyAndLimitsChanged": false,
+  "predictionProbabilitiesChanged": false,
+  "nextRunId": "final-v2"
+}

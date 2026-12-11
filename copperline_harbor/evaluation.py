@@ -19,6 +19,11 @@ class CopperlineEvaluationPi(Pi):
         if configuration not in ('A','B','Best'):raise ValueError('Unknown configuration')
         self.configuration=configuration;self.parameters=parameters;self.fixture=fixture
         super().__init__(*args,configuration=configuration,parameters=parameters or {},fixture=fixture,**kwargs)
+    async def exec_as_agent(self,environment,command,env=None,cwd=None,timeout_sec=None):
+        # Every Harbor exec is a fresh shell; load the pinned installation's NVM PATH.
+        bootstrap='if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; '
+        return await super().exec_as_agent(environment,command=bootstrap+command,env=env,cwd=cwd,timeout_sec=timeout_sec)
+
     @staticmethod
     def name():return 'copperline-evaluation-pi'
     @property

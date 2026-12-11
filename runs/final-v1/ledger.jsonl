@@ -1,0 +1,2 @@
+{"event": "task_started", "configuration": "A", "taskId": "nesquena__hermes-webui-330_interface", "at": "2026-12-11T13:35:29.524443+00:00", "predictionCommit": "5cbb4188048f3f23b94daee1fede6ddcfc86c3f6", "repositoryCommit": "37f7d8c9d4127fd7b0e636c068339e7cd5a71d08"}
+{"event": "task_finished", "configuration": "A", "taskId": "nesquena__hermes-webui-330_interface", "at": "2026-12-11T13:41:18.400725+00:00", "integrityComplete": false, "metrics": "runs/final-v1/A-nesquena__hermes-webui-330_interface.metrics.json"}

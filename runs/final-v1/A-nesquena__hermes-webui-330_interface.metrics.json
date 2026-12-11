@@ -1,0 +1,30 @@
+{
+  "configuration": "A",
+  "taskId": "nesquena__hermes-webui-330_interface",
+  "integrityComplete": false,
+  "reward": null,
+  "passed": false,
+  "exceptionType": "NonZeroAgentExitCodeError",
+  "accountingComplete": false,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "cachedInputTokens": 0,
+  "uncachedInputTokens": null,
+  "cacheHitRate": null,
+  "paidApiCostUsd": null,
+  "paidApiCostBreakdown": null,
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [],
+  "medianLlmCallSeconds": null,
+  "taskWallSeconds": 346.934036,
+  "agentWallSeconds": null,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {},
+  "rawJob": "runs/final-v1/A-nesquena__hermes-webui-330_interface",
+  "cleanup": {
+    "status": "missing"
+  },
+  "rawResultSha256": "4d48e93ef3b846aef326c34da2859e9a4752cf7f8e946196a342d1b65022cad9"
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26558-6bd4-7210-a441-83b5b7971684",
+  "agent": {
+    "name": "copperline-evaluation-pi",
+    "version": "1.8.0",
+    "model_name": "copperline-local/gpt-oss:20b"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T13:43:43.417Z",
+      "source": "user",
+      "message": "Local integration fixture, not a SWE-rebench or held-out evaluation task.\nUse the registered scoped child tool to write docs/answer.txt with \"child verified\", then apply the validated proposal. The fixture provider scripts this sequence so the test measures integration and isolation, not language-model task quality.",
+      "extra": {
+        "pi_event_id": "1807f649",
+        "pi_parent_id": "f7359269"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T13:43:43.516Z",
+      "source": "agent",
+      "model_name": "copperline-local/gpt-oss:20b",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "ollama-1-tool-0",
+          "function_name": "copperline_subtask",
+          "arguments": {
+            "id": "fixture-child",
+            "objective": "Write docs/answer.txt with child verified followed by a newline",
+            "allowedPaths": [
+              "docs"
+            ],
+            "context": "Authored offline fixture. Required content is child verified.",
+            "acceptance": [
+              "Independent verifier checks file content"
+            ],
+            "budgetUsd": 0,
+            "timeoutMs": 15000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "ollama-1-tool-0",
+            "content": "{\"id\":\"fixture-child\",\"status\":\"proposal_ready\",\"exitCode\":0,\"timedOut\":false,\"outputLimitExceeded\":false,\"wallMs\":511,\"taskAccepted\":false,\"acceptanceChecksRun\":false,\"receipt\":{\"kind\":\"task_receipt\",\"task\":1,\"modelMix\":{\"economy\":3},\"childReceipts\":[],\"outputTokens\":30,\"inputTokens\":300,\"cacheReadTokens\":0,\"observedCostEstimateSubtotalUsd\":0,\"accountingComplete\":true,\"haltReason\":null,\"cacheHitRate\":null,\"pinnedNextCallCounterfactualEstimateUsd\":0,\"cacheAccounting\":\"Native cache split may be unavailable; no cache-hit-rate or savings claim\",\"priceBasis\":\"Zero local API charge; hardware/electricity not measured\",\"counterfactualLabel\":\"All-input-uncached pinned-price estimate using observed token totals; not measured savings\",\"taskOutcome\":\"agent_loop_ended; acceptance tests must establish success\"},\"estimatedCostUsd\":0,\"accountingComplete\":true,\"changes\":[{\"path\":\"docs/answer.txt\",\"beforeSha256\":null,\"afterSha256\":\"49d5c558d1aa23af4d2f306dca8191304fb8d7edbfd65b1a1da66ac8ad0f9412\",\"contentBase64\":\"Y2hpbGQgdmVyaWZpZWQK\"}],\"output\":\"Authored fixture complete; independent verifier establishes acceptance.\",\"failure\":null}",
+            "extra": {
+              "tool_name": "copperline_subtask",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f8a3c6ce",
+        "pi_parent_id": "1807f649",
+        "provider": "copperline-local",
+        "api": "openai-completions",
+        "response_id": "ollama-1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T13:43:44.042Z",
+      "source": "agent",
+      "model_name": "copperline-local/gpt-oss:20b",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "ollama-5-tool-0",
+          "function_name": "copperline_apply_subtask",
+          "arguments": {
+            "id": "fixture-child"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "ollama-5-tool-0",
+            "content": "{\"changed\":[\"docs/answer.txt\"],\"acceptanceChecksRun\":false}",
+            "extra": {
+              "tool_name": "copperline_apply_subtask",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d98965b",
+        "pi_parent_id": "b7b8b3cc",
+        "provider": "copperline-local",
+        "api": "openai-completions",
+        "response_id": "ollama-5",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T13:43:44.053Z",
+      "source": "agent",
+      "model_name": "copperline-local/gpt-oss:20b",
+      "message": "Authored fixture complete; independent verifier establishes acceptance.",
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 10,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 110
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "975773d4",
+        "pi_parent_id": "a92ab82d",
+        "provider": "copperline-local",
+        "api": "openai-completions",
+        "response_id": "ollama-6",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "stop"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 300,
+    "total_completion_tokens": 30,
+    "total_cached_tokens": 0,
+    "total_steps": 4,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 330
+    }
+  }
+}

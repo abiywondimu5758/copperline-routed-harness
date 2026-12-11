@@ -1,3 +1,5 @@
+test_adapter_loads_nvm_for_each_fresh_shell (test_runner.BootstrapTests.test_adapter_loads_nvm_for_each_fresh_shell) ... Executing <Task finished name='Task-2' coro=<BootstrapTests.test_adapter_loads_nvm_for_each_fresh_shell() done, defined at <PROJECT_ROOT>/tests/test_runner.py:39> result=None created at <PROJECT_ROOT>/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/asyncio/runners.py:101> took 0.171 seconds
+ok
 test_execute_refused_before_any_harbor_import_or_private_access (test_runner.RunnerTests.test_execute_refused_before_any_harbor_import_or_private_access) ... ok
 test_nonzero_or_parallel_configuration_refused (test_runner.RunnerTests.test_nonzero_or_parallel_configuration_refused) ... ok
 test_plan_is_exactly_five_by_three_without_execution (test_runner.RunnerTests.test_plan_is_exactly_five_by_three_without_execution) ... ok
@@ -6,6 +8,6 @@ test_summary_never_accepts_extra_or_duplicate_tasks (test_runner.RunnerTests.tes
 test_zero_pass_cost_is_undefined (test_runner.RunnerTests.test_zero_pass_cost_is_undefined) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.226s
+Ran 7 tests in 0.323s
 
 OK

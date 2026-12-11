@@ -11,7 +11,8 @@ class RunnerTests(unittest.TestCase):
  def test_execute_refused_before_any_harbor_import_or_private_access(self):
   with patch.object(runner,'execute',side_effect=AssertionError('must not execute')):
    with self.assertRaisesRegex(ValueError,'not explicitly authorized'):runner.main(['--execute','--run-id','must-not-run'])
-   with self.assertRaisesRegex(ValueError,'Coordinator approval'):runner.authorize(True)
+   with patch.object(runner,'build_plan',return_value={'eligibility':{'approved':False,'basis':None,'status':'awaiting-coordinator'}}):
+    with self.assertRaisesRegex(ValueError,'Coordinator approval'):runner.authorize(True)
  def test_nonzero_or_parallel_configuration_refused(self):
   baseline=runner.parameters()
   for key,value in [('cashBudgetUsd',1),('concurrentTrials',2),('automaticRetries',1)]:
@@ -33,3 +34,14 @@ class RunnerTests(unittest.TestCase):
    p=Path(d)/'data.json';p.write_text(text);self.assertTrue(audit(Path(d)));scrub_tree(Path(d));self.assertFalse(audit(Path(d)))
    result=json.loads(p.read_text());self.assertEqual(result['tokens'],123);self.assertEqual(result['seconds'],1.5);self.assertNotIn(ip,p.read_text());self.assertNotIn(home,p.read_text())
 if __name__=='__main__':unittest.main()
+
+class BootstrapTests(unittest.IsolatedAsyncioTestCase):
+ async def test_adapter_loads_nvm_for_each_fresh_shell(self):
+  from unittest.mock import AsyncMock
+  from copperline_harbor.evaluation import CopperlineEvaluationPi
+  from harbor.agents.installed.pi import Pi
+  instance=object.__new__(CopperlineEvaluationPi)
+  with patch.object(Pi,'exec_as_agent',new_callable=AsyncMock) as execute:
+   await instance.exec_as_agent(object(),'pi --version',env={'PUBLIC_TEST':'1'},cwd='/workspace')
+   command=execute.call_args.kwargs['command']
+   self.assertIn('nvm/nvm.sh',command);self.assertTrue(command.endswith('pi --version'));self.assertEqual(execute.call_args.kwargs['cwd'],'/workspace')
