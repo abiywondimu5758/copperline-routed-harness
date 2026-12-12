@@ -1,0 +1,16 @@
+{
+  "javascriptTestsPassed": 46,
+  "javascriptTestsFailed": 0,
+  "offlineHarborFixturesPassed": 3,
+  "fixtureJob": "reports/harbor-matrix-fixture-20261212-183846",
+  "realInference": false,
+  "heldoutTasks": 0,
+  "sourceSha256": {
+    "src/extension.js": "176d722cbd821c174312083697cb9d4a1d4b1aaaec4a5b51eb4bd130e3534b88",
+    "scripts/harbor-ollama-runtime.mjs": "1feb4ec3e6980742d6a9930ba41902f4d3b3d9a57c70eeadb9fd61b3b9a903e5",
+    "tests/extension.test.js": "85c79c14a4d2593c12cce2f3c1afe3a1dc9a7c94dc0e5bf867ff3277abc24471"
+  },
+  "parentSetActiveToolsCallAbsent": true,
+  "legacyParentOverrideRejected": true,
+  "tenxResubmitted": false
+}

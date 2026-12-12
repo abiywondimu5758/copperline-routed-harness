@@ -65,3 +65,5 @@ Post-interview feedback corrections are tracked in [FEEDBACK-RESPONSE.md](FEEDBA
 Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The input is preserved with a nonempty-line register under audit/. Remaining baseline, cache-identity, calibration and measurement gaps are explicitly disclosed in KNOWN_GAPS.md.
 
 Deadline-limited evidence recovery: [FAST-EVIDENCE-RECOVERY.md](FAST-EVIDENCE-RECOVERY.md). Six omitted requests have recoverable native counts in a separate reconstruction; original metrics remain unchanged. Recorded-journal completeness does not establish complete capture of every upstream request.
+
+Parent-tool preservation correction: [PARENT-TOOLS-FIX.md](PARENT-TOOLS-FIX.md). The final extension removes parent setActiveTools calls and rejects activeTools overrides before registration. Historical parameter files and results are preserved; their parent tool-list changes are not relabeled as compliant new runs. Child scope restrictions remain child-only.

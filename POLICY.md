@@ -29,3 +29,5 @@ The reference thresholds are two failed commands, one failed test or three no-pr
 A confidence of 0.9 is an advice value, not a measured 90% patch-success probability. A latency target is not a guaranteed completion SLA. A child budget is a forecast allocation, not an exact invoice cap. See [docs/SWITCH-ECONOMICS.md](docs/SWITCH-ECONOMICS.md) and [docs/OPERATIONS-AND-TRADEOFFS.md](docs/OPERATIONS-AND-TRADEOFFS.md) for worked consequences.
 
 Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The input is preserved with a nonempty-line register under audit/. Remaining baseline, cache-identity, calibration and measurement gaps are explicitly disclosed in KNOWN_GAPS.md.
+
+Parent-tool preservation correction: [PARENT-TOOLS-FIX.md](PARENT-TOOLS-FIX.md). The final extension removes parent setActiveTools calls and rejects activeTools overrides before registration. Historical parameter files and results are preserved; their parent tool-list changes are not relabeled as compliant new runs. Child scope restrictions remain child-only.

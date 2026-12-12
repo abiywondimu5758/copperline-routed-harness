@@ -17,7 +17,7 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
   fs.writeFileSync(path.join(dir,'models.json'),JSON.stringify({providers:{offline:{baseUrl:'http://127.0.0.1:1/parent/v1',api:'openai-completions',apiKey:'dummy-local-only',models:[{id:'frontier',cost:{input:0,output:0,cacheRead:0,cacheWrite:0}}]}}}));
   try{
     const hooks={},commands={};let selected,aborted=false;
-    extension({on:(n,f)=>hooks[n]=f,registerCommand:(n,c)=>commands[n]=c,setModel:async m=>{selected=m;return true;},setThinkingLevel:()=>{},exec:async(command,args,options)=>{assert.equal(command,'node');assert.deepEqual(args,['check.mjs']);assert.equal(options.timeout,10000);return{code:1,stdout:'',stderr:'trusted check failed'};}});
+    extension({setActiveTools:()=>{assert.fail("Parent tool list must remain owned by Pi");},on:(n,f)=>hooks[n]=f,registerCommand:(n,c)=>commands[n]=c,setModel:async m=>{selected=m;return true;},setThinkingLevel:()=>{},exec:async(command,args,options)=>{assert.equal(command,'node');assert.deepEqual(args,['check.mjs']);assert.equal(options.timeout,10000);return{code:1,stdout:'',stderr:'trusted check failed'};}});
     const ctx={model:{provider:'offline',id:'frontier'},modelRegistry:{find:(provider,id)=>({provider,id})},
       ui:{setStatus:()=>{},notify:()=>{}},getSystemPrompt:()=>'',getContextUsage:()=>({tokens:10}),
       sessionManager:{getBranch:()=>[]},abort:()=>{aborted=true;},waitForIdle:async()=>{}};
@@ -71,5 +71,11 @@ test('adapter refuses a paid live configuration before registering hooks',()=>{
 test('final release refuses every historical parent-context transformation flag',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'copperline-context-deny-'));const config=path.join(dir,'config.json');const old=process.env.COPPERLINE_CONFIG;
  try{process.env.COPPERLINE_CONFIG=config;for(const flag of ['experimentalContextProjection','experimentalCodingGuidance','experimentalVerificationContinuations']){fs.writeFileSync(config,JSON.stringify({[flag]:true}));assert.throws(()=>extension({}),/forbids parent context transformations/);}}
+ finally{if(old===undefined)delete process.env.COPPERLINE_CONFIG;else process.env.COPPERLINE_CONFIG=old;fs.rmSync(dir,{recursive:true});}
+});
+
+test('parent tool overrides fail before any extension hook or tool is registered',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'copperline-tools-deny-'));const config=path.join(dir,'config.json');const old=process.env.COPPERLINE_CONFIG;let touched=false;
+ try{process.env.COPPERLINE_CONFIG=config;for(const activeTools of [[],['read','write','bash'],null]){fs.writeFileSync(config,JSON.stringify({activeTools}));assert.throws(()=>extension({on:()=>{touched=true;},registerTool:()=>{touched=true;},setActiveTools:()=>{touched=true;}}),/Parent tool-list overrides are forbidden/);assert.equal(touched,false);}}
  finally{if(old===undefined)delete process.env.COPPERLINE_CONFIG;else process.env.COPPERLINE_CONFIG=old;fs.rmSync(dir,{recursive:true});}
 });

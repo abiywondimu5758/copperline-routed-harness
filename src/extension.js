@@ -21,6 +21,7 @@ export default function extension(pi) {
   const configPath=process.env.COPPERLINE_CONFIG;
   if(!configPath) throw Error('COPPERLINE_CONFIG must point to an explicit container config');
   const config=JSON.parse(fs.readFileSync(configPath,'utf8'));
+  if(Object.prototype.hasOwnProperty.call(config,'activeTools'))throw Error('Parent tool-list overrides are forbidden; Pi owns parent tools');
   for(const flag of ['experimentalContextProjection','experimentalCodingGuidance','experimentalVerificationContinuations'])if(config[flag]===true)throw Error('Final brief forbids parent context transformations: '+flag);
   const mock=config.execution==='loopback-mock';
   const local=config.execution==='ollama-local';
@@ -86,10 +87,6 @@ export default function extension(pi) {
     }});
   }
   pi.on('session_start',(_event,ctx)=>{
-    if(config.activeTools){
-      if(!Array.isArray(config.activeTools)||!config.activeTools.every(x=>['read','write','bash','copperline_subtask','copperline_apply_subtask','copperline_protocol_error'].includes(x)))throw Error('Invalid post-development toolset');
-      pi.setActiveTools(config.activeTools);
-    }
     write({kind:'extension_loaded',piVersion:'1.8.0',execution:config.execution,policyVersion:config.policy.version});
     ctx.ui.setStatus('route','Copperline router ready');
   });
