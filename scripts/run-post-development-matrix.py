@@ -32,7 +32,12 @@ async def run(args):
  dirty=[line for line in git('status','--porcelain').splitlines() if not line[3:].startswith(('runs/','traces/'))]
  if dirty:raise ValueError('Commit reviewed source before post-development execution')
  if audit(ROOT):raise ValueError('Privacy audit failed')
- frozen=read(ROOT/'runs/frozen-evidence-sha256.json');assert all(sha(ROOT/n)==digest for n,digest in frozen.items())
+ frozen=read(ROOT/'runs/frozen-evidence-sha256.json')
+ export_check=ROOT/'reports/final-release-check.json'
+ omitted_auth=set(read(export_check).get('intentionallyOmittedAuthFiles',[])) if export_check.exists() else set()
+ def frozen_matches():
+  return all((not (ROOT/n).exists() and n in omitted_auth and Path(n).name=='auth.json') or ((ROOT/n).is_file() and sha(ROOT/n)==digest) for n,digest in frozen.items())
+ assert frozen_matches()
  if not args.run_id or not re.fullmatch(r'post-development-v[2-9][0-9]*',args.run_id):raise ValueError('Explicit new post-development-v2 or later round ID required')
  private_settings();empty();source=git('rev-parse','HEAD');original=read(ROOT/'runs/final-v2/execution.json');ids=heldout()['taskIds'];out=ROOT/'runs'/args.run_id;lock=ROOT/'runs/.execution-lock';fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.write(fd,str(os.getpid()).encode());os.close(fd)
  try:
@@ -59,7 +64,7 @@ async def run(args):
      empty()
     except Exception as error:
      scrub_tree(out/name);append(ledger,{'event':'task_error','configuration':c,'taskId':task,'at':now(),'message':redact(str(error)),'noAutomaticRetry':True});raise
-  ms=[read(p) for p in out.glob('*.metrics.json')];summary=summarize(ms,ids,False);summary['evaluationLabel']=args.run_id+'; not original first-attempt evidence';(out/'metrics.json').write_text(json.dumps(summary,indent=2)+'\n');assert all(sha(ROOT/n)==digest for n,digest in frozen.items());assert all(sha(ROOT/n)==digest for n,digest in previous.items());print('POST_DEVELOPMENT_MATRIX_FINISHED',flush=True)
+  ms=[read(p) for p in out.glob('*.metrics.json')];summary=summarize(ms,ids,False);summary['evaluationLabel']=args.run_id+'; not original first-attempt evidence';(out/'metrics.json').write_text(json.dumps(summary,indent=2)+'\n');assert frozen_matches();assert all(sha(ROOT/n)==digest for n,digest in previous.items());print('POST_DEVELOPMENT_MATRIX_FINISHED',flush=True)
  finally:scrub_tree(out);lock.unlink(missing_ok=True)
 p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--resume',action='store_true');p.add_argument('--fixture',action='store_true');p.add_argument('--run-id');p.add_argument('--parameters-file',default='post-development-configurations.json');args=p.parse_args();os.environ['HARBOR_TELEMETRY']='0';os.environ['LITELLM_LOCAL_MODEL_COST_MAP']='True'
 try:asyncio.run(run(args))

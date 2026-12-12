@@ -12,3 +12,5 @@
 10. Prediction outcome coverage is only 1/3; full Brier is unavailable. Official benchmark player/production generalization is not established.
 
 Privacy export: per-run auth.json files are excluded. The original frozen manifest still identifies their hashes; all other frozen evidence bytes are unchanged. These deployment auth artifacts are not required verifier evidence.
+
+Reproduction integrity checks permit only the exact omitted auth.json paths listed in reports/final-release-check.json to be absent. All other frozen file hashes remain mandatory; existing auth files must still match their recorded hash.
