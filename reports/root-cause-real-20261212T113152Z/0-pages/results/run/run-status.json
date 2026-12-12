@@ -1,0 +1,8 @@
+{
+  "purpose": "local-development-only; no official heldout evaluation",
+  "piExitCode": null,
+  "semanticAcceptance": "not established; independent tests required",
+  "apiCashSpendUsd": 0,
+  "hardwareElectricityCost": "not measured",
+  "officialHeldout": false
+}

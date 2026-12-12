@@ -1,0 +1,21 @@
+{
+  "case": "pages",
+  "model": "gpt-oss:20b",
+  "externalTestsPassed": true,
+  "externalVerifierOutput": "{\"status\": \"passed\", \"checks\": 10}",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 56.50572991700028,
+  "deliveredCalls": 8,
+  "inputTokens": 22710,
+  "outputTokens": 2948,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 0,
+  "contextStops": 0,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/root-cause-real-20261212T120704Z/0-pages"
+}

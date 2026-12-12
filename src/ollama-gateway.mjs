@@ -63,6 +63,35 @@ export function nativeRequest(body,{contextTokens=16384,maxOutputTokens=2048}={}
   think:body.model==='gpt-oss:20b'?(['none','minimal'].includes(effort)?'low':effort):!['none','minimal'].includes(effort),
   options:{num_ctx:contextTokens,num_predict:Math.min(requested,maxOutputTokens),temperature:body.temperature??0}};
 }
+export function structuredToolRequest(native){
+ if(!native.tools?.length)return native;
+ const tools=native.tools.map(t=>t.function),alternatives=tools.map(t=>({type:'object',properties:{name:{type:'string',enum:[t.name]},arguments:t.parameters},required:['name','arguments'],additionalProperties:false}));
+ // Keep native declarations: GPT-OSS's Harmony template uses .Tools to describe
+ // its callable namespace. Removing them encourages invented tool names even
+ // when equivalent schemas appear in ordinary system text.
+ return {...native,messages:[{role:'system',content:'Use only the declared tools. For a final response use a JSON object with content (final text) and tool_calls (empty array). A JSON tool response may use tool_calls entries {name,arguments}; native tool calls are also accepted. Do not claim execution before receiving results.\n'+JSON.stringify(tools)},...native.messages],format:{type:'object',properties:{content:{type:'string'},tool_calls:{type:'array',items:{anyOf:alternatives}}},required:['content','tool_calls'],additionalProperties:false}};
+}
+export function decodeStructuredTools(raw,body){
+ const allowed=new Set(body.tools.map(t=>t.function.name));
+ const resolveName=name=>allowed.has(name)?name:typeof name==='string'&&name.startsWith('functions.')&&allowed.has(name.slice(10))?name.slice(10):null;
+ const validatedCall=(requested,args)=>{
+  if(!args||typeof args!=='object'||Array.isArray(args))throw Error('Invalid native tool result');
+  const name=resolveName(requested);
+  if(name)return {function:{name,arguments:args}};
+  if(allowed.has('copperline_protocol_error'))return {function:{name:'copperline_protocol_error',arguments:{requestedTool:typeof requested==='string'&&/^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$/.test(requested)?requested:'invalid',availableTools:[...allowed].filter(n=>n!=='copperline_protocol_error')}}};
+  throw Error('Invalid native tool result');
+ };
+ // Some Ollama templates expose a valid native tool_calls result even when a
+ // JSON response format was requested. Validate it, rather than losing usage or
+ // retrying a generation that already completed.
+ if(raw.message?.tool_calls?.length){
+  const calls=raw.message.tool_calls.map(t=>{const f=t.function,args=typeof f?.arguments==='string'?JSON.parse(f.arguments):f?.arguments;return validatedCall(f?.name,args);});
+  return {...raw,message:{...raw.message,tool_calls:calls}};
+ }
+ const parsed=JSON.parse(raw.message?.content??'');
+ if(typeof parsed.content!=='string'||!Array.isArray(parsed.tool_calls)||Object.keys(parsed).some(k=>!['content','tool_calls'].includes(k)))throw Error('Invalid structured tool response');
+ return {...raw,message:{...raw.message,content:parsed.content,tool_calls:parsed.tool_calls.map(t=>validatedCall(t.name,t.arguments))}};
+}
 export function completionResponse(raw,body,id){
  if(raw.model!==body.model)throw Error('Upstream model identity mismatch');
  const message={role:'assistant',content:raw.message?.content??null};
@@ -87,11 +116,12 @@ export function directFetch(url,options){
  });
 }
 export class OllamaGateway{
- constructor({baseUrl,token,receiptPath,contextTokens=16384,maxOutputTokens=2048,timeoutMs=180000,fetchImpl=directFetch,allowTailnetHttp=false,allowHostBridge=false,maxRequests=40,allowedModels=LOCAL_MODELS,sequentialResidency=false,residencyEvent=()=>{}}){
+ constructor({baseUrl,token,receiptPath,contextTokens=16384,maxOutputTokens=2048,timeoutMs=180000,fetchImpl=directFetch,allowTailnetHttp=false,allowHostBridge=false,maxRequests=40,allowedModels=LOCAL_MODELS,sequentialResidency=false,residencyEvent=()=>{},structuredToolModels=[]}){
   const u=validateOllamaUrl(baseUrl,{allowTailnetHttp,allowHostBridge});u.pathname=u.pathname.replace(/\/v1\/?$/,'');this.root=u.toString().replace(/\/$/,'');
   if(!integer(contextTokens)||contextTokens<1024||contextTokens>16384||!integer(maxOutputTokens)||maxOutputTokens<1||maxOutputTokens>2048)throw Error('Local development bounds exceeded');
   if(!Array.isArray(allowedModels)||!allowedModels.length||allowedModels.some(m=>!LOCAL_MODELS.includes(m)))throw Error('Invalid local dispatch allowlist');
   this.allowedModels=[...allowedModels];this.sequentialResidency=sequentialResidency;this.residencyEvent=residencyEvent;this.activeModel=null;this.ownedModels=new Set();
+  if(structuredToolModels.some(m=>!LOCAL_MODELS.includes(m)))throw Error('Invalid structured-tool model');this.structuredToolModels=structuredToolModels;
   this.token=token;this.receiptPath=receiptPath;this.fetch=fetchImpl;this.options={contextTokens,maxOutputTokens};this.timeoutMs=timeoutMs;this.sequence=0;this.maxRequests=maxRequests;this.tail=Promise.resolve();
  }
  async remote(route,data){
@@ -138,30 +168,38 @@ export class OllamaGateway{
   for(const m of models)await this.unloadOwned(m.name);
  }
  async dispatch(caller,body){
-  const id='ollama-'+(++this.sequence),requestStarted=Date.now();let row;
+  const id='ollama-'+(++this.sequence),requestStarted=Date.now();let row,raw,stage='request_validation';
   try{
-   if(this.sequence>this.maxRequests){const e=Error('Local development request limit reached');e.status=429;throw e;}
+   if(this.sequence>this.maxRequests){const e=Error('Local development request limit reached');e.status=429;e.safeKind='local_request_limit';throw e;}
    if(!this.allowedModels.includes(body.model))throw Error('Model blocked by single-model dispatch gate');
-   const native=nativeRequest(body,this.options);
+   let native=nativeRequest(body,this.options);const structured=this.structuredToolModels.includes(body.model)&&Boolean(native.tools?.length);if(structured)native=structuredToolRequest(native);
    // Recheck each call, so replacing a local tag with a cloud alias fails closed.
-   const inventory=await this.inspect();
+   stage='inventory';const inventory=await this.inspect();
    if(this.inventory&&JSON.stringify(this.inventory.models)!==JSON.stringify(inventory.models))throw Error('Local model inventory changed during run');
    this.inventory=inventory;
-   const switchStarted=Date.now();if(this.sequentialResidency)await this.prepareResidency(body.model);
+   stage='residency_prepare';const switchStarted=Date.now();if(this.sequentialResidency)await this.prepareResidency(body.model);
    const residencyPreparationMs=Date.now()-switchStarted;
-   const start=Date.now(),raw=await this.remote('/api/chat',native);
+   stage='upstream_chat';const start=Date.now();raw=await this.remote('/api/chat',native);
    if(this.sequentialResidency){
     const resident=await this.residency('generation_end',{model:body.model});
     if(resident.length!==1||resident[0].name!==body.model)throw Error('Unexpected residency after inference');
     this.activeModel=body.model;
    }
-   const response=completionResponse(raw,body,id),receipt=localReceipt(raw);
-   row={id,caller,status:'delivered',category:'success',receipt,model:body.model,digest:inventory.models[body.model].digest,wallMs:Date.now()-start,requestWallMs:Date.now()-requestStarted,residencyPreparationMs,loadDurationNs:raw.load_duration??null,totalDurationNs:raw.total_duration??null,promptEvalDurationNs:raw.prompt_eval_duration??null,evalDurationNs:raw.eval_duration??null,nativeCounts:{prompt:raw.prompt_eval_count??null,cached:raw.prompt_eval_cached_count??null,output:raw.eval_count??null},thinkingRequested:native.think,contextTokens:native.options.num_ctx,maxOutputTokens:native.options.num_predict};
+   stage='tool_contract_decode';const decoded=structured||(body.tools?.length&&raw.message?.tool_calls?.length)?decodeStructuredTools(raw,body):raw;
+   stage='completion_format';const response=completionResponse(decoded,body,id),receipt=localReceipt(raw);
+   row={id,caller,status:'delivered',category:'success',receipt,toolProtocol:structured?'structured-json':'native',model:body.model,digest:inventory.models[body.model].digest,wallMs:Date.now()-start,requestWallMs:Date.now()-requestStarted,residencyPreparationMs,loadDurationNs:raw.load_duration??null,totalDurationNs:raw.total_duration??null,promptEvalDurationNs:raw.prompt_eval_duration??null,evalDurationNs:raw.eval_duration??null,nativeCounts:{prompt:raw.prompt_eval_count??null,cached:raw.prompt_eval_cached_count??null,output:raw.eval_count??null},thinkingRequested:native.think,contextTokens:native.options.num_ctx,maxOutputTokens:native.options.num_predict};
    return{status:200,...response};
   }catch(error){
    const status=error.status??502;
-   row={id,caller,status:'failed',httpStatus:status,diagnosticKind:error.safeKind??'unclassified_local_or_transport_failure',category:status===401?'authentication':status===403?'permission':status===429?'quota':'transport_outcome_unknown',receipt:{status:'incomplete'},fallbackModelSelected:false};
-   return{status,contentType:'application/json',body:JSON.stringify({error:{message:'Local Ollama request refused or failed; no fallback was used'}})};
+   const localLimit=error.safeKind==='local_request_limit';
+   const safeError=['Invalid native tool result','Invalid structured tool response','Invalid structured tool call','Upstream model identity mismatch'].includes(error.message)?error.message:error.name==='SyntaxError'?'response JSON syntax error':'unclassified';
+   const safeName=n=>typeof n==='string'&&/^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$/.test(n)?n:'invalid';
+   const toolShape=raw?.message?.tool_calls?.map(t=>({name:safeName(t.function?.name),argumentsType:typeof t.function?.arguments,argumentsArray:Array.isArray(t.function?.arguments)}));
+   row={id,caller,status:'failed',httpStatus:status,stage,safeError,toolShape,exposedTools:body.tools?.map(t=>safeName(t.function.name)),nativeToolCallCount:raw?.message?.tool_calls?.length??0,responseContentChars:raw?.message?.content?.length??0,diagnosticKind:error.safeKind??(raw?'response_contract_failure':'unclassified_local_or_transport_failure'),category:localLimit?'local_request_limit':raw?'response_contract':status===401?'authentication':status===403?'permission':status===429?'quota':'transport_outcome_unknown',receipt:localLimit?{status:'complete',totalInputTokens:0,uncachedInputTokens:0,cacheReadTokens:0,outputTokens:0,cacheAccountingKnown:true,upstreamDispatched:false,allowSavingsClaim:false}:raw?localReceipt(raw):{status:'incomplete'},fallbackModelSelected:false};
+   // A completed-but-invalid reply or unknown generation outcome must not be
+   // automatically replayed by an OpenAI-compatible client's 429/5xx policy.
+   const gatewayStatus=localLimit||raw||status>=429?422:status;row.gatewayHttpStatus=gatewayStatus;
+   return{status:gatewayStatus,contentType:'application/json',body:JSON.stringify({error:{message:'Local Ollama request requires review; automatic replay and fallback are disabled'}})};
   }finally{if(row&&this.receiptPath)fs.appendFileSync(this.receiptPath(caller),JSON.stringify(row)+'\n');}
  }
  createServer(){return http.createServer(async(req,res)=>{

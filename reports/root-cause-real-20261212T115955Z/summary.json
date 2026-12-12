@@ -1,0 +1,49 @@
+{
+  "purpose": "root-cause analogues; propagation/lifecycle and interface+pagination; no held-out retries",
+  "apiCashSpendUsd": 0,
+  "hardwareElectricityCost": "not measured",
+  "rows": [
+    {
+      "case": "dispatch",
+      "model": "gpt-oss:20b",
+      "externalTestsPassed": false,
+      "externalVerifierOutput": "",
+      "piExitCode": 0,
+      "runtimeError": null,
+      "wallSeconds": 20.381960041995626,
+      "deliveredCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "allDeliveredUsageComplete": false,
+      "singleModelOnly": false,
+      "contextProjectionEvents": 0,
+      "contextStops": 0,
+      "verificationContinuations": 0,
+      "unloadedBeforeNext": true,
+      "apiCashSpendUsd": 0,
+      "officialHeldout": false,
+      "evidence": "reports/root-cause-real-20261212T115955Z/0-dispatch"
+    },
+    {
+      "case": "pages",
+      "model": "gpt-oss:20b",
+      "externalTestsPassed": false,
+      "externalVerifierOutput": "",
+      "piExitCode": 0,
+      "runtimeError": null,
+      "wallSeconds": 18.971350916996016,
+      "deliveredCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "allDeliveredUsageComplete": false,
+      "singleModelOnly": false,
+      "contextProjectionEvents": 0,
+      "contextStops": 0,
+      "verificationContinuations": 0,
+      "unloadedBeforeNext": true,
+      "apiCashSpendUsd": 0,
+      "officialHeldout": false,
+      "evidence": "reports/root-cause-real-20261212T115955Z/0-pages"
+    }
+  ]
+}

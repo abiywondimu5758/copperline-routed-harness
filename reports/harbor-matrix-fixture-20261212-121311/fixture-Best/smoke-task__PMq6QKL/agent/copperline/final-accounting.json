@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "accountingComplete": true,
+  "requestIds": [
+    "ollama-2",
+    "ollama-3",
+    "ollama-4",
+    "ollama-5",
+    "ollama-6",
+    "ollama-1",
+    "ollama-7",
+    "ollama-8",
+    "ollama-9",
+    "ollama-10"
+  ],
+  "knownUsageRequests": 10,
+  "unknownUsageRequests": 0,
+  "inputTokens": 1000,
+  "outputTokens": 100,
+  "cachedInputTokens": 0,
+  "cacheAccountingKnown": true,
+  "usageBasis": "all raw gateway requests, including maintenance/compaction and child requests; unknown usage is never zero",
+  "journalSha256": {
+    "child-fixture-child.jsonl": "62db928dc9514370d618d9d203a4de91972aba711dd09af028d3368fb7fa66ac",
+    "parent.jsonl": "8cba7933191be4821e02e7e621275cc2051ce01926d274c5d349e10a04948316"
+  }
+}

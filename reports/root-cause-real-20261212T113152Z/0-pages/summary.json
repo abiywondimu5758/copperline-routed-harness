@@ -1,0 +1,21 @@
+{
+  "case": "pages",
+  "model": "qwen3.8:27b",
+  "externalTestsPassed": false,
+  "externalVerifierOutput": "",
+  "piExitCode": 1,
+  "runtimeError": null,
+  "wallSeconds": 79.97156974999234,
+  "deliveredCalls": 7,
+  "inputTokens": 13894,
+  "outputTokens": 2678,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 0,
+  "contextStops": 0,
+  "verificationContinuations": 1,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/root-cause-real-20261212T113152Z/0-pages"
+}

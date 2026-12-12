@@ -1,6 +1,7 @@
 import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';
 import {OllamaGateway} from '../src/ollama-gateway.mjs';import {localConfig} from './ollama-local-runtime.mjs';
 import {nativeHarborFixture} from './native-harbor-fixture.mjs';
+import {finalizeRequestAccounting} from '../src/request-accounting.js';
 const [base,requestFile]=process.argv.slice(2);let gateway,server,fixture;
 async function main(){
  if(!fs.existsSync('/.dockerenv'))throw Error('Container required');
@@ -34,7 +35,7 @@ async function main(){
 let stopping=false;
 async function stop(){
  if(stopping)return;stopping=true;let status='passed';
- try{if(server){server.closeAllConnections();await new Promise(r=>server.close(r));}if(gateway){await gateway.tail;await gateway.releaseOwned();}}catch{status='failed';}
+ try{if(server){server.closeAllConnections();await new Promise(r=>server.close(r));}if(gateway){await gateway.tail;await gateway.releaseOwned();}finalizeRequestAccounting(base);}catch{status='failed';}
  if(fixture)fixture.close();
  fs.writeFileSync(path.join(base,'cleanup.json'),JSON.stringify({status,ownedModelsReleased:status==='passed',apiCashSpendUsd:0}));process.exit(status==='passed'?0:1);
 }

@@ -44,12 +44,16 @@ export class VerificationGuard {
  constructor(){this.dirty=false;this.verified=false;this.reminders=0;this.calls=new Map();}
  call(event){
   const command=event.input?.command??'';
-  this.calls.set(event.toolCallId,{mutation:['edit','write','copperline_apply_subtask'].includes(event.toolName),check:event.toolName==='bash'&&/(?:\b(?:pytest|unittest)\b|\bnpm\s+(?:test|run\s+test)\b|\bnode\s+(?:--test|[^\n;&|]*(?:test|verify)[^\n;&|]*\.(?:m?js)))/i.test(command)});
+  const check=event.toolName==='bash'&&/(?:\b(?:pytest|unittest)\b|\bnpm\s+(?:test|run\s+test)\b|\bnode\s+(?:--test|[^\n;&|]*(?:test|verify)[^\n;&|]*\.(?:m?js)))/i.test(command);
+  const shellMutation=event.toolName==='bash'&&!check&&/(?:\b(?:python\d*|perl|patch|apply_patch|cp|mv|rm|touch)\b|\bsed\s+-i\b|(?:^|\s)(?:cat|printf|echo)\b[^\n]*>)/.test(command);
+  this.calls.set(event.toolCallId,{mutation:shellMutation||['edit','write','copperline_apply_subtask'].includes(event.toolName),check});
  }
  end(event){
   const call=this.calls.get(event.toolCallId);this.calls.delete(event.toolCallId);
   if(call?.mutation&&!event.isError){this.dirty=true;this.verified=false;}
-  if(call?.check&&this.dirty)this.verified=!event.isError;
+  const text=JSON.stringify(event.result?.content??[]);
+  const reportedFailure=/(?:\b[1-9]\d*\s+(?:failed|errors?)\b|AssertionError|FAILED\s+\(|Traceback \(most recent call last\))/i.test(text);
+  if(call?.check&&this.dirty)this.verified=!event.isError&&!reportedFailure;
  }
  reminder({outcome,canContinue,remainingMs,haltReason,truncated}){
   // A settled assistant alone is not runnable yet; the returned custom message

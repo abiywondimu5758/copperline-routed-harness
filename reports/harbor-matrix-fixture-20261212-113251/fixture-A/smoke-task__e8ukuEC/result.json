@@ -1,0 +1,183 @@
+{
+    "schema_version": 1,
+    "id": "f52fabc8-da32-4bcf-b55f-112f8f75b600",
+    "task_name": "smoke-task",
+    "trial_name": "smoke-task__e8ukuEC",
+    "trial_uri": "file://<PROJECT_ROOT>/reports/harbor-matrix-fixture-20261212-113251/fixture-A/smoke-task__e8ukuEC",
+    "task_id": {
+        "path": "<PROJECT_ROOT>/harbor/smoke-task"
+    },
+    "source": null,
+    "task_checksum": "7880f509858e57925cb019b43b9b2e31c34d0c9162c13ddae806797013b6b1f6",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "<PROJECT_ROOT>/harbor/smoke-task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "smoke-task__e8ukuEC",
+        "trials_dir": "<PROJECT_ROOT>/reports/harbor-matrix-fixture-20261212-113251/fixture-A",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "copperline_harbor.evaluation:CopperlineEvaluationPi",
+            "model_name": "copperline-local/qwen3.8:27b",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1800.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "skip_install": true,
+                "configuration": "A",
+                "parameters": {
+                    "version": "1",
+                    "access": "local-ollama-only",
+                    "cashBudgetUsd": 0,
+                    "sequentialResidency": true,
+                    "concurrentTrials": 1,
+                    "samples": 1,
+                    "automaticRetries": 0,
+                    "contextTokens": 16384,
+                    "maxOutputTokens": 2048,
+                    "maxRequestsPerTask": 128,
+                    "taskTimeoutSeconds": 1800,
+                    "configurationOrder": [
+                        "A",
+                        "B",
+                        "Best"
+                    ],
+                    "configurations": {
+                        "A": {
+                            "model": "qwen3.8:27b",
+                            "routing": false,
+                            "effort": "high"
+                        },
+                        "B": {
+                            "model": "gpt-oss:20b",
+                            "routing": false,
+                            "effort": "low"
+                        },
+                        "Best": {
+                            "initialModel": "qwen3.8:27b",
+                            "routing": true,
+                            "engine": "signals"
+                        }
+                    },
+                    "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+                    "limitations": [
+                        "16K context and 2048-token response cap are common to all configurations",
+                        "Local Qwen native reasoning is binary; Pi high maps to think:true",
+                        "No claim that local hosting satisfies official provider/price rules before coordinator approval"
+                    ]
+                },
+                "fixture": true
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "<PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6c11ee3e-4a51-4806-8fe3-3e71d6b284aa",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "copperline-evaluation-pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "copperline-local/qwen3.8:27b",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 500,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 50,
+        "cost_usd": null,
+        "model_usage": {
+            "copperline-local/qwen3.8:27b": {
+                "n_input_tokens": 500,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 50,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T11:32:53.132612Z",
+    "finished_at": "2026-12-12T11:33:09.788842Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T11:32:53.269421Z",
+        "finished_at": "2026-12-12T11:32:54.910480Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T11:32:54.910604Z",
+        "finished_at": "2026-12-12T11:32:57.028106Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T11:32:57.028348Z",
+        "finished_at": "2026-12-12T11:32:58.527728Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T11:32:58.893839Z",
+        "finished_at": "2026-12-12T11:32:59.474293Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

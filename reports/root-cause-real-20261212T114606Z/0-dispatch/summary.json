@@ -1,0 +1,21 @@
+{
+  "case": "dispatch",
+  "model": "qwen3.8:27b",
+  "externalTestsPassed": true,
+  "externalVerifierOutput": "{\"status\": \"passed\", \"checks\": 18}",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 110.89523320899752,
+  "deliveredCalls": 7,
+  "inputTokens": 25322,
+  "outputTokens": 4293,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 0,
+  "contextStops": 0,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/root-cause-real-20261212T114606Z/0-dispatch"
+}

@@ -1,0 +1,15 @@
+{
+  "piVersion": "1.8.0",
+  "pythonVersion": "3.11.2",
+  "image": "copperline-pi-python:1.8.0",
+  "imageId": "sha256:f80f0739604bd4f75f3883992790f3043f3890ec76150df3170fe2c1b39a8986",
+  "user": "node",
+  "finalResidencyEmpty": true,
+  "inferenceApiSpendUsd": 0,
+  "testCounts": {
+    "javascript": 43,
+    "python": 8,
+    "offlineHarborConfigurations": 3
+  },
+  "newHeldoutRuns": 0
+}

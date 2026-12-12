@@ -1,3 +1,5 @@
+Latest root-cause update: see ROOT-CAUSE-REVIEW.md. Native-tool development cases passed 18+10 checks per model with complete sealed accounting; experimental protocol failures and infrastructure-invalid rounds are retained. Evaluation scores remain unchanged.
+
 Current context/quality development update: see CONTEXT-QUALITY-DEVELOPMENT.md and reports/context-quality-development-review.json. Both models passed two authored development cases with the documented narrower toolset; failed rounds are retained and original held-out scores are unchanged.
 
 # Current status, 2026-12-12

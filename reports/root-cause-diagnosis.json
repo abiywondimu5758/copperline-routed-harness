@@ -1,0 +1,214 @@
+{
+  "purpose": "read-only causal audit; does not replace original results or metrics",
+  "recordedFullAccounting": 4,
+  "completeExistingJournalRows": 10,
+  "limitations": "Complete existing rows do not by themselves prove no in-flight request was lost; new shutdown sealing closes this gap prospectively. Unknown upstream counts remain unknown.",
+  "codingFindings": {
+    "pyinfra": "Proxy-channel timeout path changed, but configuration-timeout propagation remained failing in verifier output. Signature compliance was mistaken for full issue coverage.",
+    "ytmusicapi": "Agent implemented enum/sort API rather than requested pagination. Verifier also contained live-service/auth failures; environmental errors are recorded separately, not treated as proof of a correct patch.",
+    "hermes": "Onboarding readiness and immediate environment synchronization checks remained failing; long repair loops did not establish requested behavior.",
+    "copier": "Interrupt-during-clone cleanup still failed despite normal and later-stage cleanup tests passing. A transport interruption and Best agent timeout also occurred."
+  },
+  "accountingFindings": [
+    "Router decision totals omitted auxiliary/compaction calls that appeared in raw gateway journals",
+    "Task receipts could precede late maintenance calls and final shutdown",
+    "Native GPT-OSS tool parse failures returned no usable usage counts",
+    "Local call-limit rejection was mislabeled as provider quota"
+  ],
+  "rows": [
+    {
+      "configuration": "B",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": false,
+      "journalKnownInputTokens": 0,
+      "journalKnownOutputTokens": 0,
+      "originalReportedInputTokens": 0,
+      "originalReportedOutputTokens": 0,
+      "failureKinds": [
+        "upstream_tool_parse_failure"
+      ]
+    },
+    {
+      "configuration": "Best",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": true,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 74229,
+      "journalKnownOutputTokens": 4124,
+      "originalReportedInputTokens": 74229,
+      "originalReportedOutputTokens": 4124,
+      "failureKinds": []
+    },
+    {
+      "configuration": "B",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": false,
+      "journalKnownInputTokens": 5103,
+      "journalKnownOutputTokens": 98,
+      "originalReportedInputTokens": 5103,
+      "originalReportedOutputTokens": 98,
+      "failureKinds": [
+        "upstream_tool_parse_failure"
+      ]
+    },
+    {
+      "configuration": "A",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": true,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 74229,
+      "journalKnownOutputTokens": 4124,
+      "originalReportedInputTokens": 74229,
+      "originalReportedOutputTokens": 4124,
+      "failureKinds": []
+    },
+    {
+      "configuration": "B",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": false,
+      "journalKnownInputTokens": 501024,
+      "journalKnownOutputTokens": 58083,
+      "originalReportedInputTokens": 501024,
+      "originalReportedOutputTokens": 58083,
+      "failureKinds": [
+        "upstream_tool_parse_failure"
+      ]
+    },
+    {
+      "configuration": "A",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": true,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 145534,
+      "journalKnownOutputTokens": 9367,
+      "originalReportedInputTokens": 145534,
+      "originalReportedOutputTokens": 9367,
+      "failureKinds": []
+    },
+    {
+      "configuration": "A",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 115033,
+      "journalKnownOutputTokens": 6827,
+      "originalReportedInputTokens": 115033,
+      "originalReportedOutputTokens": 6827,
+      "failureKinds": []
+    },
+    {
+      "configuration": "B",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": false,
+      "journalKnownInputTokens": 523552,
+      "journalKnownOutputTokens": 55690,
+      "originalReportedInputTokens": 523552,
+      "originalReportedOutputTokens": 55690,
+      "failureKinds": [
+        "unclassified_local_or_transport_failure"
+      ]
+    },
+    {
+      "configuration": "A",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 1.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 263700,
+      "journalKnownOutputTokens": 19159,
+      "originalReportedInputTokens": 263700,
+      "originalReportedOutputTokens": 19159,
+      "failureKinds": []
+    },
+    {
+      "configuration": "A",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": false,
+      "journalKnownInputTokens": 317717,
+      "journalKnownOutputTokens": 34970,
+      "originalReportedInputTokens": 317717,
+      "originalReportedOutputTokens": 34970,
+      "failureKinds": [
+        "unclassified_local_or_transport_failure",
+        "unclassified_local_or_transport_failure",
+        "unclassified_local_or_transport_failure",
+        "unclassified_local_or_transport_failure",
+        "unclassified_local_or_transport_failure"
+      ]
+    },
+    {
+      "configuration": "B",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 466195,
+      "journalKnownOutputTokens": 31131,
+      "originalReportedInputTokens": 466195,
+      "originalReportedOutputTokens": 31131,
+      "failureKinds": []
+    },
+    {
+      "configuration": "Best",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": true,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 141736,
+      "journalKnownOutputTokens": 9307,
+      "originalReportedInputTokens": 141736,
+      "originalReportedOutputTokens": 9307,
+      "failureKinds": []
+    },
+    {
+      "configuration": "Best",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 1.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 315478,
+      "journalKnownOutputTokens": 16392,
+      "originalReportedInputTokens": 315478,
+      "originalReportedOutputTokens": 16392,
+      "failureKinds": []
+    },
+    {
+      "configuration": "Best",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 474217,
+      "journalKnownOutputTokens": 74042,
+      "originalReportedInputTokens": 474217,
+      "originalReportedOutputTokens": 74042,
+      "failureKinds": []
+    },
+    {
+      "configuration": "Best",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "originalAccountingComplete": false,
+      "allExistingJournalReceiptsComplete": true,
+      "journalKnownInputTokens": 585261,
+      "journalKnownOutputTokens": 71188,
+      "originalReportedInputTokens": 585261,
+      "originalReportedOutputTokens": 71188,
+      "failureKinds": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "status": "infrastructure-invalid",
+  "reason": "Seed verifier preflight did not reach a code assertion; no accuracy outcome claimed. Partial artifacts retained."
+}

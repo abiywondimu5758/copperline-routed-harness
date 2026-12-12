@@ -1,0 +1,5 @@
+{
+  "status": "infrastructure-invalid",
+  "reason": "Original development-only image lacked Python, so verifier startup could not execute. Do not count these as model acceptance failures. GPT structured-response contract issue was separately identified and fixed before a fresh round.",
+  "allOriginalLogsRetained": true
+}

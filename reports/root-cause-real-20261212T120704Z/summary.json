@@ -1,0 +1,49 @@
+{
+  "purpose": "root-cause analogues; propagation/lifecycle and interface+pagination; no held-out retries",
+  "apiCashSpendUsd": 0,
+  "hardwareElectricityCost": "not measured",
+  "rows": [
+    {
+      "case": "dispatch",
+      "model": "gpt-oss:20b",
+      "externalTestsPassed": true,
+      "externalVerifierOutput": "{\"status\": \"passed\", \"checks\": 18}",
+      "piExitCode": 0,
+      "runtimeError": null,
+      "wallSeconds": 208.22050912500708,
+      "deliveredCalls": 29,
+      "inputTokens": 110696,
+      "outputTokens": 10979,
+      "allDeliveredUsageComplete": true,
+      "singleModelOnly": true,
+      "contextProjectionEvents": 19,
+      "contextStops": 0,
+      "verificationContinuations": 1,
+      "unloadedBeforeNext": true,
+      "apiCashSpendUsd": 0,
+      "officialHeldout": false,
+      "evidence": "reports/root-cause-real-20261212T120704Z/0-dispatch"
+    },
+    {
+      "case": "pages",
+      "model": "gpt-oss:20b",
+      "externalTestsPassed": true,
+      "externalVerifierOutput": "{\"status\": \"passed\", \"checks\": 10}",
+      "piExitCode": 0,
+      "runtimeError": null,
+      "wallSeconds": 56.50572991700028,
+      "deliveredCalls": 8,
+      "inputTokens": 22710,
+      "outputTokens": 2948,
+      "allDeliveredUsageComplete": true,
+      "singleModelOnly": true,
+      "contextProjectionEvents": 0,
+      "contextStops": 0,
+      "verificationContinuations": 0,
+      "unloadedBeforeNext": true,
+      "apiCashSpendUsd": 0,
+      "officialHeldout": false,
+      "evidence": "reports/root-cause-real-20261212T120704Z/0-pages"
+    }
+  ]
+}

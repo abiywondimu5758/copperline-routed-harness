@@ -18,3 +18,6 @@ All 15 valid task outcomes are now recorded: A 1/5, B 0/5, Best 1/5. Sanitized o
 
 ## Context/quality development rounds
 Five repeated authored development rounds are retained. The first exposed a UI-metadata context-estimation bug; later rounds exposed GPT-OSS requirement misinterpretation, repair loops and upstream failures. The final narrower read/write/bash configuration passed both tasks on both models. These are debugging results, not new held-out outcomes. See CONTEXT-QUALITY-DEVELOPMENT.md for configuration changes and limits.
+
+## Root-cause accounting and behavioral review
+See ROOT-CAUSE-REVIEW.md and reports/root-cause-diagnosis.json. Six incomplete post-development reports had complete raw receipt rows but omitted auxiliary/late usage in routing totals. Other failures include genuine unknown upstream counts, native tool parsing, local cap misclassification, incomplete behavioral implementations and early-interruption cleanup. New request-journal sealing and behavior-focused development tests do not overwrite any evaluation result. Infrastructure-invalid Python test rounds and unsuccessful structured-tool experiments remain explicit.

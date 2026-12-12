@@ -37,3 +37,7 @@ test('rolling checkpoints preserve user requirements and recent complete tool-ca
  for(const id of ids)assert.ok(result.messages.some(m=>m.role==='toolResult'&&m.toolCallId===id));
  assert.ok(estimateContextTokens('system',messages)<12000);
 });
+test('shell-based edits invalidate verification and swallowed assertion failures are not acceptance',()=>{
+ const v=new VerificationGuard();v.call({toolCallId:'edit',toolName:'bash',input:{command:'python -c "rewrite_file()"'}});v.end({toolCallId:'edit',isError:false});assert.equal(v.dirty,true);
+ v.call({toolCallId:'test',toolName:'bash',input:{command:'python -m unittest'}});v.end({toolCallId:'test',isError:false,result:{content:[{type:'text',text:'FAILED (failures=1) AssertionError'}]}});assert.equal(v.verified,false);
+});

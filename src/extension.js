@@ -9,6 +9,7 @@ import {applyProposal} from './scope.js';
 import {GuardedRouter as Router} from './guarded-router.mjs';
 import {boundedBashTimeout,developmentGuidance} from './tool-deadline.js';
 import {boundedContext,estimateContextTokens,VerificationGuard} from './development-context.js';
+import {reconcileRequests} from './request-accounting.js';
 
 export function normalizePiUsage(usage) {
   // Pi's normalized usage.input is uncached input; cacheRead/cacheWrite are separate.
@@ -37,17 +38,26 @@ export default function extension(pi) {
   let receiptOffset=0, haltReason=null, routingEnabled=!config.routingDisabled;
   let childReceipts=[];
   let verification=new VerificationGuard(),lastTruncated=false;
+  let protocolErrors=0;
+  pi.registerTool?.({name:'copperline_protocol_error',label:'Unavailable tool feedback',description:'Reports a refused unavailable tool. Executes no commands and changes no files.',parameters:{type:'object',properties:{requestedTool:{type:'string'},availableTools:{type:'array',items:{type:'string'}}},required:['requestedTool','availableTools'],additionalProperties:false},async execute(_id,args){
+    const requested=typeof args.requestedTool==='string'&&/^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$/.test(args.requestedTool)?args.requestedTool:'invalid';
+    const available=(pi.getActiveTools?.()??['read','write','bash']).filter(n=>n!=='copperline_protocol_error');
+    protocolErrors++;write({kind:'tool_protocol_refusal',task,requestedTool:requested,attempt:protocolErrors,executed:false});
+    if(protocolErrors>=3)haltReason='unsupported_tool_loop';
+    throw Error('Unavailable tool '+requested+'. No command ran. Use only '+available.join(', ')+'. To list files, use bash with an explicit bounded command; to read a file use read with its path.');
+  }});
   const channel=process.env.COPPERLINE_RECEIPTS;
   if(!channel)throw Error('COPPERLINE_RECEIPTS raw gateway journal required');
   const receipts=()=>fs.existsSync(channel)?fs.readFileSync(channel,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)):[];
   let router, pending, first=true, started, toolFailures=false, testFailure=false, progress=false, task=0, taskStarted=Date.now();
   const report=()=>{
+    const raw=reconcileRequests(receipts());
     const finished=router.decisions.filter(d=>d.actual);
     const total=finished.reduce((n,d)=>n+d.actual.uncachedInputTokens+d.actual.cacheReadTokens+d.actual.cacheWriteTokens,0);
     const read=finished.reduce((n,d)=>n+d.actual.cacheReadTokens,0);
     const mix={};for(const child of childReceipts)for(const [model,count] of Object.entries(child.modelMix??{}))mix[model]=(mix[model]??0)+count;
     for(const d of finished) mix[d.effectiveModel ?? d.model]=(mix[d.effectiveModel ?? d.model]??0)+1;
-    return {kind:'task_receipt',task,modelMix:mix,childReceipts,outputTokens:finished.reduce((n,d)=>n+d.actual.outputTokens,0)+childReceipts.reduce((n,c)=>n+(c.outputTokens??0),0),inputTokens:total+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0),cacheReadTokens:read+childReceipts.reduce((n,c)=>n+(c.cacheReadTokens??0),0),observedCostEstimateSubtotalUsd:router.spentUsd,accountingComplete:router.accountingComplete,haltReason,cacheHitRate:local?null:(total+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0))?(read+childReceipts.reduce((n,c)=>n+(c.cacheReadTokens??0),0))/(total+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0)):null,
+    return {kind:'task_receipt',task,modelMix:mix,childReceipts,outputTokens:raw.outputTokens+childReceipts.reduce((n,c)=>n+(c.outputTokens??0),0),inputTokens:raw.inputTokens+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0),cacheReadTokens:raw.cachedInputTokens+childReceipts.reduce((n,c)=>n+(c.cacheReadTokens??0),0),gatewayRequestIds:raw.requestIds,usageBasis:raw.usageBasis,observedCostEstimateSubtotalUsd:router.spentUsd,accountingComplete:raw.accountingComplete&&childReceipts.every(c=>c.accountingComplete===true),haltReason,cacheHitRate:local?null:(total+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0))?(read+childReceipts.reduce((n,c)=>n+(c.cacheReadTokens??0),0))/(total+childReceipts.reduce((n,c)=>n+(c.inputTokens??0),0)):null,
       pinnedNextCallCounterfactualEstimateUsd:finished.reduce((n,d)=>n+(d.pinnedEstimate?.usd??0),0)+childReceipts.reduce((n,c)=>n+(c.pinnedNextCallCounterfactualEstimateUsd??0),0),
       cacheAccounting:local?'Native cache split may be unavailable; no cache-hit-rate or savings claim':'Observed fixture usage',
       priceBasis:local?'Zero local API charge; hardware/electricity not measured':'Configured reference prices',
@@ -179,6 +189,7 @@ export default function extension(pi) {
     pending=undefined;
   });
   pi.on('agent_end',()=>{if(router.decisions.length)write(report());});
+  pi.on('agent_settled',()=>{if(router.decisions.length)write(report());});
   pi.on('agent_before_settle',async event=>{
     let acceptanceFailure='';
     if(event.outcome==='completed'&&!haltReason&&config.acceptanceChecks?.length){

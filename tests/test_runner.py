@@ -45,3 +45,18 @@ class BootstrapTests(unittest.IsolatedAsyncioTestCase):
    await instance.exec_as_agent(object(),'pi --version',env={'PUBLIC_TEST':'1'},cwd='/workspace')
    command=execute.call_args.kwargs['command']
    self.assertIn('nvm/nvm.sh',command);self.assertTrue(command.endswith('pi --version'));self.assertEqual(execute.call_args.kwargs['cwd'],'/workspace')
+
+class FinalJournalTests(unittest.TestCase):
+ def test_sealed_auxiliary_usage_overrides_partial_router_totals_and_detects_tampering(self):
+  import hashlib
+  with tempfile.TemporaryDirectory(dir=runner.ROOT/'reports') as directory:
+   job=Path(directory);trial=job/'trial';logs=trial/'agent/copperline';logs.mkdir(parents=True)
+   (trial/'result.json').write_text(json.dumps({'verifier_result':{'rewards':{'reward':0}}}))
+   receipt=lambda ident,n:{'id':ident,'status':'delivered','model':'qwen3.8:27b','requestWallMs':1,'receipt':{'status':'complete','totalInputTokens':n,'outputTokens':2,'cacheReadTokens':0,'cacheAccountingKnown':True}}
+   journal=logs/'parent.jsonl';journal.write_text('\n'.join(json.dumps(x) for x in [receipt('parent',10),receipt('maintenance',20)])+'\n')
+   (logs/'trace.jsonl').write_text(json.dumps({'kind':'extension_loaded'})+'\n'+json.dumps({'kind':'task_receipt','accountingComplete':True,'inputTokens':10,'outputTokens':2})+'\n')
+   (logs/'cleanup.json').write_text('{"status":"passed"}')
+   (logs/'final-accounting.json').write_text(json.dumps({'requestIds':['parent','maintenance'],'inputTokens':30,'outputTokens':4,'cachedInputTokens':0,'accountingComplete':True,'journalSha256':{'parent.jsonl':hashlib.sha256(journal.read_bytes()).hexdigest()}}))
+   m,_=runner.measure(job,'A','authored');self.assertTrue(m['accountingComplete']);self.assertEqual(m['inputTokens'],30)
+   journal.write_text(journal.read_text()+json.dumps(receipt('tampered',5))+'\n')
+   with self.assertRaisesRegex(ValueError,'hash mismatch'):runner.measure(job,'A','authored')

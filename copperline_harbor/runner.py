@@ -61,8 +61,17 @@ def measure(job_dir,configuration,task_id):
  delivered=[r for r in receipts if r.get('status')=='delivered'];ids=[r['id'] for r in delivered]
  if len(ids)!=len(set(ids)):raise ValueError('Duplicate raw usage receipts')
  final=next((r for r in reversed(trace) if r.get('kind')=='task_receipt' and not r.get('childId')),None)
- totals={'inputTokens':sum(r['receipt'].get('totalInputTokens',0) for r in delivered),'outputTokens':sum(r['receipt'].get('outputTokens',0) for r in delivered),'cachedInputTokens':sum(r['receipt'].get('cacheReadTokens',0) for r in delivered)}
+ known=[r for r in receipts if r.get('receipt',{}).get('status')=='complete']
+ totals={'inputTokens':sum(r['receipt'].get('totalInputTokens',0) for r in known),'outputTokens':sum(r['receipt'].get('outputTokens',0) for r in known),'cachedInputTokens':sum(r['receipt'].get('cacheReadTokens',0) for r in known)}
  accounting=bool(delivered) and len(delivered)==len(receipts) and all(r['receipt']['status']=='complete' for r in delivered) and final is not None and final.get('accountingComplete') is True and final['inputTokens']==totals['inputTokens'] and final['outputTokens']==totals['outputTokens']
+ final_path=logs/'final-accounting.json'
+ if final_path.exists():
+  sealed=read(final_path);journals={p.name:sha(p) for p in logs.glob('*.jsonl') if p.name not in ('trace.jsonl','residency.jsonl')}
+  if sealed.get('journalSha256')!=journals:raise ValueError('Final gateway accounting journal hash mismatch')
+  all_ids=[r.get('id') for r in receipts]
+  if len(set(all_ids))!=len(all_ids) or None in all_ids:raise ValueError('Missing or duplicate raw request IDs')
+  if set(sealed.get('requestIds',[]))!=set(all_ids) or any(sealed.get(k)!=v for k,v in totals.items()):raise ValueError('Final gateway accounting totals/IDs mismatch')
+  accounting=bool(receipts) and len(known)==len(receipts) and sealed.get('accountingComplete') is True
  cache_known=accounting and all(r['receipt'].get('cacheAccountingKnown') is True for r in delivered)
  reward=(result.get('verifier_result') or {}).get('rewards',{}).get('reward');outcome_known=isinstance(reward,(int,float)) and reward in (0,1)
  cleanup=read(logs/'cleanup.json') if (logs/'cleanup.json').exists() else {'status':'missing'}

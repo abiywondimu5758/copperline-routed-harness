@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "accountingComplete": true,
+  "requestIds": [
+    "ollama-1"
+  ],
+  "knownUsageRequests": 1,
+  "unknownUsageRequests": 0,
+  "inputTokens": 1294,
+  "outputTokens": 43,
+  "cachedInputTokens": 0,
+  "cacheAccountingKnown": true,
+  "usageBasis": "all raw gateway requests, including maintenance/compaction and child requests; unknown usage is never zero",
+  "journalSha256": {
+    "parent.jsonl": "0cc52ded74951aab9477688b0aed882bbf0781640c257f2210ff8c43ab96196d"
+  }
+}

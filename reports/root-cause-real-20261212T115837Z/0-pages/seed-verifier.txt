@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/project/local-testing/root-cause-development/pages/verify.py", line 3, in <module>
+    assert [(x.name,x.value) for x in m.Order]==[('NATURAL',0),('RANKED',1),('RECENT',2)];checks+=1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,13 @@
+{
+  "systemChars": 0,
+  "templateChars": 7216,
+  "systemMentionsRepoBrowser": false,
+  "templateMentionsRepoBrowser": false,
+  "templateMentionsTools": true,
+  "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+  ],
+  "modelFamily": "gpt-oss"
+}

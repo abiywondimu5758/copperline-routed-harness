@@ -75,7 +75,7 @@ test('single-model local run pins the parent and child policy and rejects cross-
  assert.equal(config.routingDisabled,true);assert.equal(config.policy.pinnedModel,'economy');assert.equal(config.policy.defaultModel,'economy');
  let requests=0;
  const gateway=new OllamaGateway({baseUrl:'http://127.0.0.1:123/v1',allowedModels:['gpt-oss:20b'],fetchImpl:async()=>{requests++;throw Error('Must not fetch');}});
- const result=await gateway.dispatch('parent',{model:'qwen3.8:27b',messages:[]});assert.equal(result.status,502);assert.equal(requests,0);
+ const result=await gateway.dispatch('parent',{model:'qwen3.8:27b',messages:[]});assert.equal(result.status,422);assert.equal(requests,0);
 });
 
 test('sequential residency unloads and verifies empty before another model generation',async()=>{
@@ -117,4 +117,8 @@ test('local evaluation derives safeguards from the versioned policy file',async(
  const fs=await import('node:fs');const base=JSON.parse(fs.readFileSync(new URL('../policy.json',import.meta.url)));
  const {config}=localConfig('http://127.0.0.1:1/parent/v1');
  assert.deepEqual(config.policy.stepUp,base.stepUp);assert.equal(config.policy.stepDownAfterCleanTurns,base.stepDownAfterCleanTurns);assert.deepEqual(config.policy.sensitivePaths,base.sensitivePaths);assert.equal(config.policy.budgetUsd,0);assert.match(config.policy.version,new RegExp('^'+base.version));
+});
+test('upstream tool-parser failure stays unknown and is not exposed as an auto-retryable5xx',async()=>{
+ const fs=await import('node:fs'),os=await import('node:os'),path=await import('node:path');const dir=fs.mkdtempSync(path.join(os.tmpdir(),'unknown-usage-'));let chats=0;
+ try{const file=path.join(dir,'parent.jsonl');const fetchImpl=async(url,options)=>{if(url.endsWith('/api/tags'))return{ok:true,json:async()=>tags};if(url.endsWith('/api/show'))return{ok:true,json:async()=>shows[JSON.parse(options.body).model]};if(url.endsWith('/api/version'))return{ok:true,json:async()=>({version:'test'})};chats++;return{ok:false,status:500,json:async()=>({error:'error parsing tool call: private response content'})};};const gateway=new OllamaGateway({baseUrl:'http://127.0.0.1:1/v1',fetchImpl,receiptPath:()=>file});const response=await gateway.dispatch('parent',{model:'gpt-oss:20b',messages:[]});assert.equal(chats,1);assert.equal(response.status,422);const row=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(row.httpStatus,500);assert.equal(row.diagnosticKind,'upstream_tool_parse_failure');assert.equal(row.receipt.status,'incomplete');assert.ok(!fs.readFileSync(file,'utf8').includes('private response content'));}finally{fs.rmSync(dir,{recursive:true});}
 });

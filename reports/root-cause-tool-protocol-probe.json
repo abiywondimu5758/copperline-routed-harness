@@ -1,0 +1,25 @@
+{
+  "purpose": "single authored protocol diagnostic; no tool execution",
+  "message": {
+    "role": "assistant",
+    "content": "",
+    "thinking": "We need to read docs/context.txt. Use read tool.",
+    "tool_calls": [
+      {
+        "id": "call_zoh0btd2",
+        "function": {
+          "index": 0,
+          "name": "read",
+          "arguments": {
+            "path": "docs/context.txt"
+          }
+        }
+      }
+    ]
+  },
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 121,
+  "eval_count": 34,
+  "apiCashSpendUsd": 0
+}
