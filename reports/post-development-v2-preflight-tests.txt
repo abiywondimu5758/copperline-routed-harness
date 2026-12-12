@@ -1,0 +1,55 @@
+
+> copperline-routed-harness@0.2.0 test
+> node --test tests/*.test.js
+
+✔ large tool histories shrink without mutating sessions, losing instructions or breaking tool IDs (2.207209ms)
+✔ context estimator ignores duplicated rendering details while counting actual instructions and tool arguments (0.176584ms)
+✔ verification must follow latest edits, failed tests do not count, and continuations are bounded (0.842125ms)
+✔ rolling checkpoints preserve user requirements and recent complete tool-call groups (1.150875ms)
+✔ shell-based edits invalidate verification and swallowed assertion failures are not acceptance (0.408667ms)
+✔ adapter selects at turn boundary, records actual usage, and pins on off command (6.976709ms)
+✔ adapter refuses a paid live configuration before registering hooks (0.774459ms)
+✔ fixture execution refuses external URLs, real keys and nonzero or incomplete paid prices (0.901459ms)
+✔ upstream diagnostics use fixed categories without copying response bodies (1.588542ms)
+✔ local config has exact zero-cost pool and refuses remote Pi connections or nonzero prices (0.82775ms)
+✔ upstream URL and inventory reject cloud, redirects-in-URL and remote cleartext (0.570708ms)
+✔ native usage keeps cache absence unknown and accounts for length-terminated responses (0.171458ms)
+✔ transport maps effort, tool history and caps output without changing prompt content (0.484708ms)
+✔ HTTP gateway serializes parent and child, attributes receipts, never forwards credentials into request body (52.37675ms)
+✔ single-model local run pins the parent and child policy and rejects cross-model dispatch before network use (0.392ms)
+✔ sequential residency unloads and verifies empty before another model generation (0.935583ms)
+✔ sequential residency fails closed if unload fails or another run owns a resident model (0.623584ms)
+✔ local evaluation derives safeguards from the versioned policy file (0.801584ms)
+✔ upstream tool-parser failure stays unknown and is not exposed as an auto-retryable5xx (0.988125ms)
+✔ signal engine respects configured command threshold rather than a hidden earlier threshold (1.618291ms)
+✔ signal engine respects independent test and stalled-progress thresholds (1.952792ms)
+✔ all parent, maintenance and child requests are counted exactly once after settlement (3.305292ms)
+✔ unknown upstream usage remains unknown while known partial usage is retained (0.286125ms)
+✔ local request cap is not provider quota and has known zero upstream usage (14.952917ms)
+✔ warm frontier can be cheaper than cold economy despite cheaper base price (2.012667ms)
+✔ path floor survives malicious economy advice and path variants (0.438375ms)
+✔ output forecast can reverse a cache-only switching conclusion (0.124291ms)
+✔ unknown scope fails closed; decoy text cannot establish trusted scope (0.457042ms)
+✔ TTL boundary and compaction invalidate warm cache (0.395583ms)
+✔ budget stops execution rather than lowering a security floor (0.311209ms)
+✔ two independent signals step up and clean turns permit stepping down (0.267208ms)
+✔ actual usage uses disjoint categories, rejects bad counts and double completion (0.237042ms)
+✔ estimates alone never create a warm cache and routing off selects pinned (0.148209ms)
+✔ engines are swappable without policy mutation (0.950375ms)
+✔ scoped proposal detects parent conflicts and never writes outside scope (3.777708ms)
+✔ structured tool mode preserves native declarations and exact tool schemas (1.270541ms)
+✔ structured transport accepts only validated native compatibility results (0.127ms)
+✔ only the exact exposed functions namespace is normalized, not arbitrary tool names (0.092833ms)
+✔ unexposed tools can only produce explicit nonexecuting error feedback, never a command alias (0.133417ms)
+✔ fresh child prompt includes written spec without parent history and preserves parent state (1.126875ms)
+✔ child cannot expand trusted scope using path traversal, sibling prefixes or ticket instructions (0.352541ms)
+✔ child budgets and deadlines cannot exceed parent authorization (0.227834ms)
+✔ shell calls receive finite defaults, cannot exceed task remainder, and cannot disable deadline (0.430959ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.984458

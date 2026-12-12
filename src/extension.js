@@ -86,7 +86,7 @@ export default function extension(pi) {
   }
   pi.on('session_start',(_event,ctx)=>{
     if(config.activeTools){
-      if(!Array.isArray(config.activeTools)||!config.activeTools.every(x=>['read','write','bash','copperline_subtask','copperline_apply_subtask'].includes(x)))throw Error('Invalid post-development toolset');
+      if(!Array.isArray(config.activeTools)||!config.activeTools.every(x=>['read','write','bash','copperline_subtask','copperline_apply_subtask','copperline_protocol_error'].includes(x)))throw Error('Invalid post-development toolset');
       pi.setActiveTools(config.activeTools);
     }
     write({kind:'extension_loaded',piVersion:'1.8.0',execution:config.execution,policyVersion:config.policy.version});

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Explicit post-development reruns, never original first-attempt evidence."""
-import os,sys,json,asyncio,hashlib,urllib.request,argparse
+import os,sys,json,asyncio,hashlib,urllib.request,argparse,re
 from pathlib import Path
 from datetime import datetime,timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -17,28 +17,35 @@ def config(c,task,name,out,params,fixture=False):
 async def run(args):
  from harbor.job import Job
  from harbor.models.trial.config import TaskConfig
- params=read(ROOT/'evaluation/post-development-configurations.json')
+ parameter_file=ROOT/'evaluation'/args.parameters_file
+ if parameter_file.resolve().parent!=(ROOT/'evaluation').resolve():raise ValueError('Parameters must be a file in evaluation/')
+ params=read(parameter_file)
  assert params['purpose']=='post-development rerun' and params['cashBudgetUsd']==0 and params['access']=='local-ollama-only'
  assert params['sequentialResidency'] and params['concurrentTrials']==1 and params['automaticRetries']==0
  if args.fixture:
   out=ROOT/'reports'/('post-development-fixture-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'));out.mkdir();ms=[]
   for c in ['A','B','Best']:
    name='fixture-'+c;job=await Job.create(config(c,TaskConfig(path=ROOT/'harbor/smoke-task'),name,out,params,True));await job.run();scrub_tree(out/name);m,_=measure(out/name,c,'authored-post-development-fixture');ms.append(m);assert m['integrityComplete'] and m['passed']
-  (ROOT/'reports/post-development-fixture.json').write_text(json.dumps({'status':'passed','realInference':False,'rows':ms},indent=2)+'\n');return
+  (ROOT/'reports'/((args.run_id or 'post-development')+'-fixture.json')).write_text(json.dumps({'status':'passed','realInference':False,'rows':ms},indent=2)+'\n');return
  if not args.execute:raise ValueError('Explicit --execute required')
  verify_predictions();assert read(ROOT/'evaluation/eligibility.json')['approved'] is True
  dirty=[line for line in git('status','--porcelain').splitlines() if not line[3:].startswith(('runs/','traces/'))]
  if dirty:raise ValueError('Commit reviewed source before post-development execution')
  if audit(ROOT):raise ValueError('Privacy audit failed')
  frozen=read(ROOT/'runs/frozen-evidence-sha256.json');assert all(sha(ROOT/n)==digest for n,digest in frozen.items())
- private_settings();empty();source=git('rev-parse','HEAD');original=read(ROOT/'runs/final-v2/execution.json');ids=heldout()['taskIds'];out=ROOT/'runs/post-development-v1';lock=ROOT/'runs/.execution-lock';fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.write(fd,str(os.getpid()).encode());os.close(fd)
+ if not args.run_id or not re.fullmatch(r'post-development-v[2-9][0-9]*',args.run_id):raise ValueError('Explicit new post-development-v2 or later round ID required')
+ private_settings();empty();source=git('rev-parse','HEAD');original=read(ROOT/'runs/final-v2/execution.json');ids=heldout()['taskIds'];out=ROOT/'runs'/args.run_id;lock=ROOT/'runs/.execution-lock';fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.write(fd,str(os.getpid()).encode());os.close(fd)
  try:
   if out.exists() and not args.resume:raise ValueError('Run exists; use explicit resume, never overwrite')
   out.mkdir(exist_ok=True);manifest=out/'execution.json';ledger=out/'ledger.jsonl'
   if manifest.exists():
-   prior=read(manifest);assert prior['repositoryCommit']==source and prior['parametersSha256']==sha(ROOT/'evaluation/post-development-configurations.json')
+   prior=read(manifest);assert prior['repositoryCommit']==source and prior['parametersSha256']==sha(parameter_file)
   else:
-   manifest.write_text(json.dumps({'label':'POST-DEVELOPMENT RERUNS; prior held-out exposure','startedAt':now(),'repositoryCommit':source,'originalOutcomeCommit':'78b0cb4','parameters':params,'parametersSha256':sha(ROOT/'evaluation/post-development-configurations.json'),'taskRefs':original['taskRefs'],'inferenceSpendLimitUsd':0,'predictionScoring':'Original probabilities and original outcomes are unchanged. These are not new pre-registered first attempts.'},indent=2)+'\n')
+   previous={str(p.relative_to(ROOT)):sha(p) for top in ['runs','traces','reports'] for p in (ROOT/top).rglob('*') if p.is_file() and not p.is_relative_to(out) and not p.is_relative_to(ROOT/'traces'/args.run_id) and p.name not in ['.execution-lock',args.run_id+'-driver.log']}
+   previous.update({p.name:sha(p) for p in ROOT.glob('*RESULTS*.md')})
+   (out/'previous-results-sha256.json').write_text(json.dumps(previous,indent=2)+'\n')
+   manifest.write_text(json.dumps({'label':'POST-DEVELOPMENT RERUNS; prior held-out exposure','roundId':args.run_id,'startedAt':now(),'repositoryCommit':source,'originalOutcomeCommit':'78b0cb4','previousRoundCommit':'09df0ef','parameters':params,'parametersSha256':sha(parameter_file),'taskRefs':original['taskRefs'],'inferenceSpendLimitUsd':0,'predictionScoring':'Original probabilities and original outcomes are unchanged. These are not new pre-registered first attempts.'},indent=2)+'\n')
+  previous=read(out/'previous-results-sha256.json');assert all(sha(ROOT/n)==digest for n,digest in previous.items())
   started={(r['configuration'],r['taskId']) for r in rows(ledger) if r['event']=='task_started'}
   for c in ['A','B','Best']:
    for task in ids:
@@ -47,13 +54,13 @@ async def run(args):
     print(json.dumps({'starting':name,'label':'post-development rerun'}),flush=True)
     try:
      job=await Job.create(config(c,TaskConfig(name='swe-rebench/'+task,ref=original['taskRefs'][task]),name,out,params));await job.run();scrub_tree(out/name);m,trace=measure(out/name,c,task)
-     m['evaluationLabel']='post-development rerun; prior held-out exposure';(out/(name+'.metrics.json')).write_text(json.dumps(m,indent=2)+'\n');dest=ROOT/'traces/post-development-v1';dest.mkdir(exist_ok=True);(dest/(name+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in trace));append(ledger,{'event':'task_finished','configuration':c,'taskId':task,'at':now(),'reward':m['reward'],'accountingComplete':m['accountingComplete'],'cleanup':m['cleanup']});print(json.dumps(m),flush=True)
+     m['evaluationLabel']=args.run_id+'; prior held-out exposure';(out/(name+'.metrics.json')).write_text(json.dumps(m,indent=2)+'\n');dest=ROOT/'traces'/args.run_id;dest.mkdir(exist_ok=True);(dest/(name+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in trace));append(ledger,{'event':'task_finished','configuration':c,'taskId':task,'at':now(),'reward':m['reward'],'accountingComplete':m['accountingComplete'],'cleanup':m['cleanup']});print(json.dumps(m),flush=True)
      if m.get('cleanup',{}).get('status')!='passed':raise ValueError('Cleanup incomplete: stop before next inference')
      empty()
     except Exception as error:
      scrub_tree(out/name);append(ledger,{'event':'task_error','configuration':c,'taskId':task,'at':now(),'message':redact(str(error)),'noAutomaticRetry':True});raise
-  ms=[read(p) for p in out.glob('*.metrics.json')];summary=summarize(ms,ids,False);summary['evaluationLabel']='post-development rerun; not original first-attempt evidence';(out/'metrics.json').write_text(json.dumps(summary,indent=2)+'\n');assert all(sha(ROOT/n)==digest for n,digest in frozen.items());print('POST_DEVELOPMENT_MATRIX_FINISHED',flush=True)
+  ms=[read(p) for p in out.glob('*.metrics.json')];summary=summarize(ms,ids,False);summary['evaluationLabel']=args.run_id+'; not original first-attempt evidence';(out/'metrics.json').write_text(json.dumps(summary,indent=2)+'\n');assert all(sha(ROOT/n)==digest for n,digest in frozen.items());assert all(sha(ROOT/n)==digest for n,digest in previous.items());print('POST_DEVELOPMENT_MATRIX_FINISHED',flush=True)
  finally:scrub_tree(out);lock.unlink(missing_ok=True)
-p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--resume',action='store_true');p.add_argument('--fixture',action='store_true');args=p.parse_args();os.environ['HARBOR_TELEMETRY']='0';os.environ['LITELLM_LOCAL_MODEL_COST_MAP']='True'
+p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');p.add_argument('--resume',action='store_true');p.add_argument('--fixture',action='store_true');p.add_argument('--run-id');p.add_argument('--parameters-file',default='post-development-configurations.json');args=p.parse_args();os.environ['HARBOR_TELEMETRY']='0';os.environ['LITELLM_LOCAL_MODEL_COST_MAP']='True'
 try:asyncio.run(run(args))
 except Exception as error:print(redact(str(error)),flush=True);raise SystemExit(1)

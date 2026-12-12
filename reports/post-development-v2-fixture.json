@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "realInference": false,
+  "rows": [
+    {
+      "configuration": "A",
+      "taskId": "authored-post-development-fixture",
+      "integrityComplete": true,
+      "reward": 1.0,
+      "passed": true,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "inputTokens": 1000,
+      "outputTokens": 100,
+      "cachedInputTokens": 0,
+      "uncachedInputTokens": 1000,
+      "cacheHitRate": 0.0,
+      "paidApiCostUsd": 0,
+      "paidApiCostBreakdown": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "priceBasis": "zero local API prices; hardware/electricity excluded",
+      "llmCallLatenciesMs": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "medianLlmCallSeconds": 0.002,
+      "taskWallSeconds": 16.490266,
+      "agentWallSeconds": 1.436747,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 0,
+      "freshContextAssignments": 1,
+      "modelMix": {
+        "qwen3.8:27b": 10
+      },
+      "rawJob": "reports/post-development-fixture-20261212T125643Z/fixture-A",
+      "cleanup": {
+        "status": "passed",
+        "ownedModelsReleased": true,
+        "apiCashSpendUsd": 0
+      },
+      "rawResultSha256": "70db1c02844397b28df2175d484ba04ddffcceef44d0494d66e5639f84cddc73"
+    },
+    {
+      "configuration": "B",
+      "taskId": "authored-post-development-fixture",
+      "integrityComplete": true,
+      "reward": 1.0,
+      "passed": true,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "inputTokens": 1000,
+      "outputTokens": 100,
+      "cachedInputTokens": 0,
+      "uncachedInputTokens": 1000,
+      "cacheHitRate": 0.0,
+      "paidApiCostUsd": 0,
+      "paidApiCostBreakdown": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "priceBasis": "zero local API prices; hardware/electricity excluded",
+      "llmCallLatenciesMs": [
+        4,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        2,
+        2,
+        3
+      ],
+      "medianLlmCallSeconds": 0.0025,
+      "taskWallSeconds": 15.751415,
+      "agentWallSeconds": 1.395573,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 0,
+      "freshContextAssignments": 1,
+      "modelMix": {
+        "gpt-oss:20b": 10
+      },
+      "rawJob": "reports/post-development-fixture-20261212T125643Z/fixture-B",
+      "cleanup": {
+        "status": "passed",
+        "ownedModelsReleased": true,
+        "apiCashSpendUsd": 0
+      },
+      "rawResultSha256": "56bb5a341157f6238f06b67baaf9b94ca7597ac572d4618c47f816734ac3c5ab"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "authored-post-development-fixture",
+      "integrityComplete": true,
+      "reward": 1.0,
+      "passed": true,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "inputTokens": 1000,
+      "outputTokens": 100,
+      "cachedInputTokens": 0,
+      "uncachedInputTokens": 1000,
+      "cacheHitRate": 0.0,
+      "paidApiCostUsd": 0,
+      "paidApiCostBreakdown": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0
+      },
+      "priceBasis": "zero local API prices; hardware/electricity excluded",
+      "llmCallLatenciesMs": [
+        5,
+        3,
+        2,
+        2,
+        2,
+        25,
+        3,
+        68,
+        2,
+        2
+      ],
+      "medianLlmCallSeconds": 0.0025,
+      "taskWallSeconds": 15.791279,
+      "agentWallSeconds": 1.40842,
+      "switchCount": 0,
+      "physicalModelSwitchCount": 2,
+      "freshContextAssignments": 1,
+      "modelMix": {
+        "qwen3.8:27b": 5,
+        "gpt-oss:20b": 5
+      },
+      "rawJob": "reports/post-development-fixture-20261212T125643Z/fixture-Best",
+      "cleanup": {
+        "status": "passed",
+        "ownedModelsReleased": true,
+        "apiCashSpendUsd": 0
+      },
+      "rawResultSha256": "05c81c99c0734f0eea53971f918e052b80089ba4c19ce2b974a8613ca334c8bf"
+    }
+  ]
+}
