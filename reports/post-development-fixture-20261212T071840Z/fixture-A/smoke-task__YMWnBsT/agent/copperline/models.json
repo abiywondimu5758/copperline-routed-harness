@@ -1,0 +1,43 @@
+{
+  "providers": {
+    "copperline-local": {
+      "baseUrl": "http://127.0.0.1:35923/parent/v1",
+      "api": "openai-completions",
+      "apiKey": "dummy-local-only",
+      "models": [
+        {
+          "id": "qwen3.8:27b",
+          "name": "qwen3.8:27b",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 16384,
+          "maxTokens": 2048,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "gpt-oss:20b",
+          "name": "gpt-oss:20b",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 16384,
+          "maxTokens": 2048,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

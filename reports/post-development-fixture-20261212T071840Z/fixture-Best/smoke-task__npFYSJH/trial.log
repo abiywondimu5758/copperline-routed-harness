@@ -1,0 +1,34 @@
+Skipping install, using the agent in the image
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; pi --version
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; node -e 'const fs=require("fs"),os=require("os");if(Object.values(os.networkInterfaces()).flat().some(a=>!a.internal)||fs.readFileSync("/proc/net/route","utf8").trim().split("\n").length>1)throw Error("Offline fixture requires no external network");'
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; pwd
+Command outputs captured
+docker compose cp failed; retrying upload with tar stream: Docker compose command failed for environment smoke-task. Command: docker compose --project-name smoke-task__npfysjh__env --project-directory <PROJECT_ROOT>/harbor/smoke-task/environment -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpkxyqvpna/smoke-task__npFYSJH__env-docker-compose-resources.json -f <PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-prebuilt.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f <PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpltncbgxi/docker-compose-environment.json -f /private/var/folders/08/9y5hfc6x6hl1dl34rtlmb4gh0000gn/T/tmpz5sloq09/docker-compose-mounts.json cp <PROJECT_ROOT>/src/. main:/copperline/src. Return code: 1. Stdout:  smoke-task__npfysjh__env-main-1 Copying <PROJECT_ROOT>/src/. to smoke-task__npfysjh__env-main-1:/copperline/src
+Error response from daemon: Could not find the file /copperline in container 8b68afea4c17198ff504e47feaab3beed885cdd3da9a44c4804f6a43fbb72f49
+. Stderr: None. 
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; mkdir -p /logs/agent/copperline && chmod 700 /logs/agent/copperline
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; nohup node /copperline/scripts/harbor-ollama-runtime.mjs /logs/agent/copperline /logs/agent/copperline/request.json > /logs/agent/copperline/gateway.log 2>&1 & echo $! > /logs/agent/copperline/gateway.pid
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; node -e 'const fs=require("fs");let n=0;const t=setInterval(()=>{if(fs.existsSync('"'"'/logs/agent/copperline/startup-error.json'"'"'))process.exit(1);if(fs.existsSync('"'"'/logs/agent/copperline/ready'"'"')){clearInterval(t);process.exit(0);}if(++n>400)process.exit(1);},50);'
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; pi_instruction_1c68028c025345c5b9b014354281c135="$PI_INSTRUCTION_1C68028C025345C5B9B014354281C135"; unset PI_INSTRUCTION_1C68028C025345C5B9B014354281C135; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_1c68028c025345c5b9b014354281c135" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider copperline-local --model copperline-local/qwen3.8:27b 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; kill -TERM "$(cat /logs/agent/copperline/gateway.pid)"
+Command outputs captured
+Running command: if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; node -e 'const fs=require("fs");let n=0;const t=setInterval(()=>{if(fs.existsSync('"'"'/logs/agent/copperline/cleanup.json'"'"')){const r=JSON.parse(fs.readFileSync('"'"'/logs/agent/copperline/cleanup.json'"'"'));process.exit(r.status==="passed"?0:1);}if(++n>800)process.exit(1);},50);'
+Command outputs captured
+Wrote Pi trajectory to <PROJECT_ROOT>/reports/post-development-fixture-20261212T071840Z/fixture-Best/smoke-task__npFYSJH/agent/trajectory.json
+Collecting main service artifacts

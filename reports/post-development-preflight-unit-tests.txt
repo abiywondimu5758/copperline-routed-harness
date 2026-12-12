@@ -1,0 +1,46 @@
+
+> copperline-routed-harness@0.2.0 test
+> node --test tests/*.test.js
+
+✔ large tool histories shrink without mutating sessions, losing instructions or breaking tool IDs (3.662375ms)
+✔ context estimator ignores duplicated rendering details while counting actual instructions and tool arguments (0.164ms)
+✔ verification must follow latest edits, failed tests do not count, and continuations are bounded (0.371291ms)
+✔ rolling checkpoints preserve user requirements and recent complete tool-call groups (2.151708ms)
+✔ adapter selects at turn boundary, records actual usage, and pins on off command (5.719917ms)
+✔ adapter refuses a paid live configuration before registering hooks (0.562625ms)
+✔ fixture execution refuses external URLs, real keys and nonzero or incomplete paid prices (0.594958ms)
+✔ upstream diagnostics use fixed categories without copying response bodies (0.693209ms)
+✔ local config has exact zero-cost pool and refuses remote Pi connections or nonzero prices (0.705ms)
+✔ upstream URL and inventory reject cloud, redirects-in-URL and remote cleartext (0.43425ms)
+✔ native usage keeps cache absence unknown and accounts for length-terminated responses (0.140041ms)
+✔ transport maps effort, tool history and caps output without changing prompt content (0.389334ms)
+✔ HTTP gateway serializes parent and child, attributes receipts, never forwards credentials into request body (44.093333ms)
+✔ single-model local run pins the parent and child policy and rejects cross-model dispatch before network use (0.332417ms)
+✔ sequential residency unloads and verifies empty before another model generation (0.833917ms)
+✔ sequential residency fails closed if unload fails or another run owns a resident model (0.5155ms)
+✔ local evaluation derives safeguards from the versioned policy file (0.695208ms)
+✔ signal engine respects configured command threshold rather than a hidden earlier threshold (1.1925ms)
+✔ signal engine respects independent test and stalled-progress thresholds (1.19425ms)
+✔ warm frontier can be cheaper than cold economy despite cheaper base price (1.51325ms)
+✔ path floor survives malicious economy advice and path variants (0.32325ms)
+✔ output forecast can reverse a cache-only switching conclusion (0.081958ms)
+✔ unknown scope fails closed; decoy text cannot establish trusted scope (0.114ms)
+✔ TTL boundary and compaction invalidate warm cache (0.408458ms)
+✔ budget stops execution rather than lowering a security floor (0.273875ms)
+✔ two independent signals step up and clean turns permit stepping down (0.235416ms)
+✔ actual usage uses disjoint categories, rejects bad counts and double completion (0.2165ms)
+✔ estimates alone never create a warm cache and routing off selects pinned (0.131458ms)
+✔ engines are swappable without policy mutation (0.57725ms)
+✔ scoped proposal detects parent conflicts and never writes outside scope (4.861709ms)
+✔ fresh child prompt includes written spec without parent history and preserves parent state (1.034334ms)
+✔ child cannot expand trusted scope using path traversal, sibling prefixes or ticket instructions (0.309416ms)
+✔ child budgets and deadlines cannot exceed parent authorization (0.182541ms)
+✔ shell calls receive finite defaults, cannot exceed task remainder, and cannot disable deadline (0.420583ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.701292

@@ -75,6 +75,10 @@ export default function extension(pi) {
     }});
   }
   pi.on('session_start',(_event,ctx)=>{
+    if(config.activeTools){
+      if(!Array.isArray(config.activeTools)||!config.activeTools.every(x=>['read','write','bash','copperline_subtask','copperline_apply_subtask'].includes(x)))throw Error('Invalid post-development toolset');
+      pi.setActiveTools(config.activeTools);
+    }
     write({kind:'extension_loaded',piVersion:'1.8.0',execution:config.execution,policyVersion:config.policy.version});
     ctx.ui.setStatus('route','Copperline router ready');
   });
@@ -119,6 +123,12 @@ export default function extension(pi) {
     const success=await pi.setModel(model);
     if(!success){ctx.abort();throw Error('Model auth missing');}
     if(!routingEnabled&&config.pinnedEffort){if(!selected.efforts.includes(config.pinnedEffort))throw Error('Invalid fixed baseline effort');d.effort=config.pinnedEffort;}
+    const floor=config.minimumEfforts?.[d.model];
+    if(floor){
+      if(!selected.efforts.includes(floor))throw Error('Invalid reasoning effort floor');
+      const levels=['off','none','minimal','low','medium','high'];
+      if(levels.indexOf(d.effort)<levels.indexOf(floor))d.effort=floor;
+    }
     pi.setThinkingLevel(d.effort);
     receiptOffset=receipts().length;router.applied(d.id);pending=d;started=Date.now();first=false;
     toolFailures=false;testFailure=false;progress=false;

@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "4af9537f-9ebd-44ec-a826-b1db359f316e",
+    "started_at": "2026-12-12T10:18:57.285161",
+    "updated_at": "2026-12-12T10:19:12.615503",
+    "finished_at": "2026-12-12T10:19:12.615503",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "copperline-evaluation-pi__copperline-local/gpt-oss:20b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "smoke-task__2mp4Prq"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 500,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 50,
+        "cost_usd": null
+    }
+}

@@ -23,7 +23,10 @@ async function main(){
  config.scopeEvidencePaths=evidencePaths;config.engine=params.configurations.Best.engine;config.policy.engine=config.engine;
  config.taskTimeoutMs=params.taskTimeoutSeconds*1000;config.outputForecastTokens=params.maxOutputTokens;
  if(pin)config.pinnedEffort=params.configurations[request.configuration].effort;
- config.configuration=request.configuration;config.purpose=request.fixture?'authored offline A/B/Best integration fixture':'official heldout, explicitly authorized after pre-run gates';
+ if(params.purpose==='post-development rerun'){
+  config.activeTools=params.activeTools;config.minimumEfforts=params.minimumEfforts;
+ }
+ config.configuration=request.configuration;config.purpose=request.fixture?'authored offline A/B/Best integration fixture':params.purpose==='post-development rerun'?'post-development rerun; prior held-out exposure; not original first-attempt evidence':'official heldout, explicitly authorized after pre-run gates';
  fs.writeFileSync(path.join(base,'config.json'),JSON.stringify(config,null,2));fs.writeFileSync(path.join(base,'models.json'),JSON.stringify(registry,null,2));
  fs.writeFileSync(path.join(base,'settings.json'),JSON.stringify({extensions:['/copperline/src/extension.js']},null,2));
  fs.writeFileSync(path.join(base,'ready'),JSON.stringify({configuration:request.configuration,fixture:request.fixture,privateConnectionLogged:false}));
