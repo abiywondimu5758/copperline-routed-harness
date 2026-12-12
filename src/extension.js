@@ -7,8 +7,7 @@ import {engines} from './router.js';
 import {SubtaskExecutor} from './subtask-executor.js';
 import {applyProposal} from './scope.js';
 import {GuardedRouter as Router} from './guarded-router.mjs';
-import {boundedBashTimeout,developmentGuidance} from './tool-deadline.js';
-import {boundedContext,estimateContextTokens,VerificationGuard} from './development-context.js';
+import {boundedBashTimeout} from './tool-deadline.js';
 import {reconcileRequests} from './request-accounting.js';
 
 export function normalizePiUsage(usage) {
@@ -39,7 +38,6 @@ export default function extension(pi) {
   const write=row=>fs.appendFileSync(logPath,JSON.stringify(row)+'\n');
   let receiptOffset=0, haltReason=null, routingEnabled=!config.routingDisabled;
   let childReceipts=[];
-  let verification=new VerificationGuard(),lastTruncated=false;
   let protocolErrors=0;
   pi.registerTool?.({name:'copperline_protocol_error',label:'Unavailable tool feedback',description:'Reports a refused unavailable tool. Executes no commands and changes no files.',parameters:{type:'object',properties:{requestedTool:{type:'string'},availableTools:{type:'array',items:{type:'string'}}},required:['requestedTool','availableTools'],additionalProperties:false},async execute(_id,args){
     const requested=typeof args.requestedTool==='string'&&/^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$/.test(args.requestedTool)?args.requestedTool:'invalid';
@@ -92,17 +90,10 @@ export default function extension(pi) {
   });
   pi.on('before_agent_start',event=>{
     if(!first && !haltReason) reset();
-    verification=new VerificationGuard();lastTruncated=false;
-    if(config.experimentalCodingGuidance===true)return {systemPrompt:(event.systemPrompt??'')+'\n\n'+developmentGuidance};
   });
-  pi.on('context',event=>{
-    if(config.experimentalContextProjection!==true)return;
-    const result=boundedContext(event.messages);
-    if(result.trimmed)write({kind:'context_projection',task,trimmedTextBlocks:result.trimmed,fullSessionPreserved:true});
-    return {messages:result.messages};
-  });
+  // Pi retains complete ownership of parent provider messages.
+  pi.on('context',()=>undefined);
   pi.on('tool_call',event=>{
-    verification.call(event);
     if(event.toolName!=='bash')return;
     const remainingMs=(config.taskTimeoutMs??600000)-(Date.now()-taskStarted)-1000;
     const timeout=boundedBashTimeout(event.input.timeout,remainingMs);
@@ -119,8 +110,8 @@ export default function extension(pi) {
     // Pi owns prompt/history. Conservative character approximation includes system and
     // serialized messages; tool serialization overhead is NOT an exact token count.
     const branch=ctx.sessionManager.getBranch().filter(e=>e.type==='message').map(e=>e.message);
-    const approximate=config.experimentalContextProjection===true?estimateContextTokens(ctx.getSystemPrompt(),branch):Math.ceil((ctx.getSystemPrompt().length+JSON.stringify(branch.map(m=>({role:m.role,content:m.content}))).length)/3);
-    const prefixTokens=config.experimentalContextProjection===true&&local?approximate:(ctx.getContextUsage()?.tokens ?? approximate);
+    const approximate=Math.ceil((ctx.getSystemPrompt().length+JSON.stringify(branch.map(m=>({role:m.role,content:m.content}))).length)/3);
+    const prefixTokens=ctx.getContextUsage()?.tokens ?? approximate;
     if(local&&prefixTokens+(config.outputForecastTokens??2048)>16384){haltReason='local_context_forecast_exceeds_16k';write({kind:'context_stop',task,reason:haltReason,estimatedPrefixTokens:prefixTokens});ctx.abort();return;}
     const d=router.decide({paths:config.scopeEvidencePaths??config.trustedPaths,prefixTokens:Math.ceil(prefixTokens),newInputTokens:0,outputTokens:config.outputForecastTokens??512,
       prefixEstimateMethod:'Pi context usage or conservative chars/3 fallback; tools may add overhead'});
@@ -145,7 +136,6 @@ export default function extension(pi) {
     write({kind:'decision_preflight',task,id:d.id,model:d.model,rule:d.rule,stay:d.stay,selected:d.selected});
   });
   pi.on('tool_execution_end',event=>{
-    verification.end(event);
     toolFailures ||= event.isError;
     const text=JSON.stringify(event.result?.content??[]);
     testFailure ||= /(?:pytest|npm test|test suite|tests? failed)/i.test(text)&&event.isError;
@@ -154,7 +144,6 @@ export default function extension(pi) {
   pi.on('turn_end',event=>{
     if(!pending)return;
     const message=event.message;
-    lastTruncated=message.stopReason==='length';
     const observed=receipts().slice(receiptOffset);
     const failure=observed.find(r=>r.category==='authentication'||r.category==='permission'||r.category==='transport_outcome_unknown');
     if(failure||message.stopReason==='error'||message.stopReason==='aborted'){
@@ -189,25 +178,8 @@ export default function extension(pi) {
   });
   pi.on('agent_end',()=>{if(router.decisions.length)write(report());});
   pi.on('agent_settled',()=>{if(router.decisions.length)write(report());});
-  pi.on('agent_before_settle',async event=>{
-    if(config.experimentalVerificationContinuations!==true)return;
-    let acceptanceFailure='';
-    if(event.outcome==='completed'&&!haltReason&&config.acceptanceChecks?.length){
-      for(const check of config.acceptanceChecks){
-        if(typeof check.command!=='string'||!Array.isArray(check.args)||!check.args.every(a=>typeof a==='string'))throw Error('Invalid trusted acceptance check');
-        const result=await pi.exec(check.command,check.args,{timeout:10000});
-        write({kind:'acceptance_check',task,exitCode:result.code,passed:result.code===0});
-        if(result.code!==0)acceptanceFailure+=(result.stdout+'\n'+result.stderr).slice(-4000)+'\n';
-      }
-      if(acceptanceFailure){verification.dirty=true;verification.verified=false;}
-    }
-    let content=verification.reminder({outcome:event.outcome,canContinue:event.context?.canContinue,remainingMs:(config.taskTimeoutMs??600000)-(Date.now()-taskStarted),haltReason,truncated:lastTruncated});
-    if(!content)return;
-    if(acceptanceFailure)content+='\nTrusted acceptance checks failed:\n'+acceptanceFailure;
-    write({kind:'verification_continuation',task,reminder:verification.reminders,truncated:lastTruncated});
-    lastTruncated=false;
-    return {continue:true,entries:[{type:'custom_message',customType:'copperline-verification',content,display:false}]};
-  });
+  // No injected continuation, system prompt, or parent context projection.
+  pi.on('agent_before_settle',()=>undefined);
   pi.registerCommand('route',{description:'Explain routing, or /route off to pin the model',handler:async(args,ctx)=>{
     const command=args.trim();
     if(command==='off'){

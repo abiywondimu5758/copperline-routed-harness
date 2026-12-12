@@ -79,3 +79,8 @@ test('parent tool overrides fail before any extension hook or tool is registered
  try{process.env.COPPERLINE_CONFIG=config;for(const activeTools of [[],['read','write','bash'],null]){fs.writeFileSync(config,JSON.stringify({activeTools}));assert.throws(()=>extension({on:()=>{touched=true;},registerTool:()=>{touched=true;},setActiveTools:()=>{touched=true;}}),/Parent tool-list overrides are forbidden/);assert.equal(touched,false);}}
  finally{if(old===undefined)delete process.env.COPPERLINE_CONFIG;else process.env.COPPERLINE_CONFIG=old;fs.rmSync(dir,{recursive:true});}
 });
+
+test('production extension has no parent context-rewrite or tool-list mutation implementation',()=>{
+ const source=fs.readFileSync(new URL('../src/extension.js',import.meta.url),'utf8');
+ for(const forbidden of ['pi.setActiveTools','boundedContext(','developmentGuidance','verification.reminder','return {systemPrompt:'])assert.equal(source.includes(forbidden),false,forbidden);
+});

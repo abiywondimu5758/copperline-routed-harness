@@ -19,10 +19,5 @@
   "resolvedEvents": 1,
   "totalEvents": 3,
   "partialBrier": 0.7225,
-  "fullBrier": null,
-  "hypotheticalFullBrierRange": [
-    0.2418,
-    0.8618
-  ],
-  "rangeIsNotAnObservedScore": true
+  "fullBrier": null
 }

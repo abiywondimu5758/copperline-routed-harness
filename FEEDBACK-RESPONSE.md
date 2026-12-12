@@ -9,7 +9,7 @@ The supplied screenshots show 60/100, waiting tutor approval, with six criteria:
 | Per-configuration metrics missing | RESULTS.md now includes category fee components, cache completeness/subset ratio, total/median wall time, logical/physical switches and paired task comparison | Whole-cohort cache rates remain unknown where receipts are incomplete |
 | No task where Best is worse than A identified | Paired table explicitly distinguishes equal quality outcomes from measured wall-time disadvantages | No honest quality counterexample exists: A and Best pass the same task; timing differences are not causal routing proof |
 | HELDOUT says no runs while RESULTS reports runs | EVALUATION-STATUS.md and KNOWN_GAPS.md explicitly acknowledge frozen intake status and later execution | Frozen intake bytes remain unchanged for provenance; earlier graded snapshot was insufficiently clear |
-| Unresolved Brier events | Separate current prediction-outcomes.json records P2 positive, P1/P3 unknown and hypothetical full-score bounds | Full Brier cannot be completed honestly without evidence satisfying the original definitions |
+| Unresolved Brier events | Separate current prediction-outcomes.json records P2 positive and P1/P3 unknown; no hypothetical full-score result | Full Brier cannot be completed honestly without evidence satisfying the original definitions |
 
 The implementation/evidence corrections do not retroactively change the first-submission commit or score. No raw original result, probability or task ID has been rewritten. These changes are not a Tenx resubmission. The scope is zero-spend analysis of existing evidence, not a new benchmark campaign.
 

@@ -1,0 +1,12 @@
+{
+  "javascriptTestsPassed": 47,
+  "javascriptTestsFailed": 0,
+  "offlineHarborFixturesPassed": 3,
+  "fixtureJob": "reports/harbor-matrix-fixture-20261212-185307",
+  "productionContextReplacementCodeAbsent": true,
+  "productionToolListOverrideAbsent": true,
+  "predictionOutcomePolicy": "Observed P2 partial score only; P1/P3 unresolved; no hypothetical complete result",
+  "sourceSha256": "1eb03a113dfbc45c3d0786041dc980bb80dfeb2cec56d4a10cdb851abccf44ea",
+  "newRealInference": 0,
+  "tenxResubmitted": false
+}

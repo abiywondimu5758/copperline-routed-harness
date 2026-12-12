@@ -39,7 +39,7 @@ Limits: The parent latency target is reported rather than a hard scheduler deadl
 
 The submitted default returns no replacement for Pi context, system prompt or settle continuation. Pi owns the parent message history, formatting and compaction. Experimental development transformations require explicit true flags. Compaction invalidates router cache assumptions. A child receives a new process, its written objective, explicit context, acceptance description and scoped file snapshot; the parent conversation is not silently copied as its context.
 
-Evidence: [src/extension.js](src/extension.js#L95), [src/extension.js](src/extension.js#L100), [src/extension.js](src/extension.js#L115), [src/extension.js](src/extension.js#L194), [src/subtask-spec.js](src/subtask-spec.js), [src/subtask-executor.js](src/subtask-executor.js), [tests/extension.test.js](tests/extension.test.js#L27).
+Evidence: [src/extension.js](src/extension.js#L91), [src/extension.js](src/extension.js#L95), [src/extension.js](src/extension.js#L104), [src/extension.js](src/extension.js#L182), [src/subtask-spec.js](src/subtask-spec.js), [src/subtask-executor.js](src/subtask-executor.js), [tests/extension.test.js](tests/extension.test.js#L27).
 
 Limits: A model/provider change can lose provider-specific thinking or cache compatibility. The extension does not promise portable hidden reasoning or translate hidden thinking. Original runs contain no cross-model handoff demonstration. Controlled development traces establish switching mechanics only. Experimental post-development scores do not measure the final context-default adjustment.
 
@@ -71,7 +71,7 @@ Limits: Passing unit tests and an authored fixture does not prove robust SWE tas
 
 The recommendation-first memo describes measured tradeoffs. /route exposes model, policy rule, scope, stay estimate, selected estimate and accounting status. /route off waits for idle, selects the pinned model and disables adaptive routing for parent and child. The interview decision guide extracts five genuine Best records with stay costs and provenance.
 
-Evidence: [MEMO.md](MEMO.md), [DESIGN.md](DESIGN.md), [src/extension.js](src/extension.js#L213), [INTERVIEW-DECISIONS.md](INTERVIEW-DECISIONS.md).
+Evidence: [MEMO.md](MEMO.md), [DESIGN.md](DESIGN.md), [src/extension.js](src/extension.js#L183), [INTERVIEW-DECISIONS.md](INTERVIEW-DECISIONS.md).
 
 Limits: A zero-dollar local stay quote means no local API fee, not free hardware or a proved saving. An interview answer must acknowledge original no-switch behavior rather than inventing a switch.
 

@@ -146,7 +146,7 @@ The original matrix has 15 task outcomes but only six complete accounting trials
 
 ### Predictions
 
-P2 usage-contract loss occurred. P1/P3 require evidence not established across the frozen window. Their unknowns are not safe negatives. Partial Brier and hypothetical bounds remain separate from a complete score. The low-score target in the rubric is not demonstrated.
+P2 usage-contract loss occurred. P1/P3 require evidence not established across the frozen window. Their unknowns are not safe negatives. Only the observed partial Brier is reported; hypothetical full-score bounds have been removed from the current outcome ledger. The low-score target in the rubric is not demonstrated.
 
 ## Questions beyond the base requirements
 

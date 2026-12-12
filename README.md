@@ -34,7 +34,7 @@ Final defaults preserve Pi parent context. Three historical experimental develop
 
 The Git bundle preserves local history and the pre-run prediction commit. FINAL-COMMIT.txt identifies the packaged source commit. The publication destination is [https://github.com/abiywondimu5758/copperline-routed-harness](https://github.com/abiywondimu5758/copperline-routed-harness). See PUBLICATION.md and SUBMISSION.md. The commit supplied with the repository link identifies the exact submission revision.
 
-Release validation: 43/43 unit tests and 3/3 offline Harbor A/B/Best fixtures passed, with zero real inference. reports/final-release-check.json records historical evidence verification. The repository publication destination is recorded in PUBLICATION.md; no Tenx submission is performed by publishing.
+Historical release validation: 43/43 unit tests and 3/3 offline fixtures; reports/final-release-check.json is an earlier snapshot. The final-check evidence is audit/final-submission-check.json. The repository publication destination is recorded in PUBLICATION.md; no Tenx submission is performed by publishing.
 
 Before submitting a published commit, run `python3 scripts/verify-submission.py --commit HEAD`. Then verify the same commit exposes `src/extension.js` in GitHub. The grader receives the GitHub link, not a local filesystem path or bundle URL. See SUBMISSION.md.
 
@@ -67,3 +67,5 @@ Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The 
 Deadline-limited evidence recovery: [FAST-EVIDENCE-RECOVERY.md](FAST-EVIDENCE-RECOVERY.md). Six omitted requests have recoverable native counts in a separate reconstruction; original metrics remain unchanged. Recorded-journal completeness does not establish complete capture of every upstream request.
 
 Parent-tool preservation correction: [PARENT-TOOLS-FIX.md](PARENT-TOOLS-FIX.md). The final extension removes parent setActiveTools calls and rejects activeTools overrides before registration. Historical parameter files and results are preserved; their parent tool-list changes are not relabeled as compliant new runs. Child scope restrictions remain child-only.
+
+Final implementation clarification: production extension.js physically removes the historical system-prompt/context-projection/settle-continuation implementations, in addition to rejecting their legacy flags. Parent context hooks return no replacement. Historical development helpers and artifacts are retained separately for provenance. Current prediction reporting contains only the observed P2 partial score, with P1/P3 explicitly unresolved and no hypothetical full-score result.
