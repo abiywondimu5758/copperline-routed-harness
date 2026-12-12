@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "scope": "Policy 0.1.1 stop deadline and feedback evidence navigation; offline validation only",
+  "javascriptTests": {
+    "passed": 53,
+    "failed": 0,
+    "log": "audit/latency-regression-tests.txt"
+  },
+  "pythonTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "offlineHarbor": {
+    "passed": 3,
+    "configurations": [
+      "A",
+      "B",
+      "Best"
+    ],
+    "directory": "reports/harbor-matrix-fixture-20261212-193458",
+    "resolvedPolicies": [
+      {
+        "path": "reports/harbor-matrix-fixture-20261212-193458/fixture-A/smoke-task__LKLuGqM/agent/copperline/config.json",
+        "policyVersion": "0.1.1-ollama-zero-1",
+        "latencyTargetMs": 180000
+      },
+      {
+        "path": "reports/harbor-matrix-fixture-20261212-193458/fixture-B/smoke-task__XPx9GbT/agent/copperline/config.json",
+        "policyVersion": "0.1.1-ollama-zero-1",
+        "latencyTargetMs": 180000
+      },
+      {
+        "path": "reports/harbor-matrix-fixture-20261212-193458/fixture-Best/smoke-task__hJfGUVC/agent/copperline/config.json",
+        "policyVersion": "0.1.1-ollama-zero-1",
+        "latencyTargetMs": 180000
+      }
+    ]
+  },
+  "ttlNumericValidation": "reports/switch-economics-numeric-validation.json",
+  "verifiedHistoricalSwitch": "audit/verified-switch-source.json",
+  "sourceSha256": {
+    "policy.json": "ea3625da891eb3261951deb647c4767e9b85bed4a346d72e155cfcd03b953072",
+    "src/router.js": "d79661020591a49df217adce9af4d79f2328935687fe19efe72b0c8e4f0f08e3",
+    "src/extension.js": "7b556f353335a67f192857ef4ee52fcacb0c3d373726d58c3b51d663e5f5ee70",
+    "src/ollama-gateway.mjs": "c4f6ed2311feb41720b510dd82a65501eaaac1643b191f4d17f4bca2aa45d27a",
+    "scripts/ollama-local-runtime.mjs": "4bc34cf904b493cd0168b338badbc8b7c471efe8de86b2b8b9f5c2df6e6ccaeb",
+    "scripts/harbor-ollama-runtime.mjs": "090f26da9b560bab178ff7e98d783a0e574711d900dca919bd8912e8d6c3cad7",
+    "tests/latency.test.js": "94054ece06dde7ab1a190db1d0955297968cdbd7f2c025888f533f72e5be5203",
+    "tests/policy-thresholds.test.js": "966a192c430dd07764d791e7b7ee5277f549b501d9a473d32a45bb04637836fb"
+  },
+  "originalIntegrity": {
+    "pairs": 15,
+    "frozenEvidenceEntries": 548,
+    "predictionsUnchanged": true
+  },
+  "realInferenceRequestsAdded": 0,
+  "paidApiSpendAddedUsd": 0,
+  "tenxSubmitted": false,
+  "remainingGaps": [
+    "Historical complete cohort token/cache partitions unavailable",
+    "P1 and P3 unresolved under frozen definitions; full Brier unavailable",
+    "No new independent quality evaluation or realized paid-price savings evidence"
+  ]
+}

@@ -21,6 +21,7 @@ async function main(){
  if(!evidencePaths.length)evidencePaths=paths;
  server=gateway.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const {config,registry}=localConfig(`http://127.0.0.1:${server.address().port}/parent/v1`,{trustedPaths:paths,pinnedModel:pin});
+ gateway.timeoutMs=config.policy.latencyTargetMs;
  config.scopeEvidencePaths=evidencePaths;config.engine=params.configurations.Best.engine;config.policy.engine=config.engine;
  config.taskTimeoutMs=params.taskTimeoutSeconds*1000;config.outputForecastTokens=params.maxOutputTokens;
  if(pin)config.pinnedEffort=params.configurations[request.configuration].effort;

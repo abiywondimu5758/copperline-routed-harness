@@ -1,0 +1,144 @@
+{
+  "purpose": "Pointers into existing controlled real-model development, not a new evaluation or priced-provider run",
+  "decision": {
+    "path": "reports/local-adaptive-smoke-20261211T125341Z/results/run/decisions.jsonl",
+    "line": 9,
+    "sha256": "94983f3564b48e87e671f40ef069f3174f98148652e95589e058250a0049ef75",
+    "record": {
+      "id": 4,
+      "policyVersion": "ollama-local-dev-1",
+      "at": 1796993647738,
+      "input": {
+        "paths": [
+          "docs"
+        ],
+        "prefixTokens": 1503,
+        "newInputTokens": 0,
+        "outputTokens": 2048,
+        "prefixEstimateMethod": "Pi context usage or conservative chars/3 fallback; tools may add overhead"
+      },
+      "signals": {
+        "failedCommands": 0,
+        "failedTests": 0,
+        "noProgressTurns": 0,
+        "cleanTurns": 3
+      },
+      "advice": {
+        "model": "economy",
+        "effort": "off",
+        "confidence": 0.9,
+        "reason": "No pressure signals"
+      },
+      "scope": "ordinary",
+      "previous": "frontier",
+      "model": "economy",
+      "effort": "low",
+      "rule": "engine_advice",
+      "blocked": false,
+      "stay": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 1503,
+        "outputTokens": 2048
+      },
+      "proposed": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 1503,
+        "outputTokens": 2048
+      },
+      "selected": {
+        "usd": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 1503,
+        "outputTokens": 2048
+      },
+      "latencyTargetMs": 180000,
+      "actual": {
+        "uncachedInputTokens": 1209,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 32,
+        "usd": 0
+      },
+      "outcome": "toolUse",
+      "savingsClaim": "estimate_only",
+      "accountingComplete": true,
+      "task": 1,
+      "requestedModel": "economy",
+      "effectiveModel": "economy",
+      "gatewayRequestIds": [
+        "ollama-4"
+      ],
+      "usageProvenance": "raw gateway contract",
+      "cacheAccountingKnown": true,
+      "inputPartitionBasis": "native_ollama_cached_count",
+      "latencyMs": 17246,
+      "latencyTargetExceeded": false,
+      "pinnedEstimate": {
+        "usd": 0,
+        "assumption": "All input uncached; conservative approximation, not a measured pinned run"
+      },
+      "explanation": {
+        "selectedModel": "economy",
+        "rule": "engine_advice",
+        "scope": "ordinary",
+        "stayEstimateUsd": 0,
+        "selectedEstimateUsd": 0,
+        "accountingComplete": true,
+        "usageStatus": "complete",
+        "priceBasis": "zero local API charge; hardware/electricity not measured",
+        "cacheBasis": "native cache count when present; otherwise split unknown, no warm-prefix estimate"
+      },
+      "kind": "decision"
+    }
+  },
+  "nativeReceipt": {
+    "path": "reports/local-adaptive-smoke-20261211T125341Z/results/run/runtime/parent.jsonl",
+    "line": 4,
+    "sha256": "11ab5d2120f9bf07895086627431a68902d4f08fbd4ea760b7848bd5758740b1",
+    "record": {
+      "id": "ollama-4",
+      "caller": "parent",
+      "status": "delivered",
+      "category": "success",
+      "receipt": {
+        "status": "complete",
+        "totalInputTokens": 1209,
+        "uncachedInputTokens": 1209,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 32,
+        "cacheAccountingKnown": true,
+        "inputPartitionBasis": "native_ollama_cached_count",
+        "estimatedCostMicroUsd": 0,
+        "allowSavingsClaim": false,
+        "priceBasis": "zero API charge on verified local Ollama; electricity and hardware not measured"
+      },
+      "model": "gpt-oss:20b",
+      "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "wallMs": 14334,
+      "residencyPreparationMs": 1114,
+      "loadDurationNs": 12769414259,
+      "totalDurationNs": 13796203870,
+      "promptEvalDurationNs": 710369000,
+      "evalDurationNs": 254055000,
+      "nativeCounts": {
+        "prompt": 1209,
+        "cached": 0,
+        "output": 32
+      },
+      "thinkingRequested": "low",
+      "contextTokens": 16384,
+      "maxOutputTokens": 2048
+    }
+  },
+  "configPath": "reports/local-adaptive-smoke-20261211T125341Z/results/run/runtime/config.json",
+  "configSha256": "06066509694ed62568bd02c4e9f9597d7c1f55c9ccba4b93e6f19a8f6c8682b0",
+  "localTtlMs": 0,
+  "inferenceRequestsAdded": 0,
+  "apiSpendAddedUsd": 0
+}

@@ -18,3 +18,14 @@ test('signal engine respects independent test and stalled-progress thresholds',(
   assert.equal(r.decide(request).model,'economy');r.observe(event);assert.equal(r.decide(request).model,'frontier');
  }
 });
+test('invalid confidence or disallowed advice cannot authorize a downgrade',()=>{
+ for(const advice of [
+  ...[0.79,NaN,Infinity,1.01,undefined].map(confidence=>({model:'economy',effort:'off',confidence})),
+  {model:'outside-pool',effort:'off',confidence:1}
+ ]){
+  const r=new Router(policy,models,{engine:()=>advice});r.cleanTurns=3;
+  assert.equal(r.decide(request).model,'frontier');
+ }
+ const r=new Router(policy,models,{engine:()=>({model:'economy',effort:'off',confidence:0.8})});r.cleanTurns=3;
+ assert.equal(r.decide(request).model,'economy');
+});

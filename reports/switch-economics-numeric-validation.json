@@ -47,6 +47,54 @@
       "saving": 0.2103
     }
   ],
+  "ttlCases": [
+    {
+      "now": 300000,
+      "lastObservedAt": 1,
+      "ageMs": 299999,
+      "ttlMs": 300000,
+      "warmTokens": 60000,
+      "model": "frontier",
+      "rule": "switch_not_economic",
+      "stay": {
+        "usd": 0.0225,
+        "cacheReadTokens": 60000,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 1000,
+        "outputTokens": 100
+      },
+      "proposed": {
+        "usd": 0.02456,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 60000,
+        "uncachedInputTokens": 1000,
+        "outputTokens": 100
+      }
+    },
+    {
+      "now": 300001,
+      "lastObservedAt": 1,
+      "ageMs": 300000,
+      "ttlMs": 300000,
+      "warmTokens": 0,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": {
+        "usd": 0.2295,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 60000,
+        "uncachedInputTokens": 1000,
+        "outputTokens": 100
+      },
+      "proposed": {
+        "usd": 0.02456,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 60000,
+        "uncachedInputTokens": 1000,
+        "outputTokens": 100
+      }
+    }
+  ],
   "replay": [
     {
       "decision": 1,

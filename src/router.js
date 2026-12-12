@@ -110,10 +110,13 @@ export class Router {
       candidate = this.current; rule = 'step_down_cooldown';
     }
     if (!this.enabled) { candidate = this.policy.pinnedModel; rule = 'routing_off'; }
+    const cacheAssumptions={};
     const quote = key => {
       const hit = this.cache.get(key);
       // Fixed conservative lifetime, scoped to exact model. Reads refresh only after confirmed hits.
-      const warmTokens = hit && now - hit.at < this.models[key].cacheTtlMs ? hit.tokens : 0;
+      const ageMs=hit?now-hit.at:null,ttlMs=this.models[key].cacheTtlMs;
+      const warmTokens = hit && ageMs>=0 && ageMs<ttlMs ? hit.tokens : 0;
+      cacheAssumptions[key]={lastObservedAt:hit?.at??null,ageMs,ttlMs,warmTokens};
       return estimate(this.models[key], {prefixTokens, newInputTokens, outputTokens, warmTokens});
     };
     const stay = quote(this.current);
@@ -125,7 +128,7 @@ export class Router {
     const blocked = this.spentUsd + selected.usd > this.policy.budgetUsd;
     let effort = this.models[candidate].efforts.includes(advice.effort) ? advice.effort : this.models[candidate].efforts[0];
     if ((scope !== 'ordinary' || pressured) && this.models[candidate].efforts.includes('high')) effort = 'high';
-    const decision = {id: this.decisions.length + 1, policyVersion: this.policy.version, at: now, input: structuredClone(input), signals: {failedCommands: this.failedCommands, failedTests: this.failedTests, noProgressTurns: this.noProgressTurns, cleanTurns: this.cleanTurns}, advice, scope, previous: this.current, model: candidate, effort, rule: blocked ? 'budget_stop' : rule, blocked, stay, proposed, selected, latencyTargetMs: this.policy.latencyTargetMs, actual: null, outcome: 'pending'};
+    const decision = {id: this.decisions.length + 1, policyVersion: this.policy.version, at: now, input: structuredClone(input), signals: {failedCommands: this.failedCommands, failedTests: this.failedTests, noProgressTurns: this.noProgressTurns, cleanTurns: this.cleanTurns}, advice, scope, previous: this.current, model: candidate, effort, rule: blocked ? 'budget_stop' : rule, blocked, stay, proposed, selected, cacheAssumptions, latencyTargetMs: this.policy.latencyTargetMs, actual: null, outcome: 'pending'};
     this.decisions.push(decision);
     if (!blocked) this.pending.set(decision.id, decision);
     return decision;

@@ -30,6 +30,13 @@ for(const outputTokens of [328,329]){
  const router=new Router(policy,models,{now:()=>100});router.cleanTurns=3;router.cache.set('frontier',{at:99,tokens:60000});
  assert.equal(router.decide({...request,outputTokens}).model,outputTokens===328?'frontier':'economy');
 }
-const report={status:'passed',inferenceRequests:0,actualApiSpendUsd:0,purpose:'Offline numeric validation and illustrative repricing of observed controlled-development usage; NOT priced provider execution or held-out results',rateSource:'models.example.json illustrative fixture rates, not provider invoices',sourceTrace:raw,sourceTraceSha256:createHash('sha256').update(recorded).digest('hex'),equalCostOutputTokens,minimumSavingsOutputTokens,firstIntegerOutputMeetingMinimumSaving:329,cases,replay,limitations:['Original local quote and actual fee remain zero','Repricing is retrospective; rates did not drive the recorded decisions','No alternative-model output trajectory or paid invoice is observed','No claim of realized savings or complete priced real-provider validation']};
+const ttlCases=[];
+for(const now of [300000,300001]){
+ const router=new Router(policy,models,{now:()=>now});router.cleanTurns=3;router.cache.set('frontier',{at:1,tokens:60000});
+ const d=router.decide(request);ttlCases.push({now,...d.cacheAssumptions.frontier,model:d.model,rule:d.rule,stay:d.stay,proposed:d.proposed});
+}
+assert.equal(ttlCases[0].ageMs,299999);assert.equal(ttlCases[0].warmTokens,60000);assert.equal(ttlCases[0].model,'frontier');
+assert.equal(ttlCases[1].ageMs,300000);assert.equal(ttlCases[1].warmTokens,0);assert.equal(ttlCases[1].model,'economy');
+const report={status:'passed',inferenceRequests:0,actualApiSpendUsd:0,purpose:'Offline numeric validation and illustrative repricing of observed controlled-development usage; NOT priced provider execution or held-out results',rateSource:'models.example.json illustrative fixture rates, not provider invoices',sourceTrace:raw,sourceTraceSha256:createHash('sha256').update(recorded).digest('hex'),equalCostOutputTokens,minimumSavingsOutputTokens,firstIntegerOutputMeetingMinimumSaving:329,cases,ttlCases,replay,limitations:['Original local quote and actual fee remain zero','Repricing is retrospective; rates did not drive the recorded decisions','No alternative-model output trajectory or paid invoice is observed','No claim of realized savings or complete priced real-provider validation']};
 fs.writeFileSync('reports/switch-economics-numeric-validation.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,observedRecords:replay.length,equalCostOutputTokens,firstIntegerOutputMeetingMinimumSaving:329,inferenceRequests:0}));

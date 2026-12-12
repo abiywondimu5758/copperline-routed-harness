@@ -2,6 +2,8 @@
 
 **Reviewer start:** [GRADER-GUIDE.md](GRADER-GUIDE.md) maps every full-brief criterion to source, tests, raw results and limitations. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) distinguishes original work from upstream Pi/Harbor. [INTERVIEW-DECISIONS.md](INTERVIEW-DECISIONS.md) explains five real original Best decisions. The source directory is [src/](src/), at this repository root.
 
+**Latest feedback fixes:** [POLICY-ENFORCEMENT.md](POLICY-ENFORCEMENT.md) maps every clause; [VERIFIED-SWITCH-EXAMPLE.md](VERIFIED-SWITCH-EXAMPLE.md) gives exact raw trace lines and a separate TTL boundary proof; [LATENCY-ENFORCEMENT.md](LATENCY-ENFORCEMENT.md) documents the tested stop deadline. [LAST-TRY-INTERVIEW.md](LAST-TRY-INTERVIEW.md) gives short answers tied to those records. Incomplete historical cache metrics and P1/P3 remain unresolved.
+
 A container-only Pi routing extension, explicit policy, fresh-context subtask executor and Harbor adapter. Read RESULTS.md first: original A 1/5, B 0/5, Best 1/5. V1 is a completed post-development repeat; v2 is partial. No production-readiness or savings claim is made.
 
 ## Install and reproduce

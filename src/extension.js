@@ -37,7 +37,8 @@ export default function extension(pi) {
   fs.mkdirSync(path.dirname(logPath),{recursive:true});
   const write=row=>fs.appendFileSync(logPath,JSON.stringify(row)+'\n');
   let receiptOffset=0, haltReason=null, routingEnabled=!config.routingDisabled;
-  let childReceipts=[];
+  let childReceipts=[];let latencyTimer;
+  const clearLatencyTimer=()=>{clearTimeout(latencyTimer);latencyTimer=undefined;};
   let protocolErrors=0;
   pi.registerTool?.({name:'copperline_protocol_error',label:'Unavailable tool feedback',description:'Reports a refused unavailable tool. Executes no commands and changes no files.',parameters:{type:'object',properties:{requestedTool:{type:'string'},availableTools:{type:'array',items:{type:'string'}}},required:['requestedTool','availableTools'],additionalProperties:false},async execute(_id,args){
     const requested=typeof args.requestedTool==='string'&&/^[a-zA-Z_][a-zA-Z0-9_.-]{0,63}$/.test(args.requestedTool)?args.requestedTool:'invalid';
@@ -64,7 +65,7 @@ export default function extension(pi) {
       counterfactualLabel:'All-input-uncached pinned-price estimate using observed token totals; not measured savings',
       taskOutcome:'agent_loop_ended; acceptance tests must establish success'};
   };
-  const reset=()=>{router=new Router(config.policy,config.models,{engine:engines[config.engine??config.policy.engine]});router.enabled=routingEnabled;pending=undefined;first=true;childReceipts=[];taskStarted=Date.now();task++;};
+  const reset=()=>{clearLatencyTimer();router=new Router(config.policy,config.models,{engine:engines[config.engine??config.policy.engine]});router.enabled=routingEnabled;pending=undefined;first=true;childReceipts=[];taskStarted=Date.now();task++;};
   reset();
   const proposals=new Map();
   if(config.subtasks){
@@ -132,9 +133,13 @@ export default function extension(pi) {
     pi.setThinkingLevel(d.effort);
     receiptOffset=receipts().length;router.applied(d.id);pending=d;started=Date.now();first=false;
     toolFailures=false;testFailure=false;progress=false;
+    latencyTimer=setTimeout(()=>{haltReason='latency_deadline';write({kind:'latency_stop',task,id:d.id,latencyTargetMs:d.latencyTargetMs,elapsedMs:Date.now()-started,upstreamOutcome:'unknown_until_raw_receipt',fallbackModelSelected:false});ctx.abort();},d.latencyTargetMs);
+    latencyTimer.unref?.();
     // Non-mutating request metadata only; do not log prompts, tools or credentials.
     write({kind:'decision_preflight',task,id:d.id,model:d.model,rule:d.rule,stay:d.stay,selected:d.selected});
   });
+  pi.on('message_end',event=>{if(event.message?.role==='assistant')clearLatencyTimer();});
+  pi.on('session_shutdown',clearLatencyTimer);
   pi.on('tool_execution_end',event=>{
     toolFailures ||= event.isError;
     const text=JSON.stringify(event.result?.content??[]);
@@ -142,12 +147,13 @@ export default function extension(pi) {
     progress ||= !event.isError && (['edit','write','apply_patch'].includes(event.toolName)||(event.toolName==='copperline_apply_subtask'&&event.result?.details?.changed?.length>0));
   });
   pi.on('turn_end',event=>{
+    clearLatencyTimer();
     if(!pending)return;
     const message=event.message;
     const observed=receipts().slice(receiptOffset);
-    const failure=observed.find(r=>r.category==='authentication'||r.category==='permission'||r.category==='transport_outcome_unknown');
-    if(failure||message.stopReason==='error'||message.stopReason==='aborted'){
-      haltReason=failure?.category??'request_failed';
+    const failure=observed.find(r=>r.category==='authentication'||r.category==='permission'||r.category==='transport_outcome_unknown'||r.category==='latency_deadline');
+    if(haltReason==='latency_deadline'||failure||message.stopReason==='error'||message.stopReason==='aborted'){
+      haltReason=haltReason??failure?.category??'request_failed';
       router.completeReceipt(pending.id,{status:'incomplete'},message.stopReason);
       write({kind:'request_failure',task,id:pending.id,category:haltReason,requestIds:observed.map(r=>r.id),fallbackModelSelected:false});
       pending=undefined;return;

@@ -14,7 +14,7 @@ Assessment: IMPLEMENTED; limitation.
 
 Code/evidence: src/router.js; src/guarded-router.mjs; policy.json; POLICY.md.
 
-Allowed models/confidence, trusted tier floors, step-up/down, monetary hold and budget stop have code. Latency target is reported rather than a hard scheduler; disclosing it is not equivalent to enforcing a latency SLA.
+Allowed models/confidence, trusted tier floors, step-up/down, monetary hold and budget stop have code. Policy 0.1.1 enforces latency as an abort-and-halt deadline in the parent adapter and local HTTP transport. This is tested stopping behavior, not a guaranteed completion SLA; see LATENCY-ENFORCEMENT.md.
 
 ### R2 Two swappable engines
 
@@ -88,7 +88,7 @@ IMPLEMENTED. Install/run commands, pins, adapter, contribution/upstream boundari
 
 ### D2: POLICY.md + policy.json
 
-IMPLEMENTED with target limitation. Rules mapped to code; reported latency target explicitly not a hard guarantee.
+IMPLEMENTED with empirical limitations. POLICY-ENFORCEMENT.md maps every clause. Policy 0.1.1 enforces a latency stop deadline, not a guaranteed completion SLA.
 
 ### D3: DESIGN.md
 

@@ -1,0 +1,65 @@
+
+> copperline-routed-harness@0.2.0 test
+> node --test tests/*.test.js
+
+✔ large tool histories shrink without mutating sessions, losing instructions or breaking tool IDs (3.7705ms)
+✔ context estimator ignores duplicated rendering details while counting actual instructions and tool arguments (0.290125ms)
+✔ verification must follow latest edits, failed tests do not count, and continuations are bounded (0.621042ms)
+✔ rolling checkpoints preserve user requirements and recent complete tool-call groups (2.616334ms)
+✔ shell-based edits invalidate verification and swallowed assertion failures are not acceptance (0.710292ms)
+✔ adapter selects at turn boundary, records actual usage, and pins on off command (5.032625ms)
+✔ adapter refuses a paid live configuration before registering hooks (0.635792ms)
+✔ final release refuses every historical parent-context transformation flag (0.643417ms)
+✔ parent tool overrides fail before any extension hook or tool is registered (0.849709ms)
+✔ production extension has no parent context-rewrite or tool-list mutation implementation (0.275667ms)
+✔ fixture execution refuses external URLs, real keys and nonzero or incomplete paid prices (0.717333ms)
+✔ latency deadline aborts a stalled HTTP generation, records unknown usage and prevents another dispatch (213.79275ms)
+✔ one deadline spans inventory exchanges, rather than restarting at each HTTP request (137.639375ms)
+✔ a request whose queue wait consumed its deadline never reaches upstream (2.53875ms)
+✔ timely HTTP response remains delivered with complete usage and explicit deadline metadata (16.155042ms)
+✔ Pi watchdog clears after assistant completion, stops an overdue call and preserves halt (129.950375ms)
+✔ upstream diagnostics use fixed categories without copying response bodies (0.875417ms)
+✔ local config has exact zero-cost pool and refuses remote Pi connections or nonzero prices (0.786875ms)
+✔ upstream URL and inventory reject cloud, redirects-in-URL and remote cleartext (0.5105ms)
+✔ native usage keeps cache absence unknown and accounts for length-terminated responses (0.153709ms)
+✔ transport maps effort, tool history and caps output without changing prompt content (0.445167ms)
+✔ HTTP gateway serializes parent and child, attributes receipts, never forwards credentials into request body (50.622834ms)
+✔ single-model local run pins the parent and child policy and rejects cross-model dispatch before network use (0.447375ms)
+✔ sequential residency unloads and verifies empty before another model generation (0.971291ms)
+✔ sequential residency fails closed if unload fails or another run owns a resident model (0.591708ms)
+✔ local evaluation derives safeguards from the versioned policy file (0.766875ms)
+✔ upstream tool-parser failure stays unknown and is not exposed as an auto-retryable5xx (0.969542ms)
+✔ signal engine respects configured command threshold rather than a hidden earlier threshold (1.13ms)
+✔ signal engine respects independent test and stalled-progress thresholds (1.306ms)
+✔ invalid confidence or disallowed advice cannot authorize a downgrade (0.419458ms)
+✔ all parent, maintenance and child requests are counted exactly once after settlement (3.377416ms)
+✔ unknown upstream usage remains unknown while known partial usage is retained (0.29525ms)
+✔ local request cap is not provider quota and has known zero upstream usage (15.324917ms)
+✔ a complete label cannot turn absent or invalid native counts into known zero (0.161084ms)
+✔ warm frontier can be cheaper than cold economy despite cheaper base price (2.135375ms)
+✔ path floor survives malicious economy advice and path variants (0.508ms)
+✔ output forecast can reverse a cache-only switching conclusion (0.318584ms)
+✔ unknown scope fails closed; decoy text cannot establish trusted scope (0.207167ms)
+✔ TTL boundary and compaction invalidate warm cache (0.263292ms)
+✔ budget stops execution rather than lowering a security floor (0.388459ms)
+✔ two independent signals step up and clean turns permit stepping down (0.2555ms)
+✔ actual usage uses disjoint categories, rejects bad counts and double completion (0.23775ms)
+✔ estimates alone never create a warm cache and routing off selects pinned (0.144417ms)
+✔ engines are swappable without policy mutation (0.979208ms)
+✔ scoped proposal detects parent conflicts and never writes outside scope (4.184375ms)
+✔ structured tool mode preserves native declarations and exact tool schemas (1.357708ms)
+✔ structured transport accepts only validated native compatibility results (0.134542ms)
+✔ only the exact exposed functions namespace is normalized, not arbitrary tool names (0.096875ms)
+✔ unexposed tools can only produce explicit nonexecuting error feedback, never a command alias (0.140708ms)
+✔ fresh child prompt includes written spec without parent history and preserves parent state (1.081708ms)
+✔ child cannot expand trusted scope using path traversal, sibling prefixes or ticket instructions (0.343959ms)
+✔ child budgets and deadlines cannot exceed parent authorization (0.675125ms)
+✔ shell calls receive finite defaults, cannot exceed task remainder, and cannot disable deadline (0.44975ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 596.299958

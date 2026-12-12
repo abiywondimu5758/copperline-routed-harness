@@ -26,7 +26,7 @@ The controlled adaptive smoke recorded ten calls and three transitions, with abo
 
 Engine confidence is an advice field checked against the policy threshold. It is not a calibrated probability that the generated patch will pass. Likewise, a clean progress streak means the observed loop made progress without the tracked errors; it is not equivalent to independently verified correctness.
 
-The parent latency target is recorded, not fully enforced as a scheduling objective. Budget quotes are forecasts. Native usage can remain unknown after errors. These limitations constrain the recommendation even when the controller's decisions are internally consistent.
+Policy 0.1.1 enforces the latency target as a cancellation deadline and halts later dispatch after expiry. It does not predict model speed or guarantee completion; see ../LATENCY-ENFORCEMENT.md. Budget quotes are forecasts. Native usage can remain unknown after errors. These limitations constrain the recommendation even when the controller's decisions are internally consistent.
 
 ## Deployment boundary
 

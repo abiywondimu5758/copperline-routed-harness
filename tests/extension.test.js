@@ -48,7 +48,7 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
     assert.equal(rows.find(r=>r.kind==='task_receipt').modelMix.frontier,1);
     assert.ok(rows.some(r=>r.kind==='routing_off'));
     hooks.before_agent_start({systemPrompt:''},ctx);await hooks.turn_start({},ctx);assert.equal(selected.id,'frontier');
-    const pre=fs.readFileSync(trace,'utf8').trim().split('\n').map(JSON.parse).filter(r=>r.kind==='decision_preflight').at(-1);assert.equal(pre.rule,'routing_off');
+    const pre=fs.readFileSync(trace,'utf8').trim().split('\n').map(JSON.parse).filter(r=>r.kind==='decision_preflight').at(-1);assert.equal(pre.rule,'routing_off');hooks.session_shutdown();
   }finally{
     for(const [key,value] of [['COPPERLINE_CONFIG',old.config],['COPPERLINE_TRACE',old.trace],['COPPERLINE_RECEIPTS',old.receipts],['PI_CODING_AGENT_DIR',old.agentDir]]){
       if(value===undefined)delete process.env[key];else process.env[key]=value;

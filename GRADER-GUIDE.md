@@ -8,7 +8,9 @@ Assignment 12856 is TRP2 Week 1 Final: Codebase Submission. It requests a GitHub
 
 ## Evidence classes and source versions
 
-Original valid model-task matrix: source 6822a3a032cf4848bc91c781890b7c5bf6e9a177, preserved selected outcomes. Completed post-development v1: source ba30b74c3b46f5ff923af4b9ab0245d37e63884d. V2 snapshot: partial 7/15, excluded from primary aggregate. Final release defaults disable experimental parent-context transformations, with 43 unit tests and 3 offline Harbor fixtures, not a new held-out score. Pre-run predictions were committed at 5cbb4188048f3f23b94daee1fede6ddcfc86c3f6.
+Original valid model-task matrix: source 6822a3a032cf4848bc91c781890b7c5bf6e9a177, preserved selected outcomes. Completed post-development v1: source ba30b74c3b46f5ff923af4b9ab0245d37e63884d. V2 snapshot: partial 7/15, excluded from primary aggregate. Final release defaults disable experimental parent-context transformations, with the current JavaScript/Python tests and 3 offline Harbor fixtures, not a new held-out score. Pre-run predictions were committed at 5cbb4188048f3f23b94daee1fede6ddcfc86c3f6.
+
+Latest 68/100 feedback response: [POLICY-ENFORCEMENT.md](POLICY-ENFORCEMENT.md), [VERIFIED-SWITCH-EXAMPLE.md](VERIFIED-SWITCH-EXAMPLE.md), [LATENCY-ENFORCEMENT.md](LATENCY-ENFORCEMENT.md). These revisions add tested mechanisms and exact evidence navigation; missing historical measurements and full Brier remain unresolved.
 
 ## Fast review order
 
@@ -33,11 +35,11 @@ The signals and conservative engines both implement the same advice interface: m
 
 Evidence: [policy.json](policy.json), [src/router.js](src/router.js#L30), [src/router.js](src/router.js#L103), [src/guarded-router.mjs](src/guarded-router.mjs#L8), [tests/policy-thresholds.test.js](tests/policy-thresholds.test.js), [tests/scope.test.js](tests/scope.test.js).
 
-Limits: The parent latency target is reported rather than a hard scheduler deadline. Local policy overrides set zero API budget, zero minimum monetary savings and a 180-second latency target. A whole-project sensitive inventory can keep Best on the higher tier and reduce routing opportunities.
+Limits: Policy 0.1.1 adds an executable parent watchdog and a shared local HTTP deadline; see LATENCY-ENFORCEMENT.md. This is a stop rule, not a completion SLA. Local policy overrides set zero API budget, zero minimum monetary savings and a 180-second latency target. A whole-project sensitive inventory can keep Best on the higher tier and reduce routing opportunities.
 
 ## Context integrity
 
-The submitted default returns no replacement for Pi context, system prompt or settle continuation. Pi owns the parent message history, formatting and compaction. Experimental development transformations require explicit true flags. Compaction invalidates router cache assumptions. A child receives a new process, its written objective, explicit context, acceptance description and scoped file snapshot; the parent conversation is not silently copied as its context.
+The submitted default returns no replacement for Pi context, system prompt or settle continuation. Pi owns the parent message history, formatting and compaction. Historical experimental transformation flags are rejected when true. Compaction invalidates router cache assumptions. A child receives a new process, its written objective, explicit context, acceptance description and scoped file snapshot; the parent conversation is not silently copied as its context.
 
 Evidence: [src/extension.js](src/extension.js#L91), [src/extension.js](src/extension.js#L95), [src/extension.js](src/extension.js#L104), [src/extension.js](src/extension.js#L182), [src/subtask-spec.js](src/subtask-spec.js), [src/subtask-executor.js](src/subtask-executor.js), [tests/extension.test.js](tests/extension.test.js#L27).
 

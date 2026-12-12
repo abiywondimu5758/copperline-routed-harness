@@ -35,6 +35,7 @@ async function main(){
  try{
  const {config,registry}=localConfig(`http://127.0.0.1:${server.address().port}/parent/v1`,{trustedPaths:[scope],pinnedModel});
  if(process.env.COPPERLINE_DEV_ACCEPTANCE_CHECKS)config.acceptanceChecks=JSON.parse(process.env.COPPERLINE_DEV_ACCEPTANCE_CHECKS);
+ gateway.timeoutMs=config.policy.latencyTargetMs;
  fs.writeFileSync(path.join(runtime,'models.json'),JSON.stringify(registry,null,2));fs.writeFileSync(path.join(runtime,'config.json'),JSON.stringify(config,null,2));
  const source=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../src/extension.js');
  const stdout=fs.openSync(path.join(output,'pi-events.jsonl'),'wx'),stderr=fs.openSync(path.join(output,'pi-stderr.txt'),'wx');

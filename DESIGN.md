@@ -2,7 +2,7 @@
 
 Copperline is a Pi extension with a separately versioned policy and two deterministic advice engines, signals and conservative. The policy enforces allowed models, scope tier floors, budget and no-switch constraints before advice can change the next model. Task text cannot authorize sensitive scope. The signals engine uses command/test failures and progress for escalation and later step-down. Conservative provides the interchangeable non-LLM baseline.
 
-Each decision records engine inputs, policy outcome, stay and switch next-call estimates, cache assumptions, selected model and eventual raw usage. Quotes are estimates, not invoices. Unknown usage remains unknown and can halt further execution. Compaction resets cache assumptions. `/route` explains the decision; `/route off` pins A for parent and child execution.
+Each decision records engine inputs, policy outcome, stay and switch next-call estimates, cache assumptions, selected model and eventual raw usage. Quotes are estimates, not invoices. Unknown usage remains unknown and can halt further execution. Policy 0.1.1 enforces latency through a Pi watchdog and a shared local HTTP abort deadline; expiry halts further dispatch without lowering a floor or replaying unknown work. Compaction resets cache assumptions. `/route` explains the decision; `/route off` pins A for parent and child execution.
 
 The final release leaves Pi parent prompt, messages and compaction unchanged by default. Experimental context projection, coding guidance and verification continuations are rejected at extension load when enabled. Earlier post-development measurements used experimental transformations. Their scores are not evidence for this release adjustment. The release changes are covered by offline checks only.
 
