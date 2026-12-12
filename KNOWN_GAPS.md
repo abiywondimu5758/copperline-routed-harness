@@ -1,3 +1,5 @@
+Current context/quality development update: see CONTEXT-QUALITY-DEVELOPMENT.md and reports/context-quality-development-review.json. Both models passed two authored development cases with the documented narrower toolset; failed rounds are retained and original held-out scores are unchanged.
+
 # Current status, 2026-12-12
 
 Frozen held-out evaluation is complete: A 1/5, B 0/5, Best 1/5. Historical checkpoint notes below are superseded by RESULTS.md and DEVELOPMENT-REVIEW.md. Post-run fixes pass development tests but have no new held-out performance claim.

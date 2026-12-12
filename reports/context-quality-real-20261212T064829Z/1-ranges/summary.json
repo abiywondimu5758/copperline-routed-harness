@@ -1,0 +1,21 @@
+{
+  "case": "ranges",
+  "model": "gpt-oss:20b",
+  "externalTestsPassed": false,
+  "externalVerifierOutput": "",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 39.46751433299505,
+  "deliveredCalls": 4,
+  "inputTokens": 8689,
+  "outputTokens": 184,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 5,
+  "contextStops": 0,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/context-quality-real-20261212T064829Z/1-ranges"
+}

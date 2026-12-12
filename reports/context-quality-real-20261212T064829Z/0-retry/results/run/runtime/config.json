@@ -1,0 +1,82 @@
+{
+  "execution": "ollama-local",
+  "purpose": "local-development-only; no official heldout evaluation",
+  "models": {
+    "frontier": {
+      "provider": "copperline-local",
+      "id": "qwen3.8:27b",
+      "tier": 2,
+      "efforts": [
+        "off",
+        "high"
+      ],
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "cacheTtlMs": 0,
+      "cacheMinTokens": 9007199254740991
+    },
+    "economy": {
+      "provider": "copperline-local",
+      "id": "gpt-oss:20b",
+      "tier": 1,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "cacheTtlMs": 0,
+      "cacheMinTokens": 9007199254740991
+    }
+  },
+  "trustedPaths": [
+    "src"
+  ],
+  "subtasks": true,
+  "taskTimeoutMs": 600000,
+  "outputForecastTokens": 2048,
+  "policy": {
+    "version": "0.1.0-ollama-zero-1",
+    "engine": "signals",
+    "allowedModels": [
+      "frontier",
+      "economy"
+    ],
+    "pinnedModel": "frontier",
+    "defaultModel": "frontier",
+    "budgetUsd": 0,
+    "latencyTargetMs": 180000,
+    "minimumConfidence": 0.8,
+    "sensitivePaths": [
+      "payments",
+      "auth"
+    ],
+    "sensitiveTier": 2,
+    "unknownScopeTier": 2,
+    "stepUp": {
+      "failedCommands": 2,
+      "failedTests": 1,
+      "noProgressTurns": 3
+    },
+    "stepDownAfterCleanTurns": 3,
+    "minimumSwitchSavingsUsd": 0,
+    "liveSpendingLimitUsd": 0,
+    "liveAccessMode": "free-only"
+  },
+  "routingDisabled": true,
+  "singleModelOnly": "qwen3.8:27b",
+  "acceptanceChecks": [
+    {
+      "command": "node",
+      "args": [
+        "/project/local-testing/quality-development/retry/verify.mjs",
+        "/workspace/src/solution.mjs"
+      ]
+    }
+  ]
+}

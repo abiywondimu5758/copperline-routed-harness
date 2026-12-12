@@ -12,4 +12,6 @@ export const developmentGuidance = [
   'Read bounded file ranges and narrow search output rather than dumping whole trees.',
   'Use a fresh scoped copperline_subtask when an independent bounded investigation is useful; supply only necessary context.',
   'Run focused acceptance checks after edits. A proposal or successful tool call does not prove task success.'
+  ,'Follow the exact tool argument schema. If an edit repeatedly fails, reread its narrow target and use a fresh correct edit or bounded full-file write rather than repeating the same invalid arguments.'
+  ,'Treat written requirements as authoritative. Do not change expected test results merely to match your implementation; reread the requirement and check edge cases.'
 ].join('\n');

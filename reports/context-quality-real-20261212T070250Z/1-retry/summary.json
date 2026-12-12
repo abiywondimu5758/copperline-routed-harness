@@ -1,0 +1,21 @@
+{
+  "case": "retry",
+  "model": "gpt-oss:20b",
+  "externalTestsPassed": true,
+  "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 137.33599091700307,
+  "deliveredCalls": 24,
+  "inputTokens": 105125,
+  "outputTokens": 6421,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 22,
+  "contextStops": 0,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/context-quality-real-20261212T070250Z/1-retry"
+}

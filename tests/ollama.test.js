@@ -1,9 +1,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';import http from 'node:http';
-import {validateOllamaUrl,verifyLocalInventory,localReceipt,nativeRequest,completionResponse,OllamaGateway} from '../src/ollama-gateway.mjs';
+import {validateOllamaUrl,verifyLocalInventory,localReceipt,nativeRequest,completionResponse,OllamaGateway,upstreamFailureKind} from '../src/ollama-gateway.mjs';
 import {localConfig} from '../scripts/ollama-local-runtime.mjs';
 import {validateExecutionRegistry,LOCAL_MODELS} from '../src/ollama-connection.js';
 const tags={models:LOCAL_MODELS.map(name=>({name,size:100,digest:'a'.repeat(64)}))};
 const shows=Object.fromEntries(LOCAL_MODELS.map(name=>[name,{details:{format:'gguf'},capabilities:['tools','thinking']}])) ;
+test('upstream diagnostics use fixed categories without copying response bodies',()=>{
+ assert.equal(upstreamFailureKind('error parsing tool call: private body'),'upstream_tool_parse_failure');
+ assert.equal(upstreamFailureKind('CUDA allocation failed'),'upstream_resource_failure');
+ assert.equal(upstreamFailureKind('context length exceeded'),'upstream_context_failure');
+ assert.equal(upstreamFailureKind('arbitrary private server response'),'upstream_request_failure');
+});
 test('local config has exact zero-cost pool and refuses remote Pi connections or nonzero prices',()=>{
  const {config,registry}=localConfig('http://127.0.0.1:123/parent/v1');assert.doesNotThrow(()=>validateExecutionRegistry(config,registry));
  const bad=structuredClone(config);bad.models.frontier.input=.1;assert.throws(()=>validateExecutionRegistry(bad,registry));

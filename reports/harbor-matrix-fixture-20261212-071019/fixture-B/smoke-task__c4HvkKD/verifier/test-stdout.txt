@@ -1,0 +1,1 @@
+Independent fixture verifier: content, scope and plugin-loaded trace passed

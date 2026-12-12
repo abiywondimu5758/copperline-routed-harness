@@ -1,0 +1,673 @@
+{
+  "purpose": "post-heldout development; repeated authored cases used for debugging, not an unbiased benchmark",
+  "finalDevelopmentConfiguration": {
+    "models": [
+      "qwen3.8:27b",
+      "gpt-oss:20b"
+    ],
+    "tools": [
+      "read",
+      "write",
+      "bash"
+    ],
+    "effort": {
+      "qwen3.8:27b": "high maps native think true",
+      "gpt-oss:20b": "medium"
+    },
+    "contextTokens": 16384,
+    "responseTokenLimit": 2048,
+    "trustedAcceptanceChecks": "external read-only verifiers; up to two feedback continuations",
+    "serialResidency": true
+  },
+  "apiCashSpendUsd": 0,
+  "hardwareElectricityCost": "not measured",
+  "officialHeldoutRunsAdded": 0,
+  "frozenEvidenceFilesUnchanged": 548,
+  "allRoundsPreserved": [
+    {
+      "evidence": "reports/context-quality-real-20261212T063906Z",
+      "rows": [
+        {
+          "case": "retry",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 21.54628658299771,
+          "deliveredCalls": 1,
+          "inputTokens": 1886,
+          "outputTokens": 54,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 1,
+          "contextStops": 1,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T063906Z/0-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 21.022876458999235,
+          "deliveredCalls": 1,
+          "inputTokens": 1886,
+          "outputTokens": 54,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 1,
+          "contextStops": 1,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T063906Z/0-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "retry",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 16.057723417005036,
+          "deliveredCalls": 1,
+          "inputTokens": 1329,
+          "outputTokens": 42,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 1,
+          "contextStops": 1,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T063906Z/1-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 15.98852366599749,
+          "deliveredCalls": 1,
+          "inputTokens": 1329,
+          "outputTokens": 42,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 1,
+          "contextStops": 1,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T063906Z/1-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        }
+      ]
+    },
+    {
+      "evidence": "reports/context-quality-real-20261212T064111Z",
+      "rows": [
+        {
+          "case": "retry",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 74.76064520799991,
+          "deliveredCalls": 5,
+          "inputTokens": 17375,
+          "outputTokens": 2603,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 4,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064111Z/0-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 70.37191479100147,
+          "deliveredCalls": 7,
+          "inputTokens": 24107,
+          "outputTokens": 1883,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 6,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064111Z/0-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "retry",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 144.93207266600075,
+          "deliveredCalls": 34,
+          "inputTokens": 192354,
+          "outputTokens": 4939,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 33,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064111Z/1-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "high",
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 39.54835862500477,
+          "deliveredCalls": 4,
+          "inputTokens": 8689,
+          "outputTokens": 184,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 5,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064111Z/1-ranges",
+          "failedRequests": 1,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "high",
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": [
+            "unclassified_in_earlier_code"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "reports/context-quality-real-20261212T064829Z",
+      "rows": [
+        {
+          "case": "retry",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 73.324061583,
+          "deliveredCalls": 5,
+          "inputTokens": 17376,
+          "outputTokens": 2595,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 4,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064829Z/0-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 71.20233979200566,
+          "deliveredCalls": 7,
+          "inputTokens": 24107,
+          "outputTokens": 1883,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 6,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064829Z/0-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "False"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "retry",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 203.69931516700308,
+          "deliveredCalls": 38,
+          "inputTokens": 219959,
+          "outputTokens": 8116,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 36,
+          "contextStops": 1,
+          "verificationContinuations": 1,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064829Z/1-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": false,
+              "exitCode": 1
+            }
+          ],
+          "nativeReasoningSettings": [
+            "high",
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 39.46751433299505,
+          "deliveredCalls": 4,
+          "inputTokens": 8689,
+          "outputTokens": 184,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 5,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T064829Z/1-ranges",
+          "failedRequests": 1,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "high",
+            "low"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": [
+            "unclassified_in_earlier_code"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "reports/context-quality-real-20261212T065603Z",
+      "rows": [
+        {
+          "case": "retry",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 116.41764587500074,
+          "deliveredCalls": 8,
+          "inputTokens": 40711,
+          "outputTokens": 4426,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 7,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T065603Z/0-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "True"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 87.7165219170056,
+          "deliveredCalls": 5,
+          "inputTokens": 18743,
+          "outputTokens": 2867,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 4,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T065603Z/0-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "True"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "retry",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 56.0121467919962,
+          "deliveredCalls": 4,
+          "inputTokens": 8733,
+          "outputTokens": 340,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 4,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T065603Z/1-retry",
+          "failedRequests": 1,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "medium"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": [
+            "unclassified_in_earlier_code"
+          ]
+        },
+        {
+          "case": "ranges",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": false,
+          "externalVerifierOutput": "",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 43.690582666997216,
+          "deliveredCalls": 6,
+          "inputTokens": 12793,
+          "outputTokens": 400,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 6,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T065603Z/1-ranges",
+          "failedRequests": 1,
+          "trustedAcceptanceChecks": [],
+          "nativeReasoningSettings": [
+            "medium"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": [
+            "unclassified_in_earlier_code"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "reports/context-quality-real-20261212T070250Z",
+      "rows": [
+        {
+          "case": "retry",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 101.39047220900102,
+          "deliveredCalls": 7,
+          "inputTokens": 26799,
+          "outputTokens": 3783,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 6,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T070250Z/0-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "True"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "qwen3.8:27b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 69.94301125000493,
+          "deliveredCalls": 5,
+          "inputTokens": 13954,
+          "outputTokens": 2194,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 4,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T070250Z/0-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "True"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "retry",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 137.33599091700307,
+          "deliveredCalls": 24,
+          "inputTokens": 105125,
+          "outputTokens": 6421,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 22,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T070250Z/1-retry",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "medium"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        },
+        {
+          "case": "ranges",
+          "model": "gpt-oss:20b",
+          "externalTestsPassed": true,
+          "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+          "piExitCode": 0,
+          "runtimeError": null,
+          "wallSeconds": 54.476587000004656,
+          "deliveredCalls": 8,
+          "inputTokens": 20128,
+          "outputTokens": 2539,
+          "allDeliveredUsageComplete": true,
+          "singleModelOnly": true,
+          "contextProjectionEvents": 7,
+          "contextStops": 0,
+          "verificationContinuations": 0,
+          "unloadedBeforeNext": true,
+          "apiCashSpendUsd": 0,
+          "officialHeldout": false,
+          "evidence": "reports/context-quality-real-20261212T070250Z/1-ranges",
+          "failedRequests": 0,
+          "trustedAcceptanceChecks": [
+            {
+              "passed": true,
+              "exitCode": 0
+            }
+          ],
+          "nativeReasoningSettings": [
+            "medium"
+          ],
+          "residencySnapshotsAtMostOneModel": true,
+          "diagnosticKinds": []
+        }
+      ]
+    }
+  ],
+  "finalRound": "reports/context-quality-real-20261212T070250Z",
+  "finalPassCount": 4,
+  "finalRequiredCases": 4
+}

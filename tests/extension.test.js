@@ -11,13 +11,13 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
   const policy=JSON.parse(fs.readFileSync(new URL('../policy.json',import.meta.url)));
   const models=JSON.parse(fs.readFileSync(new URL('../models.example.json',import.meta.url))).models;
   for(const key of Object.keys(models)){models[key].provider='offline';models[key].id=key;}
-  fs.writeFileSync(config,JSON.stringify({execution:'loopback-mock',policy,models,trustedPaths:['payments/a.js']}));
+  fs.writeFileSync(config,JSON.stringify({execution:'loopback-mock',policy,models,trustedPaths:['payments/a.js'],acceptanceChecks:[{command:'node',args:['check.mjs']}]}));
   const old={config:process.env.COPPERLINE_CONFIG,trace:process.env.COPPERLINE_TRACE,receipts:process.env.COPPERLINE_RECEIPTS,agentDir:process.env.PI_CODING_AGENT_DIR};
   process.env.COPPERLINE_CONFIG=config;process.env.COPPERLINE_TRACE=trace;process.env.COPPERLINE_RECEIPTS=path.join(dir,'receipts.jsonl');process.env.PI_CODING_AGENT_DIR=dir;
   fs.writeFileSync(path.join(dir,'models.json'),JSON.stringify({providers:{offline:{baseUrl:'http://127.0.0.1:1/parent/v1',api:'openai-completions',apiKey:'dummy-local-only',models:[{id:'frontier',cost:{input:0,output:0,cacheRead:0,cacheWrite:0}}]}}}));
   try{
     const hooks={},commands={};let selected,aborted=false;
-    extension({on:(n,f)=>hooks[n]=f,registerCommand:(n,c)=>commands[n]=c,setModel:async m=>{selected=m;return true;},setThinkingLevel:()=>{}});
+    extension({on:(n,f)=>hooks[n]=f,registerCommand:(n,c)=>commands[n]=c,setModel:async m=>{selected=m;return true;},setThinkingLevel:()=>{},exec:async(command,args,options)=>{assert.equal(command,'node');assert.deepEqual(args,['check.mjs']);assert.equal(options.timeout,10000);return{code:1,stdout:'',stderr:'trusted check failed'};}});
     const ctx={model:{provider:'offline',id:'frontier'},modelRegistry:{find:(provider,id)=>({provider,id})},
       ui:{setStatus:()=>{},notify:()=>{}},getSystemPrompt:()=>'',getContextUsage:()=>({tokens:10}),
       sessionManager:{getBranch:()=>[]},abort:()=>{aborted=true;},waitForIdle:async()=>{}};
@@ -35,6 +35,8 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
     fs.writeFileSync(process.env.COPPERLINE_RECEIPTS,JSON.stringify({id:'test-1',status:'delivered',category:'success',receipt:{status:'complete',uncachedInputTokens:20,cacheReadTokens:0,outputTokens:5}})+'\n');
     hooks.turn_end({message:{role:'assistant',provider:'offline',model:'frontier',usage:{input:20,cacheRead:0,cacheWrite:0,output:5},stopReason:'stop'}},ctx);
     hooks.agent_end({},ctx);
+    const boundary=await hooks.agent_before_settle({outcome:'completed',context:{canContinue:false}},ctx);
+    assert.equal(boundary.continue,true);assert.match(boundary.entries[0].content,/trusted check failed/);
     await commands.route.handler('off',ctx);
     const rows=fs.readFileSync(trace,'utf8').trim().split('\n').map(JSON.parse);
     assert.ok(rows.some(r=>r.kind==='extension_loaded'));

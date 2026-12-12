@@ -1,3 +1,5 @@
+Current context/quality development update: see CONTEXT-QUALITY-DEVELOPMENT.md and reports/context-quality-development-review.json. Both models passed two authored development cases with the documented narrower toolset; failed rounds are retained and original held-out scores are unchanged.
+
 # Post-evaluation development review
 
 The frozen evaluation source was `6822a3a032cf4848bc91c781890b7c5bf6e9a177`. Sanitized outcomes and raw evidence were committed as `78b0cb4` before these changes. All 548 recorded evidence-file hashes were checked unchanged. The first valid model-performance outcomes are A 1/5, B 0/5 and Best 1/5. Inference-free infrastructure recoveries are explicitly labeled, with originals retained. See RESULTS.md and reports/development-failure-diagnosis.json.

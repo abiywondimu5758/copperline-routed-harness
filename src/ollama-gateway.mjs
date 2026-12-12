@@ -3,6 +3,12 @@ import https from 'node:https';
 import fs from 'node:fs';
 import {LOCAL_MODELS} from './ollama-connection.js';
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
+export function upstreamFailureKind(message=''){
+ if(/tool.*(?:pars|invalid)|(?:pars|invalid).*tool/i.test(message))return 'upstream_tool_parse_failure';
+ if(/out of memory|cuda|allocat/i.test(message))return 'upstream_resource_failure';
+ if(/context.*(?:length|size|exceed)|input.*too long/i.test(message))return 'upstream_context_failure';
+ return 'upstream_request_failure';
+}
 export function validateOllamaUrl(value,{allowTailnetHttp=false,allowHostBridge=false}={}){
  const u=new URL(value);
  if(u.username||u.password||u.search||u.hash||!['http:','https:'].includes(u.protocol))throw Error('Invalid Ollama base URL');
@@ -90,7 +96,7 @@ export class OllamaGateway{
  }
  async remote(route,data){
   const response=await this.fetch(this.root+route,{method:data?'POST':'GET',headers:{'content-type':'application/json',...(this.token?{authorization:'Bearer '+this.token}:{})},...(data?{body:JSON.stringify(data)}:{}),redirect:'error',signal:AbortSignal.timeout(this.timeoutMs)});
-  if(!response.ok){const e=Error('Ollama upstream request failed');e.status=response.status;throw e;}
+  if(!response.ok){const e=Error('Ollama upstream request failed');e.status=response.status;try{const detail=await response.json();e.safeKind=upstreamFailureKind(String(detail.error??''));}catch{}throw e;}
   return response.json();
  }
  async inspect(){
@@ -154,7 +160,7 @@ export class OllamaGateway{
    return{status:200,...response};
   }catch(error){
    const status=error.status??502;
-   row={id,caller,status:'failed',httpStatus:status,category:status===401?'authentication':status===403?'permission':status===429?'quota':'transport_outcome_unknown',receipt:{status:'incomplete'},fallbackModelSelected:false};
+   row={id,caller,status:'failed',httpStatus:status,diagnosticKind:error.safeKind??'unclassified_local_or_transport_failure',category:status===401?'authentication':status===403?'permission':status===429?'quota':'transport_outcome_unknown',receipt:{status:'incomplete'},fallbackModelSelected:false};
    return{status,contentType:'application/json',body:JSON.stringify({error:{message:'Local Ollama request refused or failed; no fallback was used'}})};
   }finally{if(row&&this.receiptPath)fs.appendFileSync(this.receiptPath(caller),JSON.stringify(row)+'\n');}
  }

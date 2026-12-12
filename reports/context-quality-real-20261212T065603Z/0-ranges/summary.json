@@ -1,0 +1,21 @@
+{
+  "case": "ranges",
+  "model": "qwen3.8:27b",
+  "externalTestsPassed": true,
+  "externalVerifierOutput": "{\"status\":\"passed\",\"checks\":12}",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 87.7165219170056,
+  "deliveredCalls": 5,
+  "inputTokens": 18743,
+  "outputTokens": 2867,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 4,
+  "contextStops": 0,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/context-quality-real-20261212T065603Z/0-ranges"
+}

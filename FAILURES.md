@@ -15,3 +15,6 @@ The first A environment built successfully but adapter configure could not find 
 
 ## Completed frozen evaluation and post-run development
 All 15 valid task outcomes are now recorded: A 1/5, B 0/5, Best 1/5. Sanitized original evidence was committed as 78b0cb4 before development edits. Inference-free infrastructure failures and replacements remain separately labeled. Six length-terminated A/Best responses supplied counts that the original accounting rejected; two B tasks exhausted their agent timeout while shell commands waited; A Hermes reached the context guard. Other task correctness failures remain failures. See DEVELOPMENT-REVIEW.md for causal boundaries, fixes and separate development validation. No original outcome was overwritten or performance attempt silently retried.
+
+## Context/quality development rounds
+Five repeated authored development rounds are retained. The first exposed a UI-metadata context-estimation bug; later rounds exposed GPT-OSS requirement misinterpretation, repair loops and upstream failures. The final narrower read/write/bash configuration passed both tasks on both models. These are debugging results, not new held-out outcomes. See CONTEXT-QUALITY-DEVELOPMENT.md for configuration changes and limits.

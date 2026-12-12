@@ -10,6 +10,7 @@ export function localConfig(baseUrl,{trustedPaths=['docs'],pinnedModel}={}){
  if(pinnedModel){
   const alias=Object.keys(ids).find(k=>ids[k]===pinnedModel);if(!alias)throw Error('Unsupported local pin');
   config.routingDisabled=true;config.policy.defaultModel=alias;config.policy.pinnedModel=alias;config.singleModelOnly=pinnedModel;
+  config.pinnedEffort=alias==='frontier'?'high':'medium';
  }
  const registry={providers:{'copperline-local':{baseUrl,api:'openai-completions',apiKey:'dummy-local-only',models:Object.entries(ids).map(([alias,id])=>({id,name:id,reasoning:true,input:['text'],contextWindow:16384,maxTokens:2048,cost:{input:0,output:0,cacheRead:0,cacheWrite:0}}))}}};
  validateExecutionRegistry(config,registry);return{config,registry};
@@ -32,10 +33,11 @@ async function main(){
  const server=gateway.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{
  const {config,registry}=localConfig(`http://127.0.0.1:${server.address().port}/parent/v1`,{trustedPaths:[scope],pinnedModel});
+ if(process.env.COPPERLINE_DEV_ACCEPTANCE_CHECKS)config.acceptanceChecks=JSON.parse(process.env.COPPERLINE_DEV_ACCEPTANCE_CHECKS);
  fs.writeFileSync(path.join(runtime,'models.json'),JSON.stringify(registry,null,2));fs.writeFileSync(path.join(runtime,'config.json'),JSON.stringify(config,null,2));
  const source=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../src/extension.js');
  const stdout=fs.openSync(path.join(output,'pi-events.jsonl'),'wx'),stderr=fs.openSync(path.join(output,'pi-stderr.txt'),'wx');
- const smokeTools=process.env.COPPERLINE_LOCAL_ADAPTIVE_SMOKE==='1'?['--tools','read,write']:process.env.COPPERLINE_LOCAL_SMOKE==='1'?['--tools','read,copperline_subtask,copperline_apply_subtask']:[];
+ const smokeTools=process.env.COPPERLINE_LOCAL_QUALITY==='1'?['--tools','read,write,bash']:process.env.COPPERLINE_LOCAL_ADAPTIVE_SMOKE==='1'?['--tools','read,write']:process.env.COPPERLINE_LOCAL_SMOKE==='1'?['--tools','read,copperline_subtask,copperline_apply_subtask']:[];
  const child=spawn('pi',['--no-extensions','--no-skills','--no-prompt-templates','--no-session','--mode','json','--provider','copperline-local','--model',pinnedModel??'qwen3.8:27b',...smokeTools,'--extension',source,'--print'],{cwd:workspace,env:{PATH:process.env.PATH,HOME:runtime,PI_CODING_AGENT_DIR:runtime,COPPERLINE_CONFIG:path.join(runtime,'config.json'),COPPERLINE_RECEIPTS:path.join(runtime,'parent.jsonl'),COPPERLINE_TRACE:path.join(output,'decisions.jsonl')},stdio:['pipe',stdout,stderr],detached:true});
  const kill=()=>{try{process.kill(-child.pid,'SIGKILL');}catch{}};
  const timer=setTimeout(kill,config.taskTimeoutMs);const stop=()=>kill();process.once('SIGTERM',stop);process.once('SIGINT',stop);

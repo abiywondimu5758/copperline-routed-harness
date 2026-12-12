@@ -1,0 +1,146 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-12T06:39:21.268498Z",
+    "harbor": {
+        "version": "0.28.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "APIResponseValidationError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "AgentVersionTooOldError",
+            "ApiProviderResourceNotFoundError",
+            "AuthenticationError",
+            "BadRequestError",
+            "BudgetExceededError",
+            "CancelledError",
+            "ContentPolicyViolationError",
+            "ContextLengthExceededError",
+            "ContextWindowExceededError",
+            "DspyImportError",
+            "MissingExtraError",
+            "ModelNotFoundError",
+            "NonZeroAgentExitCodeError",
+            "NotFoundError",
+            "OutputLengthExceededError",
+            "OutputTokenExceededError",
+            "PermissionDeniedError",
+            "RegradeError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "ServiceOperationsUnsupportedError",
+            "UnprocessableEntityError",
+            "UnsupportedModelParametersError",
+            "UnsupportedParamsError",
+            "VercelScopeError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "smoke-task",
+                "type": "local",
+                "digest": "sha256:b97d69a3eb0086fc9641a1130068a492f3537d4238322094534414888f69059a",
+                "path": "<PROJECT_ROOT>/harbor/smoke-task"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "import_path": "copperline_harbor.evaluation:CopperlineEvaluationPi",
+                "model_name": "copperline-local/qwen3.8:27b",
+                "skip_model_parsing": false,
+                "skills": [],
+                "override_timeout_sec": 1800.0,
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0",
+                    "skip_install": true,
+                    "configuration": "A",
+                    "parameters": {
+                        "version": "1",
+                        "access": "local-ollama-only",
+                        "cashBudgetUsd": 0,
+                        "sequentialResidency": true,
+                        "concurrentTrials": 1,
+                        "samples": 1,
+                        "automaticRetries": 0,
+                        "contextTokens": 16384,
+                        "maxOutputTokens": 2048,
+                        "maxRequestsPerTask": 128,
+                        "taskTimeoutSeconds": 1800,
+                        "configurationOrder": [
+                            "A",
+                            "B",
+                            "Best"
+                        ],
+                        "configurations": {
+                            "A": {
+                                "model": "qwen3.8:27b",
+                                "routing": false,
+                                "effort": "high"
+                            },
+                            "B": {
+                                "model": "gpt-oss:20b",
+                                "routing": false,
+                                "effort": "low"
+                            },
+                            "Best": {
+                                "initialModel": "qwen3.8:27b",
+                                "routing": true,
+                                "engine": "signals"
+                            }
+                        },
+                        "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+                        "limitations": [
+                            "16K context and 2048-token response cap are common to all configurations",
+                            "Local Qwen native reasoning is binary; Pi high maps to think:true",
+                            "No claim that local hosting satisfies official provider/price rules before coordinator approval"
+                        ]
+                    },
+                    "fixture": true
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [
+                    "<PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml"
+                ],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "extra_docker_compose": [
+                {
+                    "path": "<PROJECT_ROOT>/harbor/smoke-task/environment/docker-compose.yaml",
+                    "digest": "sha256:17ceef0a82e7dfb63d9f5ce974350f392dd8a323eac174ec69d28a90c7de8388"
+                }
+            ],
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        }
+    ]
+}

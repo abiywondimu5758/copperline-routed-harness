@@ -1,0 +1,21 @@
+{
+  "case": "retry",
+  "model": "qwen3.8:27b",
+  "externalTestsPassed": false,
+  "externalVerifierOutput": "",
+  "piExitCode": 0,
+  "runtimeError": null,
+  "wallSeconds": 21.54628658299771,
+  "deliveredCalls": 1,
+  "inputTokens": 1886,
+  "outputTokens": 54,
+  "allDeliveredUsageComplete": true,
+  "singleModelOnly": true,
+  "contextProjectionEvents": 1,
+  "contextStops": 1,
+  "verificationContinuations": 0,
+  "unloadedBeforeNext": true,
+  "apiCashSpendUsd": 0,
+  "officialHeldout": false,
+  "evidence": "reports/context-quality-real-20261212T063906Z/0-retry"
+}

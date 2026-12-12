@@ -1,0 +1,32 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+      1,
++     4
++   ],
++   [
++     3,
++     8
++   ],
++   [
++     8,
+      9
+    ]
+  ]
+
+    at file:///project/local-testing/quality-development/ranges/verify.mjs:3:243 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ [ 1, 4 ], [ 3, 8 ], [ 8, 9 ] ],
+  expected: [ [ 1, 9 ] ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "74378572-e841-4e47-8269-67b94ff7327f",
+    "started_at": "2026-12-12T10:10:52.791000",
+    "updated_at": "2026-12-12T10:11:08.163720",
+    "finished_at": "2026-12-12T10:11:08.163720",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "copperline-evaluation-pi__copperline-local/qwen3.8:27b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "smoke-task__y6sgSzq"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 500,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 50,
+        "cost_usd": null
+    }
+}
