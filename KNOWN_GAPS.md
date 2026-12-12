@@ -40,3 +40,7 @@ Numeric economics replay uses illustrative rates on observed controlled-developm
 See BRIEF-DEEP-AUDIT.md for every functional requirement, deliverable, optional design question and remaining empirical obligation. Source review and documentation cannot guarantee a score or prove absent original measurements.
 
 The manual install command now persists registration in a dedicated named volume. This command change was statically reviewed, not a new manual-install execution; offline Harbor integration is independently tested through its isolated configuration path.
+
+## Follow-up: pinned default-effort source check
+
+A network-disabled source inspection found Pi 1.8.0 defaults.js sets DEFAULT_THINKING_LEVEL to medium and sdk.js uses that fallback when no setting overrides it. Recorded A explicitly uses high, so the declared label is not the Pi fallback. However, an offline equality assertion shows this local Qwen gateway encodes medium and high as identical native requests with think:true for identical messages/options. Evidence: audit/default-effort-source-check.json. This narrows the baseline concern to declared/configuration conformance and upstream setting assumptions; it is not evidence of a newly run default-effort benchmark or proof of identical stochastic outcomes.

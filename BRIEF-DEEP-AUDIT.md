@@ -192,3 +192,7 @@ This is a source/requirements and retained-artifact audit, not a penetration tes
 ## Install-command persistence correction
 
 The README install command now mounts a dedicated named Pi-agent volume. The earlier one-shot container otherwise discarded its installed package registration at exit. Manual subsequent containers need the same volume and /project mount. Harbor independently loads the extension through its isolated settings. This documentation correction was statically checked; the named-volume manual install was not separately executed during this audit.
+
+## Follow-up: pinned default-effort source check
+
+A network-disabled source inspection found Pi 1.8.0 defaults.js sets DEFAULT_THINKING_LEVEL to medium and sdk.js uses that fallback when no setting overrides it. Recorded A explicitly uses high, so the declared label is not the Pi fallback. However, an offline equality assertion shows this local Qwen gateway encodes medium and high as identical native requests with think:true for identical messages/options. Evidence: audit/default-effort-source-check.json. This narrows the baseline concern to declared/configuration conformance and upstream setting assumptions; it is not evidence of a newly run default-effort benchmark or proof of identical stochastic outcomes.

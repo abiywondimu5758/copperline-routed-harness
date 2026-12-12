@@ -1,0 +1,18 @@
+{
+  "pinnedPi": "1.8.0",
+  "sourceInspectionOnly": true,
+  "pinnedDefault": {
+    "file": "dist/core/defaults.js",
+    "line": 1,
+    "value": "medium"
+  },
+  "fallbackCallSite": {
+    "file": "dist/core/sdk.js",
+    "line": 126
+  },
+  "recordedADeclaredEffort": "high",
+  "nativeQwenMediumEqualsHigh": true,
+  "nativeThink": true,
+  "inferenceRequests": 0,
+  "interpretation": "Pi effort labels differ, but current local Qwen gateway maps medium and high into identical native think:true requests for identical messages/options. This is static transport equivalence, not a new evaluated default-effort cohort."
+}
