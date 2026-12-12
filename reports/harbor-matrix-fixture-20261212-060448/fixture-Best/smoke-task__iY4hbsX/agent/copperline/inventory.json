@@ -1,0 +1,30 @@
+{
+  "version": {
+    "version": "offline-authored-fixture"
+  },
+  "models": {
+    "qwen3.8:27b": {
+      "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "size": 100,
+      "details": {
+        "format": "gguf"
+      },
+      "capabilities": [
+        "tools",
+        "thinking"
+      ]
+    },
+    "gpt-oss:20b": {
+      "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "size": 100,
+      "details": {
+        "format": "gguf"
+      },
+      "capabilities": [
+        "tools",
+        "thinking"
+      ]
+    }
+  },
+  "apiCashSpendUsd": 0
+}
