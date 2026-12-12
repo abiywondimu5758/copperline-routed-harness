@@ -98,3 +98,5 @@ The original grade problems included missing support, stale evidence and insuffi
 Current versus frozen pre-run status is explicitly reconciled in [EVALUATION-STATUS.md](EVALUATION-STATUS.md). Frozen intake statements are historical, not current execution status.
 
 Post-interview feedback corrections are tracked in [FEEDBACK-RESPONSE.md](FEEDBACK-RESPONSE.md). The now-visible six-row portal rubric and weights are recorded in [RUBRIC-CHECK.md](RUBRIC-CHECK.md), superseding earlier assumptions about separately scored prediction/ownership rows. Numeric analysis: [ECONOMICS-VALIDATION.md](ECONOMICS-VALIDATION.md).
+
+Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The input is preserved with a nonempty-line register under audit/. Remaining baseline, cache-identity, calibration and measurement gaps are explicitly disclosed in KNOWN_GAPS.md.

@@ -12,7 +12,7 @@ The cheapest input rate is not necessarily the cheapest next request when cache 
 
 ## What remains unchanged in the parent?
 
-Pi owns parent context and compaction by default. Copperline reads context metadata for estimation but returns no replacement parent messages or system prompt unless experimental flags are explicitly enabled. Earlier development explored transformations; the final release disables them by default and does not claim the old quality score measures that adjustment. Hidden thinking portability is not guaranteed across models.
+Pi owns parent context and compaction by default. Copperline reads context metadata for estimation and returns no replacement parent messages or system prompt; historical experimental flags are rejected when enabled. Earlier development explored transformations; the final release disables them by default and does not claim the old quality score measures that adjustment. Hidden thinking portability is not guaranteed across models.
 
 ## What makes a child genuinely fresh-context?
 

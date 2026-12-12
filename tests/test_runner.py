@@ -60,3 +60,9 @@ class FinalJournalTests(unittest.TestCase):
    m,_=runner.measure(job,'A','authored');self.assertTrue(m['accountingComplete']);self.assertEqual(m['inputTokens'],30)
    journal.write_text(journal.read_text()+json.dumps(receipt('tampered',5))+'\n')
    with self.assertRaisesRegex(ValueError,'hash mismatch'):runner.measure(job,'A','authored')
+
+class ReceiptValidationTests(unittest.TestCase):
+ def test_complete_label_requires_real_disjoint_counts(self):
+  valid={'status':'complete','totalInputTokens':10,'outputTokens':2,'cacheReadTokens':1}
+  self.assertTrue(runner.valid_complete_receipt(valid))
+  for bad in [{k:v for k,v in valid.items() if k!='outputTokens'},{**valid,'outputTokens':True},{**valid,'cacheReadTokens':11},{**valid,'totalInputTokens':-1}]:self.assertFalse(runner.valid_complete_receipt(bad))

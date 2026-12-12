@@ -13,3 +13,12 @@ test('local request cap is not provider quota and has known zero upstream usage'
  const {OllamaGateway}=await import('../src/ollama-gateway.mjs');const dir=fs.mkdtempSync(path.join(os.tmpdir(),'local-cap-'));let networkCalls=0;
  try{const file=path.join(dir,'parent.jsonl');const gateway=new OllamaGateway({baseUrl:'http://127.0.0.1:1/v1',maxRequests:0,receiptPath:()=>file,fetchImpl:async()=>{networkCalls++;throw Error('must not dispatch');}});const result=await gateway.dispatch('parent',{model:'gpt-oss:20b',messages:[]});assert.equal(result.status,422);assert.equal(networkCalls,0);const row=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(row.category,'local_request_limit');assert.equal(row.httpStatus,429);assert.equal(row.receipt.upstreamDispatched,false);assert.equal(reconcileRequests([row]).accountingComplete,true);}finally{fs.rmSync(dir,{recursive:true});}
 });
+
+test('a complete label cannot turn absent or invalid native counts into known zero',()=>{
+ for(const receipt of [
+  {status:'complete',outputTokens:2,cacheReadTokens:0},
+  {status:'complete',totalInputTokens:10,outputTokens:-1,cacheReadTokens:0},
+  {status:'complete',totalInputTokens:10,outputTokens:2,cacheReadTokens:11},
+  {status:'complete',totalInputTokens:10,outputTokens:NaN,cacheReadTokens:0}
+ ]){const result=reconcileRequests([row('valid',10),{id:'malformed',receipt}]);assert.equal(result.accountingComplete,false);assert.equal(result.unknownUsageRequests,1);assert.equal(result.inputTokens,10);}
+});

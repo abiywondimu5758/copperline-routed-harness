@@ -26,3 +26,17 @@ More documentation makes these limitations discoverable; it does not erase them.
 HELDOUT.md retains pre-run statements that no tasks have run and authorization is pending, while RESULTS.md reports completed original outcomes. The missing temporal clarification was a real presentation defect in the submitted snapshot. We preserve frozen intake bytes and resolve current interpretation in EVALUATION-STATUS.md. evaluation/predictions.json similarly retains initial coverage; current outcomes are separate. This correction does not retroactively change the graded commit.
 
 Numeric economics replay uses illustrative rates on observed controlled-development receipts. It is not a newly priced provider run, does not demonstrate realized savings and does not close every priced-run requirement. Whole-cohort cache rates remain unknown where raw usage is incomplete. P1/P3 cannot honestly be marked negative under the frozen scoring rules without sufficient evidence for every first attempt.
+
+## Additional gaps discovered by full-brief audit
+
+- A is explicitly high effort; equivalence to the brief's default-effort baseline is not proved. No historical baseline label or score is changed.
+- Independent calibration used authored development exercises rather than a separate SWE-rebench tuning cohort. Later five-task repeats are exposed-task evidence.
+- Cache warmth is model/TTL tracked without an exact serialized-prefix identity hash. Quotes can overestimate cache reuse after prefix changes.
+- Effort-change cache preservation and provider-specific thinking/tool transformation losses lack a complete deployment experiment.
+- Decision loop outcomes and Harbor task outcomes were separate; audit/original-best-decisions-with-outcome.jsonl supplies a derived join without editing original traces.
+- Complete-labeled malformed counts could be coerced into zeros. Latest reconciliation and measurement validate counts, with regressions; original results are not recomputed as if fixed.
+- Final extension now rejects historical context-rewrite flags. This is stronger than prior default-off behavior and has no newly claimed held-out score.
+
+See BRIEF-DEEP-AUDIT.md for every functional requirement, deliverable, optional design question and remaining empirical obligation. Source review and documentation cannot guarantee a score or prove absent original measurements.
+
+The manual install command now persists registration in a dedicated named volume. This command change was statically reviewed, not a new manual-install execution; offline Harbor integration is independently tested through its isolated configuration path.

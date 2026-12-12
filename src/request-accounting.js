@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 export function reconcileRequests(rows){
  const ids=rows.map(r=>r.id);
  if(ids.some(id=>typeof id!=='string')||new Set(ids).size!==ids.length)throw Error('Missing or duplicate gateway request ID');
- const known=rows.filter(r=>r.receipt?.status==='complete');
+ const count=n=>Number.isSafeInteger(n)&&n>=0;
+ const known=rows.filter(r=>r.receipt?.status==='complete'&&count(r.receipt.totalInputTokens)&&count(r.receipt.outputTokens)&&count(r.receipt.cacheReadTokens)&&r.receipt.cacheReadTokens<=r.receipt.totalInputTokens);
  const sum=key=>known.reduce((n,r)=>n+(r.receipt[key]??0),0);
  return {version:1,accountingComplete:rows.length>0&&known.length===rows.length,requestIds:ids,knownUsageRequests:known.length,unknownUsageRequests:rows.length-known.length,inputTokens:sum('totalInputTokens'),outputTokens:sum('outputTokens'),cachedInputTokens:sum('cacheReadTokens'),cacheAccountingKnown:known.length===rows.length&&known.every(r=>r.receipt.cacheAccountingKnown===true),usageBasis:'all raw gateway requests, including maintenance/compaction and child requests; unknown usage is never zero'};
 }

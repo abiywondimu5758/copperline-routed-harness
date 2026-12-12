@@ -21,6 +21,7 @@ export default function extension(pi) {
   const configPath=process.env.COPPERLINE_CONFIG;
   if(!configPath) throw Error('COPPERLINE_CONFIG must point to an explicit container config');
   const config=JSON.parse(fs.readFileSync(configPath,'utf8'));
+  for(const flag of ['experimentalContextProjection','experimentalCodingGuidance','experimentalVerificationContinuations'])if(config[flag]===true)throw Error('Final brief forbids parent context transformations: '+flag);
   const mock=config.execution==='loopback-mock';
   const local=config.execution==='ollama-local';
   if(!mock && !local && config.execution!=='confirmed-free-only') throw Error('Execution must be explicitly free-only');

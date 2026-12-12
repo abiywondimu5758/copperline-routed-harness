@@ -4,7 +4,7 @@ Copperline is a Pi extension with a separately versioned policy and two determin
 
 Each decision records engine inputs, policy outcome, stay and switch next-call estimates, cache assumptions, selected model and eventual raw usage. Quotes are estimates, not invoices. Unknown usage remains unknown and can halt further execution. Compaction resets cache assumptions. `/route` explains the decision; `/route off` pins A for parent and child execution.
 
-The final release leaves Pi parent prompt, messages and compaction unchanged by default. Experimental context projection, coding guidance and verification continuations are opt-in flags, disabled by default. Earlier post-development measurements used experimental transformations. Their scores are not evidence for this release adjustment. The release changes are covered by offline checks only.
+The final release leaves Pi parent prompt, messages and compaction unchanged by default. Experimental context projection, coding guidance and verification continuations are rejected at extension load when enabled. Earlier post-development measurements used experimental transformations. Their scores are not evidence for this release adjustment. The release changes are covered by offline checks only.
 
 Fresh-context subtasks require a written spec, explicit supplied context and allowed paths. A serial child process works on a snapshot and returns a proposal. Parent hashes prevent stale application; application does not imply acceptance. This is cooperative scope control, not a separate child OS sandbox. The outer Harbor container is the isolation boundary.
 

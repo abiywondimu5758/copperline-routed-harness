@@ -1,0 +1,35 @@
+{
+  "purpose": "Controlled offline reproduction of accounting bug; not an observed held-out incident",
+  "beforeCommit": "c7f29f0ba68f67e0acb9f7182f05bb7ddc58b1d6",
+  "missingField": "totalInputTokens",
+  "before": {
+    "version": 1,
+    "accountingComplete": true,
+    "requestIds": [
+      "malformed-complete"
+    ],
+    "knownUsageRequests": 1,
+    "unknownUsageRequests": 0,
+    "inputTokens": 0,
+    "outputTokens": 2,
+    "cachedInputTokens": 0,
+    "cacheAccountingKnown": false,
+    "usageBasis": "all raw gateway requests, including maintenance/compaction and child requests; unknown usage is never zero"
+  },
+  "after": {
+    "version": 1,
+    "accountingComplete": false,
+    "requestIds": [
+      "malformed-complete"
+    ],
+    "knownUsageRequests": 0,
+    "unknownUsageRequests": 1,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cachedInputTokens": 0,
+    "cacheAccountingKnown": false,
+    "usageBasis": "all raw gateway requests, including maintenance/compaction and child requests; unknown usage is never zero"
+  },
+  "inferenceRequests": 0,
+  "paidApiSpendUsd": 0
+}

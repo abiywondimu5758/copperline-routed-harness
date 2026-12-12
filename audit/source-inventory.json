@@ -1,0 +1,105 @@
+{
+  "purpose": "Reviewed implementation inventory; inventory is not proof of formal verification",
+  "files": [
+    {
+      "file": "src/subtask-executor.js",
+      "lines": 63,
+      "sha256": "31b238aa86e88a7a5c62862db5f57cd4e984317be8cb9a6a9d4961c1d4a89f80"
+    },
+    {
+      "file": "src/guarded-router.mjs",
+      "lines": 29,
+      "sha256": "5766da6438c4ab857ca42626707fa9f78a6a0c990679145d6a47f75c6167256e"
+    },
+    {
+      "file": "src/ollama-gateway.mjs",
+      "lines": 215,
+      "sha256": "db8aa706439a849c38a5b068d14a70434fe0f4863d347eafc5839e2f513ea7a4"
+    },
+    {
+      "file": "src/safeguards.mjs",
+      "lines": 111,
+      "sha256": "306a35d5c71793143774261e8ae91386fe969f7a7ab6b4856d5abe4ebcd66938"
+    },
+    {
+      "file": "src/subtask-spec.js",
+      "lines": 32,
+      "sha256": "037a0f9204a413cacf35c23083a5e0600f5a4fff7a9c5436311362f1962464b2"
+    },
+    {
+      "file": "src/development-context.js",
+      "lines": 66,
+      "sha256": "2a5f48c9f2d2cb0268a644bdacffc7f37335d3130dc298f214f804af12715f1a"
+    },
+    {
+      "file": "src/tool-deadline.js",
+      "lines": 21,
+      "sha256": "5c52656f659b22277cc3f9518b66c95c1db0d46214ebf7cd851c452083b5fc3e"
+    },
+    {
+      "file": "src/router.js",
+      "lines": 150,
+      "sha256": "66d16a2240c00851fc6a428ba41e50a0c283f10a976657030591034d87eb266f"
+    },
+    {
+      "file": "src/recovery.mjs",
+      "lines": 12,
+      "sha256": "7a4486b114f453fa6a0ba4ddde37311e7b14ff5911c7fd9432abb6e131787938"
+    },
+    {
+      "file": "src/child-guard.js",
+      "lines": 11,
+      "sha256": "c8c2207980df73ee5e65f02407e70bf7990293aa4443a02f85fc0985351ef1b9"
+    },
+    {
+      "file": "src/request-accounting.js",
+      "lines": 18,
+      "sha256": "41ba8b8ece4b8cb65a79099774e3a2e910ed55bd068467b61c4eb6899cdaa20e"
+    },
+    {
+      "file": "src/ollama-connection.js",
+      "lines": 15,
+      "sha256": "9c74b41b0b7a850f0aa8fb7b9887fe969c4c27248668da861fdf5237c08fe979"
+    },
+    {
+      "file": "src/fixture-connection.js",
+      "lines": 11,
+      "sha256": "8e8be3c9e368e898c3127616628bcde320887dd65c57119263ce8a7537c5cbd1"
+    },
+    {
+      "file": "src/scope.js",
+      "lines": 35,
+      "sha256": "4a4b90882a8fd074385578763283dabbe809773709d245b07eb6910a66af21cb"
+    },
+    {
+      "file": "src/extension.js",
+      "lines": 227,
+      "sha256": "34398dbd98a50a8a95acdfc6977eeacdba398b8fa800926ae645d6db160c4b79"
+    },
+    {
+      "file": "copperline_harbor/runner.py",
+      "lines": 205,
+      "sha256": "61ceb2aa4dcb91908c2d947e1fbf549ca254d2c96801e1d4c8a1309c6cb98078"
+    },
+    {
+      "file": "copperline_harbor/adapter.py",
+      "lines": 42,
+      "sha256": "e633d206703abc2f2b5128fe30b7ef935ebb817530bb7db940161ae02e98aa28"
+    },
+    {
+      "file": "copperline_harbor/evaluation.py",
+      "lines": 60,
+      "sha256": "5740acc2ccbd36713c95f26c92cc82234a47a8b869ffbe34228e231c3a67c1d8"
+    },
+    {
+      "file": "copperline_harbor/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "copperline_harbor/privacy.py",
+      "lines": 52,
+      "sha256": "67a2f7b39ba1f5464768a211ffcd6eddf330e0315c8526ccfa19a48471bace42"
+    }
+  ]
+}

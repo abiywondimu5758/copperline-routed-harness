@@ -18,7 +18,7 @@ Local evaluation now derives safeguard thresholds, trusted sensitive roots, allo
 
 ## Parent context and experimental flags
 
-The submission defaults do not replace Pi parent context, system prompt or settle behavior. experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations each require explicit true to activate development behavior. Earlier experimental reruns are archived separately and are not evidence for the default-context release adjustment. See tests/extension.test.js and GRADER-GUIDE.md.
+The submission defaults do not replace Pi parent context, system prompt or settle behavior. experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations now cause an explicit startup refusal if set true. Earlier experimental reruns are archived separately and are not evidence for the default-context release adjustment. See tests/extension.test.js and GRADER-GUIDE.md.
 
 ## Rule precedence and interpretation
 
@@ -27,3 +27,5 @@ An engine recommendation is considered only after validating the model pool and 
 The reference thresholds are two failed commands, one failed test or three no-progress turns for pressure, and three clean progress turns for downgrade eligibility. The conservative engine's five-clean-turn advice condition is an engine choice, not a relaxation of policy. The signals engine and policy therefore remain separable.
 
 A confidence of 0.9 is an advice value, not a measured 90% patch-success probability. A latency target is not a guaranteed completion SLA. A child budget is a forecast allocation, not an exact invoice cap. See [docs/SWITCH-ECONOMICS.md](docs/SWITCH-ECONOMICS.md) and [docs/OPERATIONS-AND-TRADEOFFS.md](docs/OPERATIONS-AND-TRADEOFFS.md) for worked consequences.
+
+Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The input is preserved with a nonempty-line register under audit/. Remaining baseline, cache-identity, calibration and measurement gaps are explicitly disclosed in KNOWN_GAPS.md.

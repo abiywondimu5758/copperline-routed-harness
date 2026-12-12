@@ -9,8 +9,10 @@ A container-only Pi routing extension, explicit policy, fresh-context subtask ex
 Pinned Pi 1.8.0, Node 24.11.1, Harbor 0.28.0. Exact platform pins and image evidence are in reports/platform-pins.json and the lock files. From this repository, install the extension in pinned container Pi with:
 
 ```bash
-docker run --rm --network none -v "$PWD:/project:ro" --entrypoint sh copperline-pi:1.8.0 -lc 'pi install /project'
+docker run --rm --network none -v "$PWD:/project:ro" -v copperline-pi-agent:/home/node/.pi/agent --entrypoint sh copperline-pi:1.8.0 -lc 'pi install /project'
 ```
+
+The named volume preserves the installed Pi package registration after this one-shot install container exits. Later manual Pi containers must mount the same volume and repository at the same /project path; Harbor uses its own isolated runtime configuration instead. This volume is dedicated to Copperline, not a mount of personal Pi credentials.
 
 Use Dockerfile.pi and requirements-harbor.lock to build/install the pinned environment first. Host dependencies and private endpoint credentials are not included. Ollama must be reachable through the user's private tunnel. Connection settings belong outside the repository in a mode-0600 file, selected by COPPERLINE_PRIVATE_CONFIG. Never place paid credentials in a task container.
 
@@ -28,7 +30,7 @@ RESULTS.md contains the original comparison. POST-DEVELOPMENT-RESULTS.md is comp
 
 Published reference rates support the user-reported coordinator exception for local model authors and 3x spread. Actual execution used local Qwen and GPT-OSS through Ollama, no paid provider calls. Historical reference rates are in evaluation/model-pool.json; hardware and electricity are not measured.
 
-Final defaults preserve Pi parent context. Three experimental development flags are disabled unless explicitly true: experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations. Recorded older experiments are not measurements of this release adjustment.
+Final defaults preserve Pi parent context. Three historical experimental development flags are now rejected when true: experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations. Recorded older experiments are not measurements of this release adjustment.
 
 The Git bundle preserves local history and the pre-run prediction commit. FINAL-COMMIT.txt identifies the packaged source commit. The publication destination is [https://github.com/abiywondimu5758/copperline-routed-harness](https://github.com/abiywondimu5758/copperline-routed-harness). See PUBLICATION.md and SUBMISSION.md. The commit supplied with the repository link identifies the exact submission revision.
 
@@ -59,3 +61,5 @@ policy.json is the versioned reference policy; runtime local configuration recor
 Current versus frozen pre-run status is explicitly reconciled in [EVALUATION-STATUS.md](EVALUATION-STATUS.md). Frozen intake statements are historical, not current execution status.
 
 Post-interview feedback corrections are tracked in [FEEDBACK-RESPONSE.md](FEEDBACK-RESPONSE.md). The now-visible six-row portal rubric and weights are recorded in [RUBRIC-CHECK.md](RUBRIC-CHECK.md), superseding earlier assumptions about separately scored prediction/ownership rows. Numeric analysis: [ECONOMICS-VALIDATION.md](ECONOMICS-VALIDATION.md).
+
+Full user-supplied brief audit: [BRIEF-DEEP-AUDIT.md](BRIEF-DEEP-AUDIT.md). The input is preserved with a nonempty-line register under audit/. Remaining baseline, cache-identity, calibration and measurement gaps are explicitly disclosed in KNOWN_GAPS.md.

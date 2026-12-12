@@ -51,6 +51,12 @@ def rows(path):return [json.loads(l) for l in Path(path).read_text().splitlines(
 def seconds(section):
  if not section or not section.get('started_at') or not section.get('finished_at'):return None
  return (datetime.fromisoformat(section['finished_at'].replace('Z','+00:00'))-datetime.fromisoformat(section['started_at'].replace('Z','+00:00'))).total_seconds()
+def valid_complete_receipt(receipt):
+ if not isinstance(receipt,dict) or receipt.get('status')!='complete':return False
+ keys=('totalInputTokens','outputTokens','cacheReadTokens')
+ if any(type(receipt.get(k)) is not int or not 0<=receipt[k]<=9007199254740991 for k in keys):return False
+ return receipt['cacheReadTokens']<=receipt['totalInputTokens']
+
 def measure(job_dir,configuration,task_id):
  job_dir=Path(job_dir).resolve()
  candidates=list(Path(job_dir).glob('*/result.json'))
@@ -61,9 +67,9 @@ def measure(job_dir,configuration,task_id):
  delivered=[r for r in receipts if r.get('status')=='delivered'];ids=[r['id'] for r in delivered]
  if len(ids)!=len(set(ids)):raise ValueError('Duplicate raw usage receipts')
  final=next((r for r in reversed(trace) if r.get('kind')=='task_receipt' and not r.get('childId')),None)
- known=[r for r in receipts if r.get('receipt',{}).get('status')=='complete']
+ known=[r for r in receipts if valid_complete_receipt(r.get('receipt'))]
  totals={'inputTokens':sum(r['receipt'].get('totalInputTokens',0) for r in known),'outputTokens':sum(r['receipt'].get('outputTokens',0) for r in known),'cachedInputTokens':sum(r['receipt'].get('cacheReadTokens',0) for r in known)}
- accounting=bool(delivered) and len(delivered)==len(receipts) and all(r['receipt']['status']=='complete' for r in delivered) and final is not None and final.get('accountingComplete') is True and final['inputTokens']==totals['inputTokens'] and final['outputTokens']==totals['outputTokens']
+ accounting=bool(delivered) and len(delivered)==len(receipts) and all(valid_complete_receipt(r.get('receipt')) for r in delivered) and final is not None and final.get('accountingComplete') is True and final['inputTokens']==totals['inputTokens'] and final['outputTokens']==totals['outputTokens']
  final_path=logs/'final-accounting.json'
  if final_path.exists():
   sealed=read(final_path);journals={p.name:sha(p) for p in logs.glob('*.jsonl') if p.name not in ('trace.jsonl','residency.jsonl')}

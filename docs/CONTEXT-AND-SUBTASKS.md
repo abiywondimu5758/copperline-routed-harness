@@ -4,7 +4,7 @@
 
 The brief requires Pi to retain ownership of parent context handling. In the submitted default, the extension's context hook returns no replacement messages, before_agent_start returns no replacement system prompt, and the settle hook returns no injected continuation. Pi retains its own message history and compaction behavior. The router reads context information to estimate a request; reading metadata is distinct from rewriting the messages sent to the model.
 
-Three experimental switches exist: experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations. Each requires explicit true. They were used in development to investigate context and coding weaknesses. Their historical outcomes are not measurements of the final default configuration. This difference is disclosed rather than hidden behind an unchanged benchmark score.
+Three experimental switches exist: experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations. The final extension now rejects any of these flags set true. They were used in development to investigate context and coding weaknesses. Their historical outcomes are not measurements of the final default configuration. This difference is disclosed rather than hidden behind an unchanged benchmark score.
 
 [extension.test.js](../tests/extension.test.js) checks that a large supplied message remains byte-for-byte unchanged and no default system/context/settle replacement is returned. This establishes the adapter default under the test; it does not certify every possible upstream Pi or provider behavior.
 

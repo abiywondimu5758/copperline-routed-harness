@@ -67,3 +67,9 @@ test('adapter refuses a paid live configuration before registering hooks',()=>{
     fs.rmSync(dir,{recursive:true});
   }
 });
+
+test('final release refuses every historical parent-context transformation flag',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'copperline-context-deny-'));const config=path.join(dir,'config.json');const old=process.env.COPPERLINE_CONFIG;
+ try{process.env.COPPERLINE_CONFIG=config;for(const flag of ['experimentalContextProjection','experimentalCodingGuidance','experimentalVerificationContinuations']){fs.writeFileSync(config,JSON.stringify({[flag]:true}));assert.throws(()=>extension({}),/forbids parent context transformations/);}}
+ finally{if(old===undefined)delete process.env.COPPERLINE_CONFIG;else process.env.COPPERLINE_CONFIG=old;fs.rmSync(dir,{recursive:true});}
+});

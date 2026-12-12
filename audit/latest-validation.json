@@ -1,0 +1,20 @@
+{
+  "atUtc": "2026-12-12T17:29:53.613487+00:00",
+  "javascriptTests": {
+    "passed": 45,
+    "failed": 0
+  },
+  "pythonTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "offlineHarborFixtures": {
+    "passed": 3,
+    "realInference": false,
+    "job": "reports/harbor-matrix-fixture-20261212-172636"
+  },
+  "malformedReceiptBeforeAfter": "audit/malformed-receipt-regression.json",
+  "originalBenchmarkReexecuted": false,
+  "newRealModelInference": 0,
+  "paidApiSpendUsd": 0
+}
