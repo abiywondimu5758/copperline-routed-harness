@@ -1,0 +1,150 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-12T09:17:38.340585Z",
+    "harbor": {
+        "version": "0.28.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "APIResponseValidationError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "AgentVersionTooOldError",
+            "ApiProviderResourceNotFoundError",
+            "AuthenticationError",
+            "BadRequestError",
+            "BudgetExceededError",
+            "CancelledError",
+            "ContentPolicyViolationError",
+            "ContextLengthExceededError",
+            "ContextWindowExceededError",
+            "DspyImportError",
+            "MissingExtraError",
+            "ModelNotFoundError",
+            "NonZeroAgentExitCodeError",
+            "NotFoundError",
+            "OutputLengthExceededError",
+            "OutputTokenExceededError",
+            "PermissionDeniedError",
+            "RegradeError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "ServiceOperationsUnsupportedError",
+            "UnprocessableEntityError",
+            "UnsupportedModelParametersError",
+            "UnsupportedParamsError",
+            "VercelScopeError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "swe-rebench/olofk__fusesoc-776_interface",
+                "type": "package",
+                "digest": "sha256:c64b5018a138b7941daa22bc0b1156ee62fb5d0d6f0ca3ed8581759f5d9007f2"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "import_path": "copperline_harbor.evaluation:CopperlineEvaluationPi",
+                "model_name": "copperline-local/gpt-oss:20b",
+                "skip_model_parsing": false,
+                "skills": [],
+                "override_timeout_sec": 1800.0,
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {
+                    "version": "1.8.0",
+                    "skip_install": false,
+                    "configuration": "B",
+                    "parameters": {
+                        "version": "post-development-1",
+                        "access": "local-ollama-only",
+                        "cashBudgetUsd": 0,
+                        "sequentialResidency": true,
+                        "concurrentTrials": 1,
+                        "samples": 1,
+                        "automaticRetries": 0,
+                        "contextTokens": 16384,
+                        "maxOutputTokens": 2048,
+                        "maxRequestsPerTask": 128,
+                        "taskTimeoutSeconds": 1800,
+                        "configurationOrder": [
+                            "A",
+                            "B",
+                            "Best"
+                        ],
+                        "configurations": {
+                            "A": {
+                                "model": "qwen3.8:27b",
+                                "routing": false,
+                                "effort": "high"
+                            },
+                            "B": {
+                                "model": "gpt-oss:20b",
+                                "routing": false,
+                                "effort": "medium"
+                            },
+                            "Best": {
+                                "initialModel": "qwen3.8:27b",
+                                "routing": true,
+                                "engine": "signals"
+                            }
+                        },
+                        "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+                        "limitations": [
+                            "Prior exposure to all five tasks; this is a labeled post-development rerun, not fresh held-out evidence",
+                            "Original first-attempt results and prediction probabilities remain unchanged",
+                            "No hidden verifier checks supplied as agent acceptance commands",
+                            "Same16K context,2048output and1800s task limits; new context projection and quality safeguards"
+                        ],
+                        "purpose": "post-development rerun",
+                        "activeTools": [
+                            "read",
+                            "write",
+                            "bash",
+                            "copperline_subtask",
+                            "copperline_apply_subtask"
+                        ],
+                        "minimumEfforts": {
+                            "frontier": "high",
+                            "economy": "medium"
+                        }
+                    },
+                    "fixture": false
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "record": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        }
+    ]
+}

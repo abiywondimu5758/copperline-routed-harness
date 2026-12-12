@@ -1,0 +1,264 @@
+{
+  "evaluationLabel": "post-development reruns; prior exposure; not first-attempt evidence",
+  "status": "all15trials_recorded; accounting_incomplete",
+  "updatedAt": "2026-12-12T11:08:33.887283+00:00",
+  "sourceCommit": "ba30b74c3b46f5ff923af4b9ab0245d37e63884d",
+  "recordedTrials": 15,
+  "plannedTrials": 15,
+  "remainingTrials": 0,
+  "apiInferenceSpendUsd": 0,
+  "hardwareElectricityCosts": "not measured",
+  "finalResidencyEmpty": true,
+  "observedResidencySnapshotsAtMostOneModel": true,
+  "originalEvidenceFilesUnchanged": 548,
+  "configurationResults": {
+    "A": {
+      "passes": 1,
+      "trials": 5,
+      "completeAccountingTrials": 2
+    },
+    "B": {
+      "passes": 0,
+      "trials": 5,
+      "completeAccountingTrials": 0
+    },
+    "Best": {
+      "passes": 1,
+      "trials": 5,
+      "completeAccountingTrials": 2
+    }
+  },
+  "rows": [
+    {
+      "configuration": "A",
+      "taskId": "copier-org__copier-2646",
+      "verifierReward": 0.0,
+      "exceptionType": "NonZeroAgentExitCodeError",
+      "accountingComplete": false,
+      "cleanup": "failed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {
+        "unclassified_local_or_transport_failure": 5
+      },
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/A-copier-org__copier-2646.metrics.json"
+    },
+    {
+      "configuration": "A",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/A-nesquena__hermes-webui-330_interface.metrics.json"
+    },
+    {
+      "configuration": "A",
+      "taskId": "olofk__fusesoc-776_interface",
+      "verifierReward": 1.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/A-olofk__fusesoc-776_interface.metrics.json"
+    },
+    {
+      "configuration": "A",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/A-pyinfra-dev__pyinfra-1679_interface.metrics.json"
+    },
+    {
+      "configuration": "A",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/A-sigma67__ytmusicapi-909_interface.metrics.json"
+    },
+    {
+      "configuration": "B",
+      "taskId": "copier-org__copier-2646",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {
+        "upstream_tool_parse_failure": 1
+      },
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/B-copier-org__copier-2646.metrics.json"
+    },
+    {
+      "configuration": "B",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {
+        "upstream_tool_parse_failure": 1
+      },
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/B-nesquena__hermes-webui-330_interface.metrics.json"
+    },
+    {
+      "configuration": "B",
+      "taskId": "olofk__fusesoc-776_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {
+        "upstream_tool_parse_failure": 1
+      },
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/B-olofk__fusesoc-776_interface.metrics.json"
+    },
+    {
+      "configuration": "B",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/B-pyinfra-dev__pyinfra-1679_interface.metrics.json"
+    },
+    {
+      "configuration": "B",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {
+        "unclassified_local_or_transport_failure": 1
+      },
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/B-sigma67__ytmusicapi-909_interface.metrics.json"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "copier-org__copier-2646",
+      "verifierReward": 0.0,
+      "exceptionType": "AgentTimeoutError",
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/Best-copier-org__copier-2646.metrics.json"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "verifierReward": 0.0,
+      "exceptionType": "AgentTimeoutError",
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/Best-nesquena__hermes-webui-330_interface.metrics.json"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "olofk__fusesoc-776_interface",
+      "verifierReward": 1.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/Best-olofk__fusesoc-776_interface.metrics.json"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/Best-pyinfra-dev__pyinfra-1679_interface.metrics.json"
+    },
+    {
+      "configuration": "Best",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "verifierReward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "cleanup": "passed",
+      "physicalSwitches": 0,
+      "freshContextAssignments": 0,
+      "failedRequestDiagnostics": {},
+      "contextStops": 0,
+      "snapshotResidencyAtMostOne": true,
+      "rawMetrics": "runs/post-development-v1/Best-sigma67__ytmusicapi-909_interface.metrics.json"
+    }
+  ],
+  "originalResultsPreserved": {
+    "A": "1/5",
+    "B": "0/5",
+    "Best": "1/5"
+  },
+  "limitations": [
+    "No pass-count improvement",
+    "Original A Copier post-rerun cleanup failure retained; independent empty-residency reconciliation recorded before continuing",
+    "Incomplete accounting is not zero token usage; unmeasured metrics remain null",
+    "Reused task set after development exposure; not an unbiased held-out benchmark"
+  ]
+}

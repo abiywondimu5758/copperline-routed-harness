@@ -1,0 +1,15 @@
+Updated 1 path from fe9b61d
+ImportError while loading conftest '/testbed/tests/conftest.py'.
+tests/conftest.py:6: in <module>
+    from ytmusicapi import YTMusic
+ytmusicapi/__init__.py:6: in <module>
+    from ytmusicapi.ytmusic import YTMusic
+ytmusicapi/ytmusic.py:33: in <module>
+    from ytmusicapi.mixins.playlists import PlaylistsMixin
+E     File "/testbed/ytmusicapi/mixins/playlists.py", line 2
+E       @@
+E        ^
+E   SyntaxError: invalid syntax
+Updated 1 path from fe9b61d
+SWE-rebench results:
+FAILED

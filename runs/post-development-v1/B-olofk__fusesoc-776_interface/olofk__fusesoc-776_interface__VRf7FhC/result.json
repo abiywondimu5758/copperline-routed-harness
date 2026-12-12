@@ -1,0 +1,196 @@
+{
+    "schema_version": 1,
+    "id": "41971d34-6803-4820-ac67-94de4d06e84d",
+    "task_name": "swe-rebench/olofk__fusesoc-776_interface",
+    "trial_name": "olofk__fusesoc-776_interface__VRf7FhC",
+    "trial_uri": "file://<PROJECT_ROOT>/runs/post-development-v1/B-olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__VRf7FhC",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "olofk__fusesoc-776_interface",
+        "ref": "sha256:c64b5018a138b7941daa22bc0b1156ee62fb5d0d6f0ca3ed8581759f5d9007f2"
+    },
+    "source": null,
+    "task_checksum": "62fd9c4efc2c3c01c38d0979f9adb8bede0d9e3dc71062e894c2938b39ad8833",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/olofk__fusesoc-776_interface",
+            "ref": "sha256:c64b5018a138b7941daa22bc0b1156ee62fb5d0d6f0ca3ed8581759f5d9007f2",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "olofk__fusesoc-776_interface__VRf7FhC",
+        "trials_dir": "<PROJECT_ROOT>/runs/post-development-v1/B-olofk__fusesoc-776_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "copperline_harbor.evaluation:CopperlineEvaluationPi",
+            "model_name": "copperline-local/gpt-oss:20b",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1800.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "skip_install": false,
+                "configuration": "B",
+                "parameters": {
+                    "version": "post-development-1",
+                    "access": "local-ollama-only",
+                    "cashBudgetUsd": 0,
+                    "sequentialResidency": true,
+                    "concurrentTrials": 1,
+                    "samples": 1,
+                    "automaticRetries": 0,
+                    "contextTokens": 16384,
+                    "maxOutputTokens": 2048,
+                    "maxRequestsPerTask": 128,
+                    "taskTimeoutSeconds": 1800,
+                    "configurationOrder": [
+                        "A",
+                        "B",
+                        "Best"
+                    ],
+                    "configurations": {
+                        "A": {
+                            "model": "qwen3.8:27b",
+                            "routing": false,
+                            "effort": "high"
+                        },
+                        "B": {
+                            "model": "gpt-oss:20b",
+                            "routing": false,
+                            "effort": "medium"
+                        },
+                        "Best": {
+                            "initialModel": "qwen3.8:27b",
+                            "routing": true,
+                            "engine": "signals"
+                        }
+                    },
+                    "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+                    "limitations": [
+                        "Prior exposure to all five tasks; this is a labeled post-development rerun, not fresh held-out evidence",
+                        "Original first-attempt results and prediction probabilities remain unchanged",
+                        "No hidden verifier checks supplied as agent acceptance commands",
+                        "Same16K context,2048output and1800s task limits; new context projection and quality safeguards"
+                    ],
+                    "purpose": "post-development rerun",
+                    "activeTools": [
+                        "read",
+                        "write",
+                        "bash",
+                        "copperline_subtask",
+                        "copperline_apply_subtask"
+                    ],
+                    "minimumEfforts": {
+                        "frontier": "high",
+                        "economy": "medium"
+                    }
+                },
+                "fixture": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a21063c7-882a-4fbf-b00d-626af5de1736",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "copperline-evaluation-pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "copperline-local/gpt-oss:20b",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5103,
+        "n_cache_tokens": 1562,
+        "n_output_tokens": 98,
+        "cost_usd": null,
+        "model_usage": {
+            "copperline-local/gpt-oss:20b": {
+                "n_input_tokens": 5103,
+                "n_cache_tokens": 1562,
+                "n_output_tokens": 98,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T09:17:38.351483Z",
+    "finished_at": "2026-12-12T09:19:51.965745Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T09:17:38.355471Z",
+        "finished_at": "2026-12-12T09:17:41.781812Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T09:17:41.781864Z",
+        "finished_at": "2026-12-12T09:19:01.356201Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T09:19:01.356329Z",
+        "finished_at": "2026-12-12T09:19:33.469914Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T09:19:33.823259Z",
+        "finished_at": "2026-12-12T09:19:41.191093Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

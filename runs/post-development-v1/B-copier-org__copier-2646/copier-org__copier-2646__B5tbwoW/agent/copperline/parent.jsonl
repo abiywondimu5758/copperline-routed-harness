@@ -1,0 +1,1 @@
+{"id":"ollama-1","caller":"parent","status":"failed","httpStatus":500,"diagnosticKind":"upstream_tool_parse_failure","category":"transport_outcome_unknown","receipt":{"status":"incomplete"},"fallbackModelSelected":false}

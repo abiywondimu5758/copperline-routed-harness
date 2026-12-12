@@ -1,0 +1,33 @@
+{
+  "configuration": "B",
+  "taskId": "copier-org__copier-2646",
+  "integrityComplete": false,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": false,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "cachedInputTokens": 0,
+  "uncachedInputTokens": null,
+  "cacheHitRate": null,
+  "paidApiCostUsd": null,
+  "paidApiCostBreakdown": null,
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [],
+  "medianLlmCallSeconds": null,
+  "taskWallSeconds": 152.687778,
+  "agentWallSeconds": 21.656951,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {},
+  "rawJob": "runs/post-development-v1/B-copier-org__copier-2646",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "d895922ea35e7308ac3cc041aef40c6550bb3d82f9b347d9b201ae0f013ec8da",
+  "evaluationLabel": "post-development rerun; prior held-out exposure"
+}

@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+    ...<5 lines>...
+    )
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 800, in _run_agent_phase
+    await wait_for_real_time(
+    ...<6 lines>...
+    )
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "<PROJECT_ROOT>/copperline_harbor/evaluation.py", line 60, in run
+    await self.exec_as_agent(environment,command='node -e '+shlex.quote(wait))
+  File "<PROJECT_ROOT>/copperline_harbor/evaluation.py", line 25, in exec_as_agent
+    return await super().exec_as_agent(environment,command=bootstrap+command,env=env,cwd=cwd,timeout_sec=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; node -e 'const fs=require("fs");let n=0;const t=setInterval(()=>{if(fs.existsSync('"'"'/logs/agent/copperline/cleanup.json'"'"')){const r=JSON.parse(fs.readFileSync('"'"'/logs/agent/copperline/cleanup.json'"'"'));process.exit(r.status==="passed"?0:1);}if(++n>800)process.exit(1);},50);'
+stdout: None
+stderr: None

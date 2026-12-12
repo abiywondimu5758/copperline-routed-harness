@@ -1,0 +1,12 @@
+{"kind":"residency_before","at":1797067146817,"models":[],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797067146819,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797067157829,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797067159702,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797067159703,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797067161408,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797067165739,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797067165740,"model":"gpt-oss:20b"}
+{"kind":"cleanup_residency","at":1797067172565,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}]}
+{"kind":"model_unload_start","at":1797067172565,"model":"gpt-oss:20b"}
+{"kind":"model_unload_check","at":1797067173404,"models":[],"unloadedModel":"gpt-oss:20b"}
+{"kind":"model_unload_verified","at":1797067173404,"model":"gpt-oss:20b"}

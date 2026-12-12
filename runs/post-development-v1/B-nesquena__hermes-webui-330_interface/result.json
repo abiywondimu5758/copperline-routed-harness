@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "673037a4-d53d-4cba-992a-8ea490d50e04",
+    "started_at": "2026-12-12T11:45:00.465947",
+    "updated_at": "2026-12-12T12:01:57.500033",
+    "finished_at": "2026-12-12T12:01:57.500033",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "copperline-evaluation-pi__copperline-local/gpt-oss:20b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "nesquena__hermes-webui-330_inter__gXXYwmx"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 402844,
+        "n_cache_tokens": 157986,
+        "n_output_tokens": 22877,
+        "cost_usd": null
+    }
+}

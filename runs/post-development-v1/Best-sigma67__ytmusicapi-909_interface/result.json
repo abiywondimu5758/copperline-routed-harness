@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "09e8b74a-7ac3-41aa-93b7-bc369276f39b",
+    "started_at": "2026-12-12T14:02:12.388145",
+    "updated_at": "2026-12-12T14:07:38.901059",
+    "finished_at": "2026-12-12T14:07:38.901059",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "copperline-evaluation-pi__copperline-local/qwen3.8:27b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "sigma67__ytmusicapi-909_interfac__V83NCCH"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 74229,
+        "n_cache_tokens": 47467,
+        "n_output_tokens": 4124,
+        "cost_usd": null
+    }
+}

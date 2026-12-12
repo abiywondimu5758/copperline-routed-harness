@@ -1,0 +1,6 @@
+{"kind":"residency_before","at":1797066999525,"models":[],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797066999527,"model":"gpt-oss:20b"}
+{"kind":"cleanup_residency","at":1797067014080,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}]}
+{"kind":"model_unload_start","at":1797067014081,"model":"gpt-oss:20b"}
+{"kind":"model_unload_check","at":1797067014824,"models":[],"unloadedModel":"gpt-oss:20b"}
+{"kind":"model_unload_verified","at":1797067014824,"model":"gpt-oss:20b"}
