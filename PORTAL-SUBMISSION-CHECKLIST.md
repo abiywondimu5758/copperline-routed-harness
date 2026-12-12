@@ -15,3 +15,5 @@ Suggested note, after publication:
 “Copperline Week 1 Final. Repository: [insert actual URL]. Commit: [insert FINAL-COMMIT.txt value]. Start with GRADER-GUIDE.md for criterion-by-criterion source/test/result links. src/ is at repository root. Original A/B/Best results are preserved in RESULTS.md; completed v1 and partial v2 are labeled separately. Known limitations and incomplete accounting are disclosed. Upstream Pi is installed from its pinned package, not copied into this repository. Local-model/provider-price exception was approved according to the coordinator confirmation I reported.”
 
 Do not assert a complete v2 matrix or an 80+ expected grade. Interview explanations must agree with recorded evidence.
+
+Publication destination: https://github.com/abiywondimu5758/copperline-routed-harness. Use the final remotely verified commit, which may be newer than an earlier ZIP snapshot.

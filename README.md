@@ -30,8 +30,8 @@ Published reference rates support the user-reported coordinator exception for lo
 
 Final defaults preserve Pi parent context. Three experimental development flags are disabled unless explicitly true: experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations. Recorded older experiments are not measurements of this release adjustment.
 
-The Git bundle preserves local history and the pre-run prediction commit. FINAL-COMMIT.txt identifies the packaged source commit. There is no published repository URL yet. See SUBMISSION.md before uploading anything.
+The Git bundle preserves local history and the pre-run prediction commit. FINAL-COMMIT.txt identifies the packaged source commit. The publication destination is [https://github.com/abiywondimu5758/copperline-routed-harness](https://github.com/abiywondimu5758/copperline-routed-harness). See PUBLICATION.md and SUBMISSION.md. The commit supplied with the repository link identifies the exact submission revision.
 
-Release validation: 43/43 unit tests and 3/3 offline Harbor A/B/Best fixtures passed, with zero real inference. reports/final-release-check.json records historical evidence verification. The required remote URL remains pending user publication.
+Release validation: 43/43 unit tests and 3/3 offline Harbor A/B/Best fixtures passed, with zero real inference. reports/final-release-check.json records historical evidence verification. The repository publication destination is recorded in PUBLICATION.md; no Tenx submission is performed by publishing.
 
 Before submitting a published commit, run `python3 scripts/verify-submission.py --commit HEAD`. Then verify the same commit exposes `src/extension.js` in GitHub. The grader receives the GitHub link, not a local filesystem path or bundle URL. See SUBMISSION.md.

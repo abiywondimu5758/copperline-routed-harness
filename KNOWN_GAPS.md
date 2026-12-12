@@ -6,7 +6,7 @@
 4. Post-development reruns reused exposed tasks; they cannot replace original blind results.
 5. Experimental parent-context transformations were used in development. Final defaults disable them to honor the brief; the final adjustment has no new held-out evaluation.
 6. Local two-provider and reference-price eligibility is an exception approved according to the user's report, not independent provider execution. Actual local cash-price spread is undefined.
-7. No remote repository URL exists in this package. The brief requires a repository URL and final commit. The user must publish the supplied history and provide the URL; no publishing or submission was authorized.
+7. Publication destination: https://github.com/abiywondimu5758/copperline-routed-harness. The brief still requires the user to supply this URL and the exact final commit in Tenx. Publishing the source does not submit the assignment. Historical package snapshots correctly record the earlier unpublished state.
 8. Child path guards are cooperative, not per-child OS isolation. Shared server workloads cannot be globally excluded.
 9. Pi-local 16k context and parser reliability limit tasks. Hardware/electricity and end-to-end production costs are unmeasured.
 10. Prediction outcome coverage is only 1/3; full Brier is unavailable. Official benchmark player/production generalization is not established.
