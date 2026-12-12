@@ -7,3 +7,7 @@
 - Low confidence: adaptive routing improves real tasks. Original Best performed no observed cross-model handoffs; offline and controlled smoke results cannot establish production value.
 - Unknown: complete original cache efficiency and token costs, absent failed-request receipts. Published reference rates are estimates and eligibility evidence only.
 - User-reported approval: coordinator accepted different local model authors and the reference-price comparison for the two-provider and 3x exception. No independently captured coordinator message is supplied.
+
+## Direct evidence navigation
+
+See [GRADER-GUIDE.md](GRADER-GUIDE.md) for exact source and test line references supporting each mechanism claim. [INTERVIEW-DECISIONS.md](INTERVIEW-DECISIONS.md) quotes five real original Best decisions with source JSONL lines. [RESULTS-ACCOUNTING.md](RESULTS-ACCOUNTING.md) states which per-task token partitions are actually complete. Historical controlled smoke results are explicitly attributed to their tested source versions.

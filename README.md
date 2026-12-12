@@ -1,5 +1,7 @@
 # Copperline: Week 1 final
 
+**Reviewer start:** [GRADER-GUIDE.md](GRADER-GUIDE.md) maps every full-brief criterion to source, tests, raw results and limitations. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) distinguishes original work from upstream Pi/Harbor. [INTERVIEW-DECISIONS.md](INTERVIEW-DECISIONS.md) explains five real original Best decisions. The source directory is [src/](src/), at this repository root.
+
 A container-only Pi routing extension, explicit policy, fresh-context subtask executor and Harbor adapter. Read RESULTS.md first: original A 1/5, B 0/5, Best 1/5. V1 is a completed post-development repeat; v2 is partial. No production-readiness or savings claim is made.
 
 ## Install and reproduce
@@ -31,3 +33,5 @@ Final defaults preserve Pi parent context. Three experimental development flags 
 The Git bundle preserves local history and the pre-run prediction commit. FINAL-COMMIT.txt identifies the packaged source commit. There is no published repository URL yet. See SUBMISSION.md before uploading anything.
 
 Release validation: 43/43 unit tests and 3/3 offline Harbor A/B/Best fixtures passed, with zero real inference. reports/final-release-check.json records historical evidence verification. The required remote URL remains pending user publication.
+
+Before submitting a published commit, run `python3 scripts/verify-submission.py --commit HEAD`. Then verify the same commit exposes `src/extension.js` in GitHub. The grader receives the GitHub link, not a local filesystem path or bundle URL. See SUBMISSION.md.

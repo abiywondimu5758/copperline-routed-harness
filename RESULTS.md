@@ -31,3 +31,5 @@ Local deployment has no API invoice. Electricity and hardware are unmeasured. Ca
 Best and A passed the same single FuseSoC task. Best did not improve quality or establish cost savings. No original task showed an actual model handoff or child delegation. Per-task native usage, model mix, receipts, verifier outcomes and cleanup are in the selected JSON and corresponding raw job/traces.
 
 Completed post-development v1 is separate in `POST-DEVELOPMENT-RESULTS.md`: A 1/5, B 0/5, Best 1/5. Partial v2 is separate in `PARTIAL-V2.md`. Neither is an independent blind evaluation.
+
+Detailed per-task token completeness, observed model mix and cost interpretation: [RESULTS-ACCOUNTING.md](RESULTS-ACCOUNTING.md).
