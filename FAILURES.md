@@ -13,3 +13,7 @@ Completed v1 repeated evaluation still scored A 1/5, B 0/5, Best 1/5. A Copier c
 Protocol compatibility, attribution and coding quality are separate failure dimensions. Preventing a blind parser-error retry avoids an amplification path but does not improve the model's patch. A final accounting seal can detect omissions but cannot recover native counts never returned by the server. A bounded context forecast can stop a doomed call but cannot make a 16k task fit without a changed workflow. Each repair needs a test that targets its own causal mechanism.
 
 The retained failed experiments matter because they distinguish an actual investigation from a success-only demonstration. They also prevent later development claims from implying an uninterrupted improvement in benchmark quality. The extended analysis is in [docs/ACCOUNTING-AND-FAILURES.md](docs/ACCOUNTING-AND-FAILURES.md).
+
+## Current scoring ledger and bounds
+
+Current outcome records are in evaluation/prediction-outcomes.json, separate from the immutable pre-run JSON. P2 is positive; P1 and P3 remain unresolved under their exact evidence rules. A complete score is unavailable. If both unresolved events were negative the full Brier would be 0.2418; if both were positive it would be 0.8618. These are hypothetical sensitivity bounds, not measured scores. Completing the calculation requires evidence, not assigning convenient outcomes.

@@ -37,3 +37,40 @@ Detailed per-task token completeness, observed model mix and cost interpretation
 ## Interpretation discipline
 
 This table describes the recorded original cohort only. Best's equality with A on one passing task is not a statistically established equivalence, and B's zero passes makes its cost-per-pass denominator zero. Delivered-call timing is not an all-attempt latency metric. A complete task outcome does not imply a complete token ledger. See [docs/EVALUATION-METHODOLOGY.md](docs/EVALUATION-METHODOLOGY.md) for cohort boundaries, selection and denominator definitions.
+
+
+# Original-cohort aggregate metrics: feedback correction
+
+These figures are computed from the unchanged original selected-outcomes.json, not v1/v2 repeats. Missing token accounting stays missing. Fees reflect local deployment only.
+
+| Configuration | Passes | Uncached input fee | Cached input fee | Output fee | API cost/pass | Whole-cohort cache hit rate | Complete-trial subset cache hit rate | Task wall total (s) | Median task wall (s) | Logical switches | Physical switches |
+
+|---|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|
+
+| A | 1/5 | $0 | $0 | $0 | $0 API only | unknown | 0.874601 (2/5 complete trials) | 2165.054148 | 355.947008 | 0 | 0 |
+
+| B | 0/5 | $0 | $0 | $0 | undefined: no passes | unknown | 0.791903 (2/5 complete trials) | 4668.093108 | 267.416967 | 0 | 0 |
+
+| Best | 1/5 | $0 | $0 | $0 | $0 API only | unknown | 0.915969 (2/5 complete trials) | 1540.554785 | 312.792025 | 0 | 0 |
+
+The subset rate is a token-weighted ratio over complete trials, not an average of per-task rates and not an estimate of the missing whole cohort. Task-wall totals sum sequential trial intervals, not the total elapsed campaign including pauses/setup outside those intervals. No additional task execution is implied.
+
+## Explicit paired Best-versus-A comparison
+
+There is no original task where A passes and Best fails: both pass only FuseSoC. Therefore a quality-underperformance example cannot honestly be supplied. There are operational underperformance examples below. Longer wall time does not prove routing caused the difference; there were no observed original handoffs.
+
+| Task | A reward | Best reward | A wall seconds | Best wall seconds | Best minus A seconds |
+
+|---|---:|---:|---:|---:|---:|
+
+| copier-org__copier-2646 | 0.0 | 0.0 | 497.833272 | 338.030487 | -159.802785 |
+
+| nesquena__hermes-webui-330_interface | 0.0 | 0.0 | 143.714328 | 225.410817 | 81.696489 |
+
+| olofk__fusesoc-776_interface | 1.0 | 1.0 | 889.610649 | 286.076579 | -603.534070 |
+
+| pyinfra-dev__pyinfra-1679_interface | 0.0 | 0.0 | 355.947008 | 378.244877 | 22.297869 |
+
+| sigma67__ytmusicapi-909_interface | 0.0 | 0.0 | 277.948891 | 312.792025 | 34.843134 |
+
+Current versus frozen pre-run status is explicitly reconciled in [EVALUATION-STATUS.md](EVALUATION-STATUS.md). Frozen intake statements are historical, not current execution status.

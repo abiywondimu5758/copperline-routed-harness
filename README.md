@@ -55,3 +55,7 @@ A complete submission tree is not the same as a complete accounting ledger or a 
 ### Important configuration distinctions
 
 policy.json is the versioned reference policy; runtime local configuration records resolved zero-price overrides. models.example.json is an illustrative arithmetic/test fixture, not the actual local model registry. evaluation/model-pool.json retains historical provider-price selection material; eligibility.json records the user-reported exception. Per-run configuration and source hashes are authoritative for what a historical trial actually executed.
+
+Current versus frozen pre-run status is explicitly reconciled in [EVALUATION-STATUS.md](EVALUATION-STATUS.md). Frozen intake statements are historical, not current execution status.
+
+Post-interview feedback corrections are tracked in [FEEDBACK-RESPONSE.md](FEEDBACK-RESPONSE.md). The now-visible six-row portal rubric and weights are recorded in [RUBRIC-CHECK.md](RUBRIC-CHECK.md), superseding earlier assumptions about separately scored prediction/ownership rows. Numeric analysis: [ECONOMICS-VALIDATION.md](ECONOMICS-VALIDATION.md).

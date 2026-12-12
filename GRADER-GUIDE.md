@@ -94,3 +94,7 @@ The original grade problems included missing support, stale evidence and insuffi
 ## Extended explanations available for deeper review
 
 [docs/README.md](docs/README.md) indexes the technical companion documents. They expand request lifecycle, precise cost categories and worked examples, context contracts, accounting failure modes, evaluation methodology, reproducibility and operational consequences. Mandatory short-form DESIGN.md and MEMO.md remain concise. Frozen PREDICTIONS.md, HELDOUT.md, original raw evidence and historical reports are not rewritten for presentation.
+
+Current versus frozen pre-run status is explicitly reconciled in [EVALUATION-STATUS.md](EVALUATION-STATUS.md). Frozen intake statements are historical, not current execution status.
+
+Post-interview feedback corrections are tracked in [FEEDBACK-RESPONSE.md](FEEDBACK-RESPONSE.md). The now-visible six-row portal rubric and weights are recorded in [RUBRIC-CHECK.md](RUBRIC-CHECK.md), superseding earlier assumptions about separately scored prediction/ownership rows. Numeric analysis: [ECONOMICS-VALIDATION.md](ECONOMICS-VALIDATION.md).

@@ -20,3 +20,9 @@ Reproduction integrity checks permit only the exact omitted auth.json paths list
 The practical consequence of low pass rates is that the system cannot currently be recommended as a demonstrated quality improvement. Missing usage evidence limits cache and cost-efficiency assessment even where a task passes. Lack of original handoffs limits conclusions about routing decisions under benchmark pressure. Exposed-task repeats limit claims of independent generalization. The final context-default adjustment has bounded integration evidence, not its own complete quality evaluation.
 
 More documentation makes these limitations discoverable; it does not erase them. The extended evaluation and operations documents explain which new evidence would be needed to change the conclusion. No specific submission score is warranted by document length alone.
+
+## Submitted status inconsistency, explicitly acknowledged
+
+HELDOUT.md retains pre-run statements that no tasks have run and authorization is pending, while RESULTS.md reports completed original outcomes. The missing temporal clarification was a real presentation defect in the submitted snapshot. We preserve frozen intake bytes and resolve current interpretation in EVALUATION-STATUS.md. evaluation/predictions.json similarly retains initial coverage; current outcomes are separate. This correction does not retroactively change the graded commit.
+
+Numeric economics replay uses illustrative rates on observed controlled-development receipts. It is not a newly priced provider run, does not demonstrate realized savings and does not close every priced-run requirement. Whole-cohort cache rates remain unknown where raw usage is incomplete. P1/P3 cannot honestly be marked negative under the frozen scoring rules without sufficient evidence for every first attempt.

@@ -1,0 +1,51 @@
+{
+  "source": "runs/final-v2/selected-outcomes.json",
+  "cohort": "original valid selected outcomes",
+  "configurations": [
+    {
+      "configuration": "A",
+      "passes": 1,
+      "tasks": 5,
+      "completeAccountingTrials": 2,
+      "wholeCohortCacheHitRate": null,
+      "completeSubsetInputTokens": 161253,
+      "completeSubsetCachedInputTokens": 141032,
+      "completeSubsetCacheHitRate": 0.8746007826210985,
+      "taskWallTotalSeconds": 2165.0541479999997,
+      "medianTaskWallSeconds": 355.947008,
+      "logicalSwitches": 0,
+      "physicalSwitches": 0,
+      "feeBasis": "local deployment no API invoice; hardware/electricity unmeasured"
+    },
+    {
+      "configuration": "B",
+      "passes": 0,
+      "tasks": 5,
+      "completeAccountingTrials": 2,
+      "wholeCohortCacheHitRate": null,
+      "completeSubsetInputTokens": 53302,
+      "completeSubsetCachedInputTokens": 42210,
+      "completeSubsetCacheHitRate": 0.7919027428614311,
+      "taskWallTotalSeconds": 4668.093108,
+      "medianTaskWallSeconds": 267.416967,
+      "logicalSwitches": 0,
+      "physicalSwitches": 0,
+      "feeBasis": "local deployment no API invoice; hardware/electricity unmeasured"
+    },
+    {
+      "configuration": "Best",
+      "passes": 1,
+      "tasks": 5,
+      "completeAccountingTrials": 2,
+      "wholeCohortCacheHitRate": null,
+      "completeSubsetInputTokens": 186717,
+      "completeSubsetCachedInputTokens": 171027,
+      "completeSubsetCacheHitRate": 0.9159690869069234,
+      "taskWallTotalSeconds": 1540.5547849999998,
+      "medianTaskWallSeconds": 312.792025,
+      "logicalSwitches": 0,
+      "physicalSwitches": 0,
+      "feeBasis": "local deployment no API invoice; hardware/electricity unmeasured"
+    }
+  ]
+}

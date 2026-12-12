@@ -1,0 +1,28 @@
+{
+  "basis": "unchanged pre-run definitions; retrospective evidence assessment",
+  "P1": {
+    "probability": 0.05,
+    "outcome": null,
+    "reason": "Full-window qualifying credential evidence is incomplete; unexplained errors cannot resolve event"
+  },
+  "P2": {
+    "probability": 0.15,
+    "outcome": 1,
+    "squaredError": 0.7225,
+    "evidence": "runs/final-v2/accounting-review-A.json"
+  },
+  "P3": {
+    "probability": 0.02,
+    "outcome": null,
+    "reason": "Full-window verified upstream aggregate quota evidence is incomplete; local caps and GPU delay excluded"
+  },
+  "resolvedEvents": 1,
+  "totalEvents": 3,
+  "partialBrier": 0.7225,
+  "fullBrier": null,
+  "hypotheticalFullBrierRange": [
+    0.2418,
+    0.8618
+  ],
+  "rangeIsNotAnObservedScore": true
+}

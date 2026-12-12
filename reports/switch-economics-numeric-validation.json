@@ -1,0 +1,218 @@
+{
+  "status": "passed",
+  "inferenceRequests": 0,
+  "actualApiSpendUsd": 0,
+  "purpose": "Offline numeric validation and illustrative repricing of observed controlled-development usage; NOT priced provider execution or held-out results",
+  "rateSource": "models.example.json illustrative fixture rates, not provider invoices",
+  "sourceTrace": "reports/local-adaptive-smoke-20261211T125341Z/results/run/decisions.jsonl",
+  "sourceTraceSha256": "94983f3564b48e87e671f40ef069f3174f98148652e95589e058250a0049ef75",
+  "equalCostOutputTokens": 253.7313432835821,
+  "minimumSavingsOutputTokens": 328.3582089552239,
+  "firstIntegerOutputMeetingMinimumSaving": 329,
+  "cases": [
+    {
+      "warm": true,
+      "outputTokens": 100,
+      "model": "frontier",
+      "rule": "switch_not_economic",
+      "stay": 0.0225,
+      "proposed": 0.02456,
+      "saving": -0.0020599999999999993
+    },
+    {
+      "warm": true,
+      "outputTokens": 500,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": 0.0285,
+      "proposed": 0.0252,
+      "saving": 0.003300000000000001
+    },
+    {
+      "warm": false,
+      "outputTokens": 100,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": 0.2295,
+      "proposed": 0.02456,
+      "saving": 0.20494
+    },
+    {
+      "warm": false,
+      "outputTokens": 500,
+      "model": "economy",
+      "rule": "engine_advice",
+      "stay": 0.2355,
+      "proposed": 0.0252,
+      "saving": 0.2103
+    }
+  ],
+  "replay": [
+    {
+      "decision": 1,
+      "sourceLine": 3,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 1308,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 44,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.03072,
+      "illustrativeReferenceObservedUsageCostUsd": 0.004584,
+      "driftUsd": -0.026136
+    },
+    {
+      "decision": 2,
+      "sourceLine": 5,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 27,
+        "cacheReadTokens": 1351,
+        "cacheWriteTokens": 0,
+        "outputTokens": 44,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.03583125,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0011463,
+      "driftUsd": -0.03468495
+    },
+    {
+      "decision": 3,
+      "sourceLine": 7,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 27,
+        "cacheReadTokens": 1421,
+        "cacheWriteTokens": 0,
+        "outputTokens": 44,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.03609375,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0011673,
+      "driftUsd": -0.03492645
+    },
+    {
+      "decision": 4,
+      "sourceLine": 9,
+      "selectedModel": "economy",
+      "observedUsage": {
+        "uncachedInputTokens": 1209,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 32,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.003878,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0005348000000000001,
+      "driftUsd": -0.0033431999999999997
+    },
+    {
+      "decision": 5,
+      "sourceLine": 11,
+      "selectedModel": "economy",
+      "observedUsage": {
+        "uncachedInputTokens": 50,
+        "cacheReadTokens": 1221,
+        "cacheWriteTokens": 0,
+        "outputTokens": 32,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.0037816000000000004,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0001933,
+      "driftUsd": -0.0035883000000000004
+    },
+    {
+      "decision": 6,
+      "sourceLine": 13,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 1704,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 65,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.035685,
+      "illustrativeReferenceObservedUsageCostUsd": 0.006087,
+      "driftUsd": -0.029598
+    },
+    {
+      "decision": 7,
+      "sourceLine": 15,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 25,
+        "cacheReadTokens": 1768,
+        "cacheWriteTokens": 0,
+        "outputTokens": 61,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.037395,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0015204,
+      "driftUsd": -0.0358746
+    },
+    {
+      "decision": 8,
+      "sourceLine": 17,
+      "selectedModel": "frontier",
+      "observedUsage": {
+        "uncachedInputTokens": 25,
+        "cacheReadTokens": 1853,
+        "cacheWriteTokens": 0,
+        "outputTokens": 61,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.03771375,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0015459,
+      "driftUsd": -0.036167849999999994
+    },
+    {
+      "decision": 9,
+      "sourceLine": 19,
+      "selectedModel": "economy",
+      "observedUsage": {
+        "uncachedInputTokens": 1480,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 31,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.0040568,
+      "illustrativeReferenceObservedUsageCostUsd": 0.0006416,
+      "driftUsd": -0.0034152
+    },
+    {
+      "decision": 10,
+      "sourceLine": 21,
+      "selectedModel": "economy",
+      "observedUsage": {
+        "uncachedInputTokens": 16,
+        "cacheReadTokens": 1510,
+        "cacheWriteTokens": 0,
+        "outputTokens": 16,
+        "usd": 0
+      },
+      "originalLocalQuoteUsd": 0,
+      "illustrativeReferenceQuoteUsd": 0.0038824000000000003,
+      "illustrativeReferenceObservedUsageCostUsd": 0.000183,
+      "driftUsd": -0.0036994000000000003
+    }
+  ],
+  "limitations": [
+    "Original local quote and actual fee remain zero",
+    "Repricing is retrospective; rates did not drive the recorded decisions",
+    "No alternative-model output trajectory or paid invoice is observed",
+    "No claim of realized savings or complete priced real-provider validation"
+  ]
+}

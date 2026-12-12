@@ -13,3 +13,9 @@ The Ollama gateway uses local models only, serializes work, unloads the resident
 Harbor uses pinned upstream Pi with the Copperline adapter inside the task container. The adapter loads the extension before the runtime task and preserves raw verifier results. Original, repeated-development and partial evidence are kept distinct. Model parser failures, incomplete accounting and weak benchmark performance remain limitations, not successes.
 
 Extended architecture, lifecycle and context discussion: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CONTEXT-AND-SUBTASKS.md](docs/CONTEXT-AND-SUBTASKS.md) and [docs/SWITCH-ECONOMICS.md](docs/SWITCH-ECONOMICS.md). This concise document remains within the brief's two-page intent.
+
+## Switch losses and next-call timing evidence
+
+Parent Pi history remains unchanged by default, but provider-specific hidden thinking, cached prefix state and tool-call representations are not guaranteed portable across model changes. Copperline does not translate hidden reasoning. A fresh child instead gets the explicit written spec, supplied context, existing Pi system/tool context and scoped snapshot, without the parent transcript. Missing parent background must be supplied deliberately. Compaction clears model-specific router cache assumptions.
+
+At turn_start, extension.js resolves and awaits pi.setModel before it records decision_preflight and allows the request. tests/extension.test.js checks registry selection at that boundary. The controlled adaptive journal at reports/local-adaptive-smoke-20261211T125341Z/results/run/decisions.jsonl records selected/effective models and request IDs; its paired runtime/parent.jsonl and residency.jsonl show the request sequence and unload/load sequence. Its summary reports transitions at decisions 4, 6 and 9. These are historical controlled-runtime evidence, not original benchmark handoffs or measurements of the final context-default adjustment.
