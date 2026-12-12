@@ -1,0 +1,322 @@
+{
+  "originalEvidenceCommit": "78b0cb4",
+  "frozenEvidenceHashesVerified": 548,
+  "scope": "Operational behavior only; no reference solutions or verifier tests used for development fixes",
+  "rows": [
+    {
+      "configuration": "B",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "error": 1,
+        "aborted": 1
+      },
+      "toolNames": {},
+      "routingRules": {},
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "B",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 0.0,
+      "exceptionType": "AgentTimeoutError",
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 5
+      },
+      "toolNames": {
+        "bash": 2,
+        "open": 1,
+        "read": 1,
+        "search": 1
+      },
+      "routingRules": {
+        "routing_off": 4
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "A",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 8,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 5,
+        "read": 3
+      },
+      "routingRules": {
+        "routing_off": 9
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "A",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 6,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 5,
+        "edit": 1
+      },
+      "routingRules": {
+        "routing_off": 7
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "A",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 5,
+        "aborted": 1
+      },
+      "toolNames": {
+        "bash": 4,
+        "read": 4
+      },
+      "routingRules": {
+        "routing_off": 5
+      },
+      "contextStops": 1,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "B",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 7,
+        "stop": 1
+      },
+      "toolNames": {
+        "bash": 7
+      },
+      "routingRules": {
+        "routing_off": 8
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "A",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 1.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 10,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 6,
+        "read": 3,
+        "edit": 3
+      },
+      "routingRules": {
+        "routing_off": 11
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "A",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 15,
+        "stop": 1
+      },
+      "toolNames": {
+        "bash": 9,
+        "read": 4,
+        "edit": 3
+      },
+      "routingRules": {
+        "routing_off": 16
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "B",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 4,
+        "stop": 1
+      },
+      "toolNames": {
+        "bash": 3,
+        "read": 1
+      },
+      "routingRules": {
+        "routing_off": 5
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "Best",
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 8,
+        "stop": 1
+      },
+      "toolNames": {
+        "read": 2,
+        "bash": 5,
+        "edit": 1
+      },
+      "routingRules": {
+        "step_down_cooldown": 6,
+        "engine_advice": 3
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "Best",
+      "taskId": "olofk__fusesoc-776_interface",
+      "reward": 1.0,
+      "exceptionType": null,
+      "accountingComplete": true,
+      "stopReasons": {
+        "toolUse": 18,
+        "stop": 1
+      },
+      "toolNames": {
+        "bash": 15,
+        "read": 2,
+        "edit": 2
+      },
+      "routingRules": {
+        "step_down_cooldown": 6,
+        "engine_advice": 13
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "Best",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 4,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 2,
+        "read": 3
+      },
+      "routingRules": {
+        "step_down_cooldown": 3,
+        "engine_advice": 2
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "B",
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "reward": 0.0,
+      "exceptionType": "AgentTimeoutError",
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 1
+      },
+      "toolNames": {
+        "bash": 1
+      },
+      "routingRules": {},
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "Best",
+      "taskId": "copier-org__copier-2646",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 11,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 6,
+        "read": 5
+      },
+      "routingRules": {
+        "step_down_cooldown": 3,
+        "engine_advice": 9
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    },
+    {
+      "configuration": "Best",
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "reward": 0.0,
+      "exceptionType": null,
+      "accountingComplete": false,
+      "stopReasons": {
+        "toolUse": 8,
+        "length": 1
+      },
+      "toolNames": {
+        "bash": 5,
+        "read": 3
+      },
+      "routingRules": {
+        "scope_floor": 3,
+        "engine_advice": 6
+      },
+      "contextStops": 0,
+      "delegatedSubtasks": 0,
+      "physicalSwitches": 0
+    }
+  ]
+}

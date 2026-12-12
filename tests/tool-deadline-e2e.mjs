@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createBashTool} from '/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/tools/bash.js';
+import {boundedBashTimeout} from '../src/tool-deadline.js';
+const tool=createBashTool('/tmp');
+const start=Date.now();
+await assert.rejects(tool.execute('development-hang',{command:'sleep 20',timeout:boundedBashTimeout(1,10000)}),/timed out|timeout/i);
+const elapsedMs=Date.now()-start;
+assert.ok(elapsedMs<5000,'Hung shell command must release the agent before the task deadline');
+const result=await tool.execute('development-recovery',{command:'printf development-recovered',timeout:2});
+assert.match(JSON.stringify(result.content),/development-recovered/);
+console.log(JSON.stringify({status:'passed',inferenceRequests:0,network:'none',hungCommandElapsedMs:elapsedMs,nextToolExecuted:true}));

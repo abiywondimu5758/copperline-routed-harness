@@ -25,11 +25,11 @@ export function verifyLocalInventory(tags,shows){
  return result;
 }
 export function localReceipt(raw){
- if(!raw?.done||raw.done_reason!=='stop'||!integer(raw.prompt_eval_count)||!integer(raw.eval_count))return{status:'incomplete',reason:'missing_ollama_counts_or_incomplete_generation',allowSavingsClaim:false};
+ if(!raw?.done||!['stop','length'].includes(raw.done_reason)||!integer(raw.prompt_eval_count)||!integer(raw.eval_count))return{status:'incomplete',reason:'missing_ollama_counts_or_incomplete_generation',allowSavingsClaim:false};
  if(raw.prompt_eval_cached_count!==undefined&&(!integer(raw.prompt_eval_cached_count)||raw.prompt_eval_cached_count>raw.prompt_eval_count))return{status:'incomplete',reason:'invalid_native_cache_count',allowSavingsClaim:false};
  const cacheKnown=integer(raw.prompt_eval_cached_count)&&raw.prompt_eval_cached_count<=raw.prompt_eval_count;
  const cached=cacheKnown?raw.prompt_eval_cached_count:0;
- return{status:'complete',totalInputTokens:raw.prompt_eval_count,uncachedInputTokens:raw.prompt_eval_count-cached,cacheReadTokens:cached,cacheWriteTokens:0,outputTokens:raw.eval_count,
+ return{status:'complete',generationComplete:raw.done_reason==='stop',finishReason:raw.done_reason,totalInputTokens:raw.prompt_eval_count,uncachedInputTokens:raw.prompt_eval_count-cached,cacheReadTokens:cached,cacheWriteTokens:0,outputTokens:raw.eval_count,
   cacheAccountingKnown:cacheKnown,inputPartitionBasis:cacheKnown?'native_ollama_cached_count':'all_input_assigned_uncached_for_zero_cost_bookkeeping; cache_split_unknown',estimatedCostMicroUsd:0,allowSavingsClaim:false,priceBasis:'zero API charge on verified local Ollama; electricity and hardware not measured'};
 }
 export function nativeRequest(body,{contextTokens=16384,maxOutputTokens=2048}={}){

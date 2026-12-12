@@ -23,11 +23,15 @@ test('upstream URL and inventory reject cloud, redirects-in-URL and remote clear
  const cloud=structuredClone(tags);cloud.models[0].remote_host='https://ollama.com';assert.throws(()=>verifyLocalInventory(cloud,shows));
  const missing=structuredClone(tags);missing.models[0].size=0;assert.throws(()=>verifyLocalInventory(missing,shows));
 });
-test('native usage keeps cache absence unknown, never claims savings, and rejects truncated counts',()=>{
+test('native usage keeps cache absence unknown and accounts for length-terminated responses',()=>{
  const raw={done:true,done_reason:'stop',prompt_eval_count:100,eval_count:5};
  assert.equal(localReceipt(raw).cacheAccountingKnown,false);assert.equal(localReceipt(raw).allowSavingsClaim,false);
  const known=localReceipt({...raw,prompt_eval_cached_count:40});assert.equal(known.uncachedInputTokens,60);assert.equal(known.cacheReadTokens,40);
- assert.equal(localReceipt({...raw,done_reason:'length'}).status,'incomplete');
+ const truncated=localReceipt({...raw,done_reason:'length'});
+ assert.equal(truncated.status,'complete');assert.equal(truncated.generationComplete,false);
+ assert.equal(truncated.outputTokens,5);assert.equal(truncated.allowSavingsClaim,false);
+ assert.equal(localReceipt({...raw,done:false,done_reason:'length'}).status,'incomplete');
+ assert.equal(localReceipt({...raw,done_reason:'unexpected'}).status,'incomplete');
  assert.equal(localReceipt({...raw,eval_count:undefined}).status,'incomplete');
 });
 test('transport maps effort, tool history and caps output without changing prompt content',()=>{

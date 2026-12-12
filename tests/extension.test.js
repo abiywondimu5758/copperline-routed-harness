@@ -21,7 +21,16 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
     const ctx={model:{provider:'offline',id:'frontier'},modelRegistry:{find:(provider,id)=>({provider,id})},
       ui:{setStatus:()=>{},notify:()=>{}},getSystemPrompt:()=>'',getContextUsage:()=>({tokens:10}),
       sessionManager:{getBranch:()=>[]},abort:()=>{aborted=true;},waitForIdle:async()=>{}};
-    hooks.session_start({},ctx);hooks.before_agent_start({},ctx);
+    hooks.session_start({},ctx);
+    const prompt=hooks.before_agent_start({systemPrompt:'Original instructions'},ctx);
+    assert.ok(prompt.systemPrompt.startsWith('Original instructions'));
+    assert.match(prompt.systemPrompt,/repository-scoped searches/);
+    const shell={toolName:'bash',input:{command:'sleep 500'}};
+    hooks.tool_call(shell,ctx);assert.equal(shell.input.timeout,30);
+    const oversized={toolName:'bash',input:{command:'sleep 500',timeout:1800}};
+    hooks.tool_call(oversized,ctx);assert.equal(oversized.input.timeout,120);
+    const read={toolName:'read',input:{path:'a'}};hooks.tool_call(read,ctx);
+    assert.deepEqual(read.input,{path:'a'});
     await hooks.turn_start({},ctx);assert.equal(selected.id,'frontier');assert.equal(aborted,false);
     fs.writeFileSync(process.env.COPPERLINE_RECEIPTS,JSON.stringify({id:'test-1',status:'delivered',category:'success',receipt:{status:'complete',uncachedInputTokens:20,cacheReadTokens:0,outputTokens:5}})+'\n');
     hooks.turn_end({message:{role:'assistant',provider:'offline',model:'frontier',usage:{input:20,cacheRead:0,cacheWrite:0,output:5},stopReason:'stop'}},ctx);
@@ -32,7 +41,7 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
     assert.equal(rows.find(r=>r.kind==='decision').actual.uncachedInputTokens,20);
     assert.equal(rows.find(r=>r.kind==='task_receipt').modelMix.frontier,1);
     assert.ok(rows.some(r=>r.kind==='routing_off'));
-    hooks.before_agent_start({},ctx);await hooks.turn_start({},ctx);assert.equal(selected.id,'frontier');
+    hooks.before_agent_start({systemPrompt:''},ctx);await hooks.turn_start({},ctx);assert.equal(selected.id,'frontier');
     const pre=fs.readFileSync(trace,'utf8').trim().split('\n').map(JSON.parse).filter(r=>r.kind==='decision_preflight').at(-1);assert.equal(pre.rule,'routing_off');
   }finally{
     for(const [key,value] of [['COPPERLINE_CONFIG',old.config],['COPPERLINE_TRACE',old.trace],['COPPERLINE_RECEIPTS',old.receipts],['PI_CODING_AGENT_DIR',old.agentDir]]){

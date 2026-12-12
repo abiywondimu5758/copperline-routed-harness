@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "inferenceRequests": 0,
+  "network": "none",
+  "pinnedPiVersion": "1.8.0",
+  "hungCommandElapsedMs": 1018,
+  "nextToolExecuted": true,
+  "method": "tests/tool-deadline-e2e.mjs in read-only Docker image; authored sleep20 bounded to1s"
+}

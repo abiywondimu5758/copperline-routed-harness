@@ -1,0 +1,6 @@
+Executing <Task finished name='Task-2' coro=<BootstrapTests.test_adapter_loads_nvm_for_each_fresh_shell() done, defined at <PROJECT_ROOT>/tests/test_runner.py:39> result=None created at <PROJECT_ROOT>/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/asyncio/runners.py:101> took 0.140 seconds
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.258s
+
+OK

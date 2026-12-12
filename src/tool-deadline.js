@@ -1,0 +1,15 @@
+// Development safeguard. Pi's bash timeout is in seconds, not milliseconds.
+export function boundedBashTimeout(requested, remainingMs, {defaultSeconds=30,maxSeconds=120}={}) {
+  if(!Number.isFinite(remainingMs)||remainingMs<1000)return null;
+  const requestedSeconds=Number.isFinite(requested)&&requested>0?requested:defaultSeconds;
+  return Math.max(1,Math.min(requestedSeconds,maxSeconds,Math.floor(remainingMs/1000)));
+}
+
+export const developmentGuidance = [
+  'Copperline execution safeguards: use repository-scoped searches with explicit file paths.',
+  'Do not run bare grep or other commands that wait on stdin. Give bash commands a timeout.',
+  'Keep responses concise to leave room for tool calls within the response limit.',
+  'Read bounded file ranges and narrow search output rather than dumping whole trees.',
+  'Use a fresh scoped copperline_subtask when an independent bounded investigation is useful; supply only necessary context.',
+  'Run focused acceptance checks after edits. A proposal or successful tool call does not prove task success.'
+].join('\n');

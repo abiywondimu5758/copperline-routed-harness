@@ -1,3 +1,7 @@
+# Current status, 2026-12-12
+
+Frozen held-out evaluation is complete: A 1/5, B 0/5, Best 1/5. Historical checkpoint notes below are superseded by RESULTS.md and DEVELOPMENT-REVIEW.md. Post-run fixes pass development tests but have no new held-out performance claim.
+
 # Claims — local integration only
 
 | Claim | Confidence | Evidence | Boundary |

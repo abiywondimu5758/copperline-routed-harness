@@ -7,6 +7,7 @@ import {engines} from './router.js';
 import {SubtaskExecutor} from './subtask-executor.js';
 import {applyProposal} from './scope.js';
 import {GuardedRouter as Router} from './guarded-router.mjs';
+import {boundedBashTimeout,developmentGuidance} from './tool-deadline.js';
 
 export function normalizePiUsage(usage) {
   // Pi's normalized usage.input is uncached input; cacheRead/cacheWrite are separate.
@@ -75,8 +76,17 @@ export default function extension(pi) {
     write({kind:'extension_loaded',piVersion:'1.8.0',execution:config.execution,policyVersion:config.policy.version});
     ctx.ui.setStatus('route','Copperline router ready');
   });
-  pi.on('before_agent_start',()=>{
+  pi.on('before_agent_start',event=>{
     if(!first && !haltReason) reset();
+    return {systemPrompt:(event.systemPrompt??'')+'\n\n'+developmentGuidance};
+  });
+  pi.on('tool_call',event=>{
+    if(event.toolName!=='bash')return;
+    const remainingMs=(config.taskTimeoutMs??600000)-(Date.now()-taskStarted)-1000;
+    const timeout=boundedBashTimeout(event.input.timeout,remainingMs);
+    if(timeout===null)return {block:true,reason:'Task deadline reached before shell execution',terminate:true};
+    event.input.timeout=timeout;
+    write({kind:'tool_deadline',task,toolName:'bash',timeoutSeconds:timeout});
   });
   pi.on('session_compact',()=>{router.compact();write({kind:'cache_reset',reason:'pi_compaction',task});});
   pi.on('turn_start',async(_event,ctx)=>{

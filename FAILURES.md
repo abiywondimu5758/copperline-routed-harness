@@ -1,6 +1,6 @@
 # Failures and prediction scoring
 
-No official held-out task has started. The frozen pre-run predictions are P1=0.05, P2=0.15 and P3=0.02. Outcomes and Brier score are **unscored**, with coverage 0/3. The authored development smokes and deliberately injected missing-file errors predate this prediction window and are not prediction hits.
+Historical pre-run note (superseded by RESULTS.md and the post-evaluation update below): No official held-out task had started. The frozen pre-run predictions are P1=0.05, P2=0.15 and P3=0.02. Outcomes and Brier score are **unscored**, with coverage 0/3. The authored development smokes and deliberately injected missing-file errors predate this prediction window and are not prediction hits.
 
 ## Development/integration issues retained as evidence
 
@@ -12,3 +12,6 @@ The official runner stores first-attempt raw Harbor exceptions, verifier outcome
 
 ## Official infrastructure setup failure, final-v1
 The first A environment built successfully but adapter configure could not find NVM-installed Pi in a fresh shell PATH. No agent execution, inference request or verifier outcome occurred. The original trial and ledger are retained under runs/final-v1. This is an adapter bootstrap failure, not a model pass/fail or a P1/P2/P3 hit. The correction loads the existing NVM environment before each adapter exec; it does not change model, policy, prompt/task data or resource limits. The full comparable matrix will run under final-v2. This setup failure is explicitly excluded from model-performance counts and must remain visible alongside them. Prediction probabilities and their original pre-evaluation commit are unchanged.
+
+## Completed frozen evaluation and post-run development
+All 15 valid task outcomes are now recorded: A 1/5, B 0/5, Best 1/5. Sanitized original evidence was committed as 78b0cb4 before development edits. Inference-free infrastructure failures and replacements remain separately labeled. Six length-terminated A/Best responses supplied counts that the original accounting rejected; two B tasks exhausted their agent timeout while shell commands waited; A Hermes reached the context guard. Other task correctness failures remain failures. See DEVELOPMENT-REVIEW.md for causal boundaries, fixes and separate development validation. No original outcome was overwritten or performance attempt silently retried.
