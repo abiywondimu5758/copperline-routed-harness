@@ -35,3 +35,23 @@ The Git bundle preserves local history and the pre-run prediction commit. FINAL-
 Release validation: 43/43 unit tests and 3/3 offline Harbor A/B/Best fixtures passed, with zero real inference. reports/final-release-check.json records historical evidence verification. The repository publication destination is recorded in PUBLICATION.md; no Tenx submission is performed by publishing.
 
 Before submitting a published commit, run `python3 scripts/verify-submission.py --commit HEAD`. Then verify the same commit exposes `src/extension.js` in GitHub. The grader receives the GitHub link, not a local filesystem path or bundle URL. See SUBMISSION.md.
+
+## Extended technical documentation
+
+For a detailed review, use [docs/README.md](docs/README.md). It explains the complete request lifecycle, worked switch-cost arithmetic, parent/child context contracts, evaluation selection, accounting failure modes, validation boundaries and operating tradeoffs. These explanations accompany the original records; they do not change the measured result.
+
+### Reading paths
+
+- **Grader:** GRADER-GUIDE.md → RESULTS.md → KNOWN_GAPS.md → linked code/tests and raw jobs.
+- **Implementer:** docs/ARCHITECTURE.md → POLICY.md → docs/CONTEXT-AND-SUBTASKS.md → src/ and tests/.
+- **Evaluation reviewer:** docs/EVALUATION-METHODOLOGY.md → RESULTS-ACCOUNTING.md → selected-outcomes.json → each raw verifier job.
+- **Interview preparation:** INTERVIEW-DECISIONS.md → docs/INTERVIEW-STUDY-GUIDE.md → relevant trace and policy line.
+- **Operator:** MEMO.md → docs/OPERATIONS-AND-TRADEOFFS.md → RUNNER.md and the explicit local connection requirements.
+
+### What completeness means here
+
+A complete submission tree is not the same as a complete accounting ledger or a successful benchmark. The root source and required documents are committed and discoverable. The original matrix covers all 15 required pairs. Several original usage ledgers are incomplete, task pass rates are low, and exported v2 has only seven recorded trial metrics. The documentation deliberately retains those distinctions.
+
+### Important configuration distinctions
+
+policy.json is the versioned reference policy; runtime local configuration records resolved zero-price overrides. models.example.json is an illustrative arithmetic/test fixture, not the actual local model registry. evaluation/model-pool.json retains historical provider-price selection material; eligibility.json records the user-reported exception. Per-run configuration and source hashes are authoritative for what a historical trial actually executed.

@@ -19,3 +19,11 @@ Local evaluation now derives safeguard thresholds, trusted sensitive roots, allo
 ## Parent context and experimental flags
 
 The submission defaults do not replace Pi parent context, system prompt or settle behavior. experimentalContextProjection, experimentalCodingGuidance and experimentalVerificationContinuations each require explicit true to activate development behavior. Earlier experimental reruns are archived separately and are not evidence for the default-context release adjustment. See tests/extension.test.js and GRADER-GUIDE.md.
+
+## Rule precedence and interpretation
+
+An engine recommendation is considered only after validating the model pool and advice fields. Trusted scope establishes a minimum tier; observed pressure can raise it. A proposed downgrade must satisfy the clean-turn cooldown and monetary threshold, and incomplete prior usage can hold the current model. A budget stop blocks execution rather than overriding a required floor. Routing-off mode explicitly pins A, with registry selection checked before the mode change is announced.
+
+The reference thresholds are two failed commands, one failed test or three no-progress turns for pressure, and three clean progress turns for downgrade eligibility. The conservative engine's five-clean-turn advice condition is an engine choice, not a relaxation of policy. The signals engine and policy therefore remain separable.
+
+A confidence of 0.9 is an advice value, not a measured 90% patch-success probability. A latency target is not a guaranteed completion SLA. A child budget is a forecast allocation, not an exact invoice cap. See [docs/SWITCH-ECONOMICS.md](docs/SWITCH-ECONOMICS.md) and [docs/OPERATIONS-AND-TRADEOFFS.md](docs/OPERATIONS-AND-TRADEOFFS.md) for worked consequences.

@@ -1,55 +1,59 @@
-# Harbor A/B/Best runner
+# Harbor runner: current operation and evidence
 
-## Current state
+## Status and source boundary
 
-The runner and Pi subclass are implemented and passed the authored offline A/B/Best integration fixture. No official task has been downloaded, opened or executed by this runner. Real local Ollama tool/subtask/adaptive development tests remain separate evidence. Local eligibility is awaiting the coordinator; execution is disabled by default. Nothing is submitted or published.
+The original A/B/Best matrix has been run and retained. Completed post-development v1 is a separate exposed-task repeat. Exported v2 is partial with seven recorded metrics, and its active/unstarted remainder is not a completed matrix. The public repository contains this snapshot; it is not a live mirror of any continuing background run. Eligibility is approved according to the user-reported coordinator exception in evaluation/eligibility.json.
 
-## Commands
+The documentation distinguishes the current release default from older measured revisions. The release disables experimental parent-context transformations by default. No original or repeated quality result is relabeled as a result from that final adjustment. No new inference is required to read or validate this submission.
 
-Use the pinned Python 3.13 environment with Harbor 0.28.0 from requirements-harbor.lock. Pi installation is container-only and pinned to 1.8.0. Install the Copperline Pi package with `sh /copperline/scripts/install-plugin.sh` inside the pinned container.
+## Pinned components
 
-Read-only plan, no task downloads or inference:
+Use Harbor 0.28.0 from requirements-harbor.lock and Pi 1.8.0 installed inside the Dockerfile.pi container. Historical reports identify the Python/image versions used for their particular runs. The evaluation subclass is copperline_harbor.evaluation:CopperlineEvaluationPi, built on Harbor's upstream installed Pi adapter. Fixture-specific adapter reports describe their own tested integration revisions.
 
-```bash
-.venv/bin/python scripts/harbor-matrix.py --plan --configuration all --ids-file HELDOUT.md
-```
-
-Authored integration fixture only, with every task container using network_mode:none and scripted native responses; no real inference:
+## Read-only planning
 
 ```bash
-.venv/bin/python scripts/harbor-matrix.py --fixture
+python scripts/harbor-matrix.py --plan --configuration all --ids-file HELDOUT.md
 ```
 
-Future official execution command, **do not run while awaiting approval**:
+This builds the planned configuration without inference. It is not a new evaluation. A, B or Best can be selected by --configuration. The runner rejects an IDs file whose bytes differ from the unchanged shared HELDOUT.md. Read its output as a plan, not evidence that every planned trial succeeded.
+
+## Offline integration fixture
 
 ```bash
-.venv/bin/python scripts/harbor-matrix.py --execute --authorize-heldout --configuration all --ids-file HELDOUT.md --run-id final-v1
+python scripts/harbor-matrix.py --fixture
 ```
 
-The future command additionally requires evaluation/eligibility.json to contain the actual coordinator approval and source, unchanged committed predictions and held-out IDs, a clean reviewed source commit, and COPPERLINE_PRIVATE_CONFIG pointing to a mode-0600 connection file outside this repository and outputs. No private endpoint belongs in a command recorded in the repository. The current eligibility file is deliberately not approved.
+This runs the authored A/B/Best integration fixture in Docker with scripted model responses and no real inference. Docker and the pinned Harbor Python dependencies must already be available. Fixture outcomes belong in reports/, not in the original benchmark table. Network-none applies to the authored fixture, not a claim that every benchmark task runs without its own required environment networking.
 
-`--configuration A`, `B` or `Best` selects a batch within the same full matrix. `--resume` with the same run ID can continue not-yet-started pairs under the exact recorded source commit and parameters. It never silently re-runs an already started pair, including an uncertain interrupted first attempt. Such an incomplete attempt requires explicit review and remains incomplete; this is not a retry/best-of-N system.
+## A new post-development round
 
-## Configuration and execution integrity
+```bash
+python scripts/run-post-development-matrix.py --execute --run-id post-development-v3 --parameters-file post-development-v2-configurations.json
+```
 
-- A pins Qwen3.8 27B with Pi high effort, which maps to native Qwen think:true. B pins GPT-OSS 20B at low effort. Best enables the named signals engine over the same pool. No harness-level model selection replaces the Pi router.
-- Safeguards are derived from versioned policy.json with explicit zero-charge local overrides; both policy/config hashes are recorded. Common bounds are versioned in evaluation/configurations.json: 16K context, 2048 output tokens per reply, 128 calls per task, 30-minute task timeout, one trial at a time, one sample, no automatic retries and zero paid API prices. These limits are not a claim of benchmark-optimal settings. Source/model/policy changes must be committed and predictions revised before any first official run if their conditional configuration changes.
-- After all execution gates pass, resolve only the five exact task packages once and save immutable content hashes. Reuse those hashes across A/B/Best. Do not substitute tasks or modify official tests. This resolution/download code has not been invoked on the official IDs.
-- The general adapter installs/verifies pinned Pi inside each Harbor task environment, uploads the extension and starts an isolated loopback usage gateway. The upstream Harbor Pi run/session/trajectory conversion is retained. Private connection data is supplied to the gateway process, not a checked-in JobConfig or Pi registry. Children get dummy loopback credentials only. This is not a separate OS secret sandbox against a hostile parent process in the same container.
-- Trusted scope is derived from the workspace directory/file inventory, never task prose. Parent scope classification can inspect tracked file paths; child scope evidence is restricted to its allowed paths. Empty/unknown scope conservatively requires the stronger tier. Child snapshots retain the documented size/symlink limits.
-- The single coordinator serializes requests and verifies unload before loading a different model. Each trial releases its owned model before another trial starts. It refuses unrelated resident models and never unloads them. It does not reserve the server against other external users.
-- Preserve official task environment/network requirements. The runner does not weaken them to work around Docker Desktop's unsupported dynamic egress controls. A task-specific image, platform, dependency installation or network-policy incompatibility can still prevent execution on this host. Only the authored environment has been exercised; this must be checked before making a final readiness claim.
+This is a real-inference reproduction command, not an instruction executed during documentation preparation. It requires the external private connection file, server availability, empty verified residency, reviewed committed source and an unused round ID. If v3 already exists, deliberately choose a later accepted run ID. Do not reuse an existing directory to overwrite failed evidence.
 
-## Outputs and metrics
+The post-development runner iterates all three configurations over the same five IDs, keeps concurrency at one and disallows automatic retries. The parameters file is resolved only under evaluation/. The initial execution manifest records source and parameter hashes. --resume only continues a compatible recorded run under the exact asserted revision/parameters; it does not turn the exported snapshot into a compatible run on arbitrary new source.
 
-Each authorized matrix gets runs/RUN_ID/execution.json and an append-only task_started/task_finished/task_error ledger. A task_started record containing the prediction and source commits is flushed before Job.create. Raw Harbor results, original verifier outcomes, parent/child receipts, residency logs and model inventories are retained. Per-task decision traces are copied to traces/RUN_ID. API cost and token accounting are reconciled from raw gateway journals across parent and child, not Harbor's parent-only aggregate.
+The original first-run entry point remains available in scripts/harbor-matrix.py for inspection. Do not rerun it under the historical final-v1 ID or characterize exposed tasks as new blind evidence.
 
-Per-task metrics include verifier reward, exception type, model mix, uncached/cached/total input and output, cache-hit rate when known, zero-price category costs, median gateway request latency, task/agent wall time, logical switches, physical model handoffs and fresh-context assignments. Full request latency includes inventory verification, unload/load and transport, excluding task tool execution. Unknown values remain null. Cost per passed task is undefined if no task passes.
+## Configuration interpretation
 
-RESULTS.md is generated only after the exact 15 first-attempt pairs have complete verifier/accounting/cleanup evidence. The table includes pass counts, cost/pass, cache-hit rate, median call latency, median task wall time and logical/physical switches, with a second paid-price category table and per-task JSON. It explicitly lists tasks where Best fails and A passes. Fixture/development tasks never enter RESULTS.md. Incomplete or errored attempts are retained and cannot be replaced by selected successful retries.
+Original A uses Qwen with its fixed baseline effort; original B uses GPT-OSS with its recorded fixed effort; Best uses signals under policy. Later post-development parameters can differ, including B's effort floor, so use each execution manifest rather than assuming all rounds are identical.
 
-## Privacy and provenance
+Recorded common limits include a 16k local context window, output cap, request cap, task timeout, single sample, no paid fallback and serial residency. Limits are configuration choices, not proofs they are optimal for the benchmark. policy.json is resolved with explicit local zero-fee overrides; its reference dollar budget is not authority to spend money.
 
-Run `.venv/bin/python scripts/privacy-check.py --scrub` and then its audit before staging or packaging. Redacted evidence hashes are computed after redaction. Measurements are preserved; personal path prefixes and deployment identifiers are replaced. See PRIVACY.md. The package generator performs the same scrub/audit and excludes private configs, credentials, tool environments and Git internals.
+## Raw artifact structure
 
-Prediction provenance is the genuine local commit referenced by evaluation/heldout-manifest.json. The runner verifies ancestry and byte-identical PREDICTIONS.md, prediction JSON and HELDOUT.md against that commit. It also compares the exact initial ID list. Git author metadata uses a project pseudonym. No Git remote has been configured or pushed.
+Each round records execution.json and an append-only ledger. Started, finished and error events preserve ordering. Each completed pair has metrics and a raw Harbor job with verifier outputs and agent/runtime artifacts. traces/ contains exported decision JSONL where recorded. The original selected-outcomes.json resolves setup-recovery locations explicitly.
+
+A task receipt is not the verifier. Raw native usage and request identities are checked separately from reward. Incomplete receipts remain incomplete even when the verifier supplies a definite task result. A cleanup failure remains visible even if a later independent reconciliation observes empty residency.
+
+## Privacy and integrity
+
+Private settings are read from a restricted file outside the repository. No private endpoint is required in a checked-in command. Never scrub a live run tree concurrently with its writer. Perform redaction in an isolated finished export, then audit and hash it. The published snapshot omits specified auth.json artifacts; its frozen evidence check makes that exact exception visible and still requires all other hashes to match.
+
+Before publishing a new source revision, run python3 scripts/verify-submission.py --commit HEAD. This validates the repository tree and evidence without inference. The publication workflow additionally audits reachable history and verifies public source access. Neither a push nor a passing local checker submits anything to Tenx.
+
+See docs/VALIDATION-AND-REPRODUCTION.md and docs/EVALUATION-METHODOLOGY.md for the interpretation limits of each check.

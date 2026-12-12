@@ -45,3 +45,7 @@ A and Best each passed only the FuseSoC task. Equal pass counts are not proof of
 ## Why cost per pass is limited
 
 For A and Best, the observed deployment API fee divided by one passed task is $0. For B, zero passes makes cost per pass undefined. Cached-input, uncached-input and output fee components are all $0 because local inference was not billed by a provider. Missing token attribution still prevents reliable token-efficiency and cache-hit comparisons. Hardware, electricity, engineering effort and server opportunity cost are not included. Published rates are historical comparison prices, not a local invoice or a measured financial saving.
+
+## Why unknown partitions are not silently filled
+
+A partial request subtotal can be useful for debugging but cannot support a complete cache-hit denominator. Similarly, an observed zero local fee does not determine how many tokens were generated. The accounting supplement therefore keeps deployment fee facts separate from provider-usage completeness. Detailed request identity, seal behavior and failure attribution are described in [docs/ACCOUNTING-AND-FAILURES.md](docs/ACCOUNTING-AND-FAILURES.md).

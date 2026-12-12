@@ -85,3 +85,5 @@ Sample explanation: I applied the recorded policy rule to the trusted scope and 
 ## Broader questions
 
 Parent context remains Pi-owned by default; children start from explicit written specs and snapshots. Hidden thinking is not guaranteed portable across models. Cache warmth is model-specific and is reset after compaction. A scope floor can overrule economy advice. Unknown receipt accounting cannot be treated as zero token use. Original Best did not exhibit actual handoffs; controlled development did, but it is different evidence.
+
+For deeper follow-up questions, read [docs/INTERVIEW-STUDY-GUIDE.md](docs/INTERVIEW-STUDY-GUIDE.md). It connects the five exact sampled records to policy precedence, counterfactual limits, context integrity, prediction coverage and benchmark interpretation.

@@ -90,3 +90,7 @@ The controlled authored real-model smoke recorded frontier to economy at decisio
 ## Evidence finding versus model quality
 
 The original grade problems included missing support, stale evidence and insufficient interview coverage. This package addresses those presentation risks with direct links, version distinctions, raw outcomes, explicit unknowns and a multi-criterion interview guide. It cannot turn failed verifier outcomes into passes. Detail improves assessability only when it identifies real evidence and consequences. A target score of 80 is an aspiration, not a measured property of this package.
+
+## Extended explanations available for deeper review
+
+[docs/README.md](docs/README.md) indexes the technical companion documents. They expand request lifecycle, precise cost categories and worked examples, context contracts, accounting failure modes, evaluation methodology, reproducibility and operational consequences. Mandatory short-form DESIGN.md and MEMO.md remain concise. Frozen PREDICTIONS.md, HELDOUT.md, original raw evidence and historical reports are not rewritten for presentation.

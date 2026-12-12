@@ -16,3 +16,7 @@
 This is an honest deadline package, not a claim that all brief goals or rubric maxima are achieved. No submission or publication was performed.
 
 Detailed source, test and trace references for each criterion: [GRADER-GUIDE.md](GRADER-GUIDE.md). Repository-root discoverability and exact-commit checks: [PORTAL-SUBMISSION-CHECKLIST.md](PORTAL-SUBMISSION-CHECKLIST.md) and `python3 scripts/verify-submission.py --commit HEAD`.
+
+## Reading this checklist correctly
+
+The checklist maps evidence to requirements; it is not a self-awarded grade. A mechanism can be implemented while a performance objective remains unproven. A complete repository can contain incomplete accounting. The visible portal labels and the saved full brief are both discussed in GRADER-GUIDE.md without inventing unseen rubric details. Extended explanations and their limits are indexed in docs/README.md.

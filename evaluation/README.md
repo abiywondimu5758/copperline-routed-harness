@@ -1,25 +1,25 @@
-# Selected evaluation pool — not enabled for live execution
+# Evaluation configuration and historical price material
 
-A: Qwen 3.8 27B, Cerebras, high reasoning. B: GPT-OSS 20B, Groq, low reasoning. Best: signals engine over this same pool. These are the selected candidates, not an empirically proven best pair. Qwen is selected for its documented agentic coding and tool-use focus; GPT-OSS 20B supplies a smaller reasoning/tool-use baseline. Both use OpenAI-compatible APIs, which avoids a second native-protocol adapter. Confirm effort translation and tool calls before freezing the evaluation.
+## Actual execution
 
-Published standard rates per million text tokens: A input $0.99 / output $1.49; B input $0.17 / output $0.36. Input spread 5.8235×, output spread 4.1389×. Providers and model authors both differ. These reference rates establish the nominal spread; actual free/trial cash costs must be recorded separately. Zero divided by zero is not a price spread. No savings or quality results are claimed.
+The recorded comparison ran Qwen3.8 27B and GPT-OSS 20B locally through Ollama, not through paid hosted APIs. Actual API fees were zero; hardware and electricity were unmeasured. evaluation/eligibility.json records the user's confirmation that the coordinator approved different local model authors for the provider requirement and published reference prices for the three-times comparison. The direct coordinator message was not independently captured.
 
-Cerebras requires an active promotional trial. Its pricing page says adding a payment method grants $5 for 30 days, without automatic paid enrollment; access pauses at expiry/exhaustion unless PayGo credits are separately purchased. Do not add a payment method or purchase credits automatically. Groq must remain on Free. Verify both accounts before any inference, and stop at exhaustion/429 rather than upgrading or falling back. Keys are absent from the current environment. Do not put keys in this package or chat.
+A and B pin their baseline models; Best uses the named signals engine. evaluation/configurations.json describes the original common bounds. Post-development configuration files describe subsequent exposed-task rounds. Their efforts or other settings must not be assumed identical to the original cohort. Per-run manifests and resolved runtime policy are the authority for what was executed.
 
-`model-pool.json` is the authoritative selection record and gate list. `pi-models.staged.json` is a Pi provider-registry template, not an execution config. Its cost fields use list rates. Cache prices have not been verified: registry cache fields conservatively use the full input rate and do not claim discounts. Pool cache fields stay null until verified; no TTL warming claim is enabled. Do not feed this template directly to the current fixture-only extension.
+## Historical selection material
 
-Live integration is still required: hosted paid/free-provider execution remains blocked; the separate local Ollama transport now supports parent/child development runs; the existing Harbor adapter is a fixture adapter. Keeping those blocks preserves the zero-spend requirement. A JSON flag alone does not prove a provider account cannot bill. A real launcher must verify account access, isolate credentials behind the gateway, enforce the exact pool, and retain provider usage receipts. No held-out tasks have been run.
+model-pool.json and pi-models.staged.json preserve the earlier hosted selection and registry template. Their “not enabled” staging labels refer to that hosted candidate stage, not to whether the later local evaluation occurred. They are not the live local server registry. Do not copy staged hosted keys or provider settings into a zero-spend execution environment.
 
-Groq currently publishes 8K tokens/minute and 200K tokens/day for this model on Free, despite a 131K model context. A single large prompt can exceed this allowance. Set scheduling from account limits; do not bypass limits or label truncated tasks equivalent to the shared evaluation. Cerebras trial Qwen has 64K context. Trial balance and real task token demand may prevent completion at zero spend; disclose incomplete runs.
+The archived selection rates were A input $0.99/M and output $1.49/M, versus B input $0.17/M and output $0.36/M. These imply approximately 5.8235 times input and 4.1389 times output spread. They are historical selection values, not a fresh price quote, measured local cost or provider invoice. Actual zero-versus-zero API fees do not define a price ratio.
 
-Rejected alternatives: Gemini 2.5 Flash-Lite has attractive rates but Google now limits access to prior active users, so it is not a reliable new-account choice. Newer Google Flash-Lite / Groq pairs did not establish a 3× spread on both input and output. Two Groq-hosted models would not satisfy two inference providers.
+The original source references are preserved in model-pool.json. This README makes no claim that those hosted offerings, limits or trial terms remain current. Hosted inference is not needed to inspect or reproduce the offline checks, and no paid fallback is authorized.
 
-Run `node scripts/check-evaluation-pool.mjs` for an offline selection check. This does not contact providers, install credentials, or certify live readiness.
+## Frozen evaluation inputs
 
-Sources checked 2026-12-11:
-- https://inference-docs.cerebras.ai/models/qwen-3.8-27b.md
-- https://www.cerebras.ai/pricing
-- https://console.groq.com/docs/models
-- https://console.groq.com/docs/rate-limits
-- https://console.groq.com/docs/billing-faqs
-- https://aistudio.google.com/docs/models/gemini-2.5-flash-lite
+heldout-manifest.json fixes the exact five shared task IDs and the prediction commit. predictions.json and root PREDICTIONS.md preserve the original three probabilities and their event definitions. They must not be rewritten after viewing task outcomes. HELDOUT.md is likewise byte-checked against its pre-run version.
+
+Original outcomes are selected explicitly in runs/final-v2/selected-outcomes.json. Completed post-development v1 and partial v2 are separate evidence. Read root RESULTS.md, RESULTS-ACCOUNTING.md and docs/EVALUATION-METHODOLOGY.md for denominators, unknown usage and the limits of comparison.
+
+## Reproduction and interpretation
+
+Run the offline submission checker before publishing. A real matrix run requires the pinned Harbor/Pi environment, external private local connection settings and a fresh explicit round ID. A planning command or a JSON approved flag is not evidence that an execution succeeded. Native journals, verifier output, cleanup and exact source revision must support any resulting claim.

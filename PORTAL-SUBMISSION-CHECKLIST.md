@@ -17,3 +17,7 @@ Suggested note, after publication:
 Do not assert a complete v2 matrix or an 80+ expected grade. Interview explanations must agree with recorded evidence.
 
 Publication destination: https://github.com/abiywondimu5758/copperline-routed-harness. Use the final remotely verified commit, which may be newer than an earlier ZIP snapshot.
+
+## Final evidence review before Preview
+
+Read the repository at the exact commit you intend to submit. Confirm root src/ files, the grader guide, original result manifest and known gaps are visible. Check that any supporting note uses the same commit and still calls v2 partial. The interview should explain actual recorded choices and limitations rather than the behavior of an unrelated fixture. Extended study material is indexed in docs/README.md. A polished attachment cannot compensate for an inaccessible or incorrect GitHub link.

@@ -14,3 +14,9 @@
 Privacy export: per-run auth.json files are excluded. The original frozen manifest still identifies their hashes; all other frozen evidence bytes are unchanged. These deployment auth artifacts are not required verifier evidence.
 
 Reproduction integrity checks permit only the exact omitted auth.json paths listed in reports/final-release-check.json to be absent. All other frozen file hashes remain mandatory; existing auth files must still match their recorded hash.
+
+## Consequences for use and grading
+
+The practical consequence of low pass rates is that the system cannot currently be recommended as a demonstrated quality improvement. Missing usage evidence limits cache and cost-efficiency assessment even where a task passes. Lack of original handoffs limits conclusions about routing decisions under benchmark pressure. Exposed-task repeats limit claims of independent generalization. The final context-default adjustment has bounded integration evidence, not its own complete quality evaluation.
+
+More documentation makes these limitations discoverable; it does not erase them. The extended evaluation and operations documents explain which new evidence would be needed to change the conclusion. No specific submission score is warranted by document length alone.

@@ -33,3 +33,7 @@ Best and A passed the same single FuseSoC task. Best did not improve quality or 
 Completed post-development v1 is separate in `POST-DEVELOPMENT-RESULTS.md`: A 1/5, B 0/5, Best 1/5. Partial v2 is separate in `PARTIAL-V2.md`. Neither is an independent blind evaluation.
 
 Detailed per-task token completeness, observed model mix and cost interpretation: [RESULTS-ACCOUNTING.md](RESULTS-ACCOUNTING.md).
+
+## Interpretation discipline
+
+This table describes the recorded original cohort only. Best's equality with A on one passing task is not a statistically established equivalence, and B's zero passes makes its cost-per-pass denominator zero. Delivered-call timing is not an all-attempt latency metric. A complete task outcome does not imply a complete token ledger. See [docs/EVALUATION-METHODOLOGY.md](docs/EVALUATION-METHODOLOGY.md) for cohort boundaries, selection and denominator definitions.

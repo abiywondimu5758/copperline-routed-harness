@@ -11,3 +11,5 @@ Fresh-context subtasks require a written spec, explicit supplied context and all
 The Ollama gateway uses local models only, serializes work, unloads the resident model and verifies empty residency before a different model loads. It records native counts plus a request journal and final accounting seal. It cannot exclude another server user's workloads. Published reference prices are separate from actual zero local API spend.
 
 Harbor uses pinned upstream Pi with the Copperline adapter inside the task container. The adapter loads the extension before the runtime task and preserves raw verifier results. Original, repeated-development and partial evidence are kept distinct. Model parser failures, incomplete accounting and weak benchmark performance remain limitations, not successes.
+
+Extended architecture, lifecycle and context discussion: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CONTEXT-AND-SUBTASKS.md](docs/CONTEXT-AND-SUBTASKS.md) and [docs/SWITCH-ECONOMICS.md](docs/SWITCH-ECONOMICS.md). This concise document remains within the brief's two-page intent.
