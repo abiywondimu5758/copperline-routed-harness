@@ -1,0 +1,9 @@
+# Targeted primary-source check
+
+This check opens the primary extension and cache documents named in the supplied brief. It does not certify all references, establish their historical contents on 5 December, or substitute latest docs for pinned Pi 1.8.0 runtime tests.
+
+- [Pi extension documentation](https://docs.pi.dev/latest/extensions): describes setModel as changing the current session, recording that choice in session history, and returning false when authentication is unavailable. It distinguishes that from changing defaults for new sessions. The turn_start event is documented per turn. This supports checking model selection before a call; the repository's actual pinned-version fixtures remain the timing evidence.
+- [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): documents different cache lifetimes and model-specific read multipliers. Five-minute writes have a 1.25-times base-input multiplier and one-hour writes a 2-times multiplier; read pricing has model exceptions. The brief's example ratios must not be hardcoded as universal provider facts. This service was not used for the local evaluation, so its rates do not become actual paid costs here.
+- [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md): describes reuse of an unchanged rendered prefix and identifies settings and tool changes that can affect it. It explains that effort changes require supported model-specific mechanisms to retain reuse. This reinforces two disclosed gaps: token-length/TTL tracking is not a prefix-identity proof, and effort/cache behavior for local GPT-OSS cannot be inferred from another model's API documentation.
+
+No new provider inference or account enrollment was performed. These are documentation observations, not an experiment establishing local cache behavior or a refreshed reference-price pool.
