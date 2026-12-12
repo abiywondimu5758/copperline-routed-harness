@@ -1,0 +1,59 @@
+{
+  "configuration": "Best",
+  "taskId": "olofk__fusesoc-776_interface",
+  "integrityComplete": true,
+  "reward": 1.0,
+  "passed": true,
+  "exceptionType": null,
+  "accountingComplete": true,
+  "inputTokens": 126416,
+  "outputTokens": 2807,
+  "cachedInputTokens": 118737,
+  "uncachedInputTokens": 7679,
+  "cacheHitRate": 0.9392561068219213,
+  "paidApiCostUsd": 0,
+  "paidApiCostBreakdown": {
+    "uncachedInput": 0,
+    "cachedInput": 0,
+    "cacheWrite": 0,
+    "output": 0
+  },
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    17812,
+    3845,
+    5578,
+    6570,
+    8007,
+    4918,
+    4928,
+    4798,
+    4123,
+    4147,
+    6242,
+    4439,
+    5550,
+    4148,
+    6554,
+    4634,
+    4433,
+    3501,
+    8134
+  ],
+  "medianLlmCallSeconds": 4.918,
+  "taskWallSeconds": 286.076579,
+  "agentWallSeconds": 136.014831,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "qwen3.8:27b": 19
+  },
+  "rawJob": "runs/final-v2/Best-olofk__fusesoc-776_interface",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "80c28c0c9b33a2e20dc2b98f64576a5f877fb9a6306769ef86d56ded735a2974"
+}

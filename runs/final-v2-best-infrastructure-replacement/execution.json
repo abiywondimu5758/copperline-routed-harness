@@ -1,0 +1,9 @@
+{
+  "configuration": "Best",
+  "taskId": "copier-org__copier-2646",
+  "reason": "Original failed during setup before agent execution or inference during private connection interruption; retained unchanged. Restored metadata and empty residency verified.",
+  "repositoryCommit": "6822a3a032cf4848bc91c781890b7c5bf6e9a177",
+  "parametersSha256": "7a939eb708c1a3d9914a22701640579554ac4c159126fae2c0667a08f1ee780a",
+  "originalMetrics": "runs/final-v2/Best-copier-org__copier-2646.metrics.json",
+  "startedAt": "2026-12-12T05:30:29.674024+00:00"
+}

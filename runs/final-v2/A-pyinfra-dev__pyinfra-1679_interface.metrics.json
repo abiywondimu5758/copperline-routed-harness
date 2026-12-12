@@ -1,0 +1,42 @@
+{
+  "configuration": "A",
+  "taskId": "pyinfra-dev__pyinfra-1679_interface",
+  "integrityComplete": false,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": false,
+  "inputTokens": 41200,
+  "outputTokens": 3354,
+  "cachedInputTokens": 33240,
+  "uncachedInputTokens": null,
+  "cacheHitRate": null,
+  "paidApiCostUsd": null,
+  "paidApiCostBreakdown": null,
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    18741,
+    11508,
+    4664,
+    16304,
+    12544,
+    31588,
+    24619
+  ],
+  "medianLlmCallSeconds": 16.304,
+  "taskWallSeconds": 355.947008,
+  "agentWallSeconds": 129.851244,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "qwen3.8:27b": 7
+  },
+  "rawJob": "runs/final-v2/A-pyinfra-dev__pyinfra-1679_interface",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "2860ffeb09c66c8eab4abc61586f1714d9eee732810fa1b67fe84319c354720c"
+}

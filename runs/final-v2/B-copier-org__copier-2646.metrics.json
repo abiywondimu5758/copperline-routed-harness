@@ -1,0 +1,32 @@
+{
+  "configuration": "B",
+  "taskId": "copier-org__copier-2646",
+  "integrityComplete": false,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": false,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "cachedInputTokens": 0,
+  "uncachedInputTokens": null,
+  "cacheHitRate": null,
+  "paidApiCostUsd": null,
+  "paidApiCostBreakdown": null,
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [],
+  "medianLlmCallSeconds": null,
+  "taskWallSeconds": 244.052798,
+  "agentWallSeconds": 25.141936,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {},
+  "rawJob": "runs/final-v2/B-copier-org__copier-2646",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "b9e9095fa2a98f3aff3eee4990dd1015a81f9bedba73f9f462f426e725c39629"
+}

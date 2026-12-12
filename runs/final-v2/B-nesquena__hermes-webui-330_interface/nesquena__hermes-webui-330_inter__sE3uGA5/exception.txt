@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 664, in _prepare
+    await self._setup_agent()
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py", line 1931, in _setup_agent
+    await asyncio.wait_for(
+    ...<2 lines>...
+    )
+  File "<PROJECT_ROOT>/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1197, in setup
+    await self.configure(environment)
+  File "<PROJECT_ROOT>/copperline_harbor/evaluation.py", line 53, in configure
+    await self.exec_as_agent(environment,command='node -e '+shlex.quote(wait))
+  File "<PROJECT_ROOT>/copperline_harbor/evaluation.py", line 25, in exec_as_agent
+    return await super().exec_as_agent(environment,command=bootstrap+command,env=env,cwd=cwd,timeout_sec=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; node -e 'const fs=require("fs");let n=0;const t=setInterval(()=>{if(fs.existsSync('"'"'/logs/agent/copperline/startup-error.json'"'"'))process.exit(1);if(fs.existsSync('"'"'/logs/agent/copperline/ready'"'"')){clearInterval(t);process.exit(0);}if(++n>400)process.exit(1);},50);'
+stdout: None
+stderr: None

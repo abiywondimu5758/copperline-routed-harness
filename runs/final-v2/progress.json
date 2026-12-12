@@ -1,0 +1,35 @@
+{
+  "status": "blocked_private_tunnel_unreachable_again",
+  "updatedAt": "2026-12-12T01:30:25.287276+00:00",
+  "sourceCommit": "6822a3a032cf4848bc91c781890b7c5bf6e9a177",
+  "completedVerifierOutcomes": 12,
+  "requiredPairs": 15,
+  "configurationResults": {
+    "A": {
+      "completed": 5,
+      "passed": 1
+    },
+    "B": {
+      "completed": 5,
+      "passed": 0
+    },
+    "Best": {
+      "completed": 2,
+      "passed": 0
+    }
+  },
+  "modelInferenceSpendUsd": 0,
+  "remainingBestTasks": [
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+  ],
+  "infrastructureFailuresRetained": [
+    "final-v1 A bootstrap before inference",
+    "final-v2 B Hermes tunnel startup before inference; replacement labeled separately",
+    "final-v2 Best Copier startup before inference; no replacement yet"
+  ],
+  "noPerformanceRetries": true,
+  "currentResidency": "unverified while private endpoint unreachable",
+  "cashBasis": "local model inference only; hardware and electricity unmeasured"
+}

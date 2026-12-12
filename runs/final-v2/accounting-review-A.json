@@ -1,0 +1,126 @@
+{
+  "status": "post-run observation only; no source or evaluation parameter changes",
+  "finding": "Three length-terminated responses supplied native counts but localReceipt rejected their receipt. Preserve original metrics and report native observed totals separately; no savings claim.",
+  "evidence": [
+    "src/ollama-gateway.mjs localReceipt requires done_reason stop",
+    "raw nativeCounts journals",
+    "Pi assistant stopReason metadata"
+  ],
+  "rows": [
+    {
+      "taskId": "sigma67__ytmusicapi-909_interface",
+      "verifierReward": 0.0,
+      "gatewayAccountingComplete": false,
+      "assistantStopReasons": [
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "length"
+      ],
+      "rawNativeObservedInputTokens": 53468,
+      "rawNativeObservedOutputTokens": 3120,
+      "incompleteReceiptIds": [
+        "ollama-9"
+      ],
+      "reconciledInputTokens": 45046,
+      "reconciledOutputTokens": 1072
+    },
+    {
+      "taskId": "pyinfra-dev__pyinfra-1679_interface",
+      "verifierReward": 0.0,
+      "gatewayAccountingComplete": false,
+      "assistantStopReasons": [
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "length"
+      ],
+      "rawNativeObservedInputTokens": 52542,
+      "rawNativeObservedOutputTokens": 4305,
+      "incompleteReceiptIds": [
+        "ollama-7"
+      ],
+      "reconciledInputTokens": 41200,
+      "reconciledOutputTokens": 3354
+    },
+    {
+      "taskId": "nesquena__hermes-webui-330_interface",
+      "verifierReward": 0.0,
+      "gatewayAccountingComplete": true,
+      "assistantStopReasons": [
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "aborted"
+      ],
+      "rawNativeObservedInputTokens": 28991,
+      "rawNativeObservedOutputTokens": 862,
+      "incompleteReceiptIds": [],
+      "reconciledInputTokens": 28991,
+      "reconciledOutputTokens": 862
+    },
+    {
+      "taskId": "olofk__fusesoc-776_interface",
+      "verifierReward": 1.0,
+      "gatewayAccountingComplete": false,
+      "assistantStopReasons": [
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "length"
+      ],
+      "rawNativeObservedInputTokens": 98089,
+      "rawNativeObservedOutputTokens": 2511,
+      "incompleteReceiptIds": [
+        "ollama-11"
+      ],
+      "reconciledInputTokens": 85813,
+      "reconciledOutputTokens": 2486
+    },
+    {
+      "taskId": "copier-org__copier-2646",
+      "verifierReward": 0.0,
+      "gatewayAccountingComplete": true,
+      "assistantStopReasons": [
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "toolUse",
+        "stop"
+      ],
+      "rawNativeObservedInputTokens": 132262,
+      "rawNativeObservedOutputTokens": 3925,
+      "incompleteReceiptIds": [],
+      "reconciledInputTokens": 132262,
+      "reconciledOutputTokens": 3925
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"kind":"residency_before","at":1797012870950,"models":[],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797012870951,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797012881544,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797012883502,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797012883503,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797012885186,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797012886885,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797012886885,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797012887838,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797012889864,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797012889865,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797012891439,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"residency_before","at":1797012893224,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"requestedModel":"gpt-oss:20b"}
+{"kind":"generation_start","at":1797012893225,"model":"gpt-oss:20b"}
+{"kind":"generation_end","at":1797012894282,"models":[{"name":"gpt-oss:20b","digest":"f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe","sizeVram":19154337783,"contextLength":16384}],"model":"gpt-oss:20b"}
+{"kind":"cleanup_residency","at":1797014666165,"models":[]}

@@ -1,0 +1,48 @@
+{
+  "configuration": "B",
+  "taskId": "sigma67__ytmusicapi-909_interface",
+  "integrityComplete": true,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": true,
+  "inputTokens": 36921,
+  "outputTokens": 1773,
+  "cachedInputTokens": 30526,
+  "uncachedInputTokens": 6395,
+  "cacheHitRate": 0.826792340402481,
+  "paidApiCostUsd": 0,
+  "paidApiCostBreakdown": {
+    "uncachedInput": 0,
+    "cachedInput": 0,
+    "cacheWrite": 0,
+    "output": 0
+  },
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    12537,
+    2955,
+    2818,
+    4342,
+    3131,
+    3027,
+    2725,
+    15203
+  ],
+  "medianLlmCallSeconds": 3.079,
+  "taskWallSeconds": 267.416967,
+  "agentWallSeconds": 56.304771,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "gpt-oss:20b": 8
+  },
+  "rawJob": "runs/final-v2/B-sigma67__ytmusicapi-909_interface",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "b07ceeb9a15e5d97f595e7711862045e0a2943e248f298c897a0844006782f85"
+}

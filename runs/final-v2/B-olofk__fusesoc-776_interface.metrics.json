@@ -1,0 +1,40 @@
+{
+  "configuration": "B",
+  "taskId": "olofk__fusesoc-776_interface",
+  "integrityComplete": false,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": "AgentTimeoutError",
+  "accountingComplete": false,
+  "inputTokens": 18933,
+  "outputTokens": 234,
+  "cachedInputTokens": 13977,
+  "uncachedInputTokens": null,
+  "cacheHitRate": null,
+  "paidApiCostUsd": null,
+  "paidApiCostBreakdown": null,
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    13231,
+    3484,
+    2608,
+    3561,
+    2803
+  ],
+  "medianLlmCallSeconds": 3.484,
+  "taskWallSeconds": 1964.932546,
+  "agentWallSeconds": 1804.177749,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "gpt-oss:20b": 5
+  },
+  "rawJob": "runs/final-v2/B-olofk__fusesoc-776_interface",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "0af8bb8b379bd40b04790b7551aa7ac615be9ad33f13b1d81ac106ef6b8d7dd7"
+}

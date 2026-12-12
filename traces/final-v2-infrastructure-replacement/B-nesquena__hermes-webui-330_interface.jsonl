@@ -1,0 +1,2 @@
+{"kind": "extension_loaded", "piVersion": "1.8.0", "execution": "ollama-local", "policyVersion": "0.1.0-ollama-zero-1"}
+{"kind": "decision_preflight", "task": 1, "id": 1, "model": "economy", "rule": "routing_off", "stay": {"usd": 0, "cacheReadTokens": 0, "cacheWriteTokens": 0, "uncachedInputTokens": 0, "outputTokens": 2048}, "selected": {"usd": 0, "cacheReadTokens": 0, "cacheWriteTokens": 0, "uncachedInputTokens": 0, "outputTokens": 2048}}

@@ -1,0 +1,168 @@
+{
+    "schema_version": 1,
+    "id": "b14e9188-d588-48b0-bf9b-8dbfc532f033",
+    "task_name": "swe-rebench/nesquena__hermes-webui-330_interface",
+    "trial_name": "nesquena__hermes-webui-330_inter__sE3uGA5",
+    "trial_uri": "file://<PROJECT_ROOT>/runs/final-v2/B-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__sE3uGA5",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "nesquena__hermes-webui-330_interface",
+        "ref": "sha256:32fa6f55229e4a29a0ce24d823a9f7b21340d731031334428d730be44b668444"
+    },
+    "source": null,
+    "task_checksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/nesquena__hermes-webui-330_interface",
+            "ref": "sha256:32fa6f55229e4a29a0ce24d823a9f7b21340d731031334428d730be44b668444",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nesquena__hermes-webui-330_inter__sE3uGA5",
+        "trials_dir": "<PROJECT_ROOT>/runs/final-v2/B-nesquena__hermes-webui-330_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "copperline_harbor.evaluation:CopperlineEvaluationPi",
+            "model_name": "copperline-local/gpt-oss:20b",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1800.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0",
+                "skip_install": false,
+                "configuration": "B",
+                "parameters": {
+                    "version": "1",
+                    "access": "local-ollama-only",
+                    "cashBudgetUsd": 0,
+                    "sequentialResidency": true,
+                    "concurrentTrials": 1,
+                    "samples": 1,
+                    "automaticRetries": 0,
+                    "contextTokens": 16384,
+                    "maxOutputTokens": 2048,
+                    "maxRequestsPerTask": 128,
+                    "taskTimeoutSeconds": 1800,
+                    "configurationOrder": [
+                        "A",
+                        "B",
+                        "Best"
+                    ],
+                    "configurations": {
+                        "A": {
+                            "model": "qwen3.8:27b",
+                            "routing": false,
+                            "effort": "high"
+                        },
+                        "B": {
+                            "model": "gpt-oss:20b",
+                            "routing": false,
+                            "effort": "low"
+                        },
+                        "Best": {
+                            "initialModel": "qwen3.8:27b",
+                            "routing": true,
+                            "engine": "signals"
+                        }
+                    },
+                    "scopeSource": "independent workspace file inventory; task prose cannot supply scope",
+                    "limitations": [
+                        "16K context and 2048-token response cap are common to all configurations",
+                        "Local Qwen native reasoning is binary; Pi high maps to think:true",
+                        "No claim that local hosting satisfies official provider/price rules before coordinator approval"
+                    ]
+                },
+                "fixture": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f49643ec-8da8-44f4-a3b5-28a0918092f8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "copperline-evaluation-pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "copperline-local/gpt-oss:20b",
+            "provider": null
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "NonZeroAgentExitCodeError",
+        "exception_message": "Command failed (exit 1): if [ -s \"$HOME/.nvm/nvm.sh\" ]; then . \"$HOME/.nvm/nvm.sh\"; fi; node -e 'const fs=require(\"fs\");let n=0;const t=setInterval(()=>{if(fs.existsSync('\"'\"'/logs/agent/copperline/startup-error.json'\"'\"'))process.exit(1);if(fs.existsSync('\"'\"'/logs/agent/copperline/ready'\"'\"')){clearInterval(t);process.exit(0);}if(++n>400)process.exit(1);},50);'\nstdout: None\nstderr: None",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 614, in run\n    await self._prepare()\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 664, in _prepare\n    await self._setup_agent()\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 1931, in _setup_agent\n    await asyncio.wait_for(\n    ...<2 lines>...\n    )\n  File \"<PROJECT_ROOT>/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/asyncio/tasks.py\", line 514, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1197, in setup\n    await self.configure(environment)\n  File \"<PROJECT_ROOT>/copperline_harbor/evaluation.py\", line 53, in configure\n    await self.exec_as_agent(environment,command='node -e '+shlex.quote(wait))\n  File \"<PROJECT_ROOT>/copperline_harbor/evaluation.py\", line 25, in exec_as_agent\n    return await super().exec_as_agent(environment,command=bootstrap+command,env=env,cwd=cwd,timeout_sec=timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"<PROJECT_ROOT>/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): if [ -s \"$HOME/.nvm/nvm.sh\" ]; then . \"$HOME/.nvm/nvm.sh\"; fi; node -e 'const fs=require(\"fs\");let n=0;const t=setInterval(()=>{if(fs.existsSync('\"'\"'/logs/agent/copperline/startup-error.json'\"'\"'))process.exit(1);if(fs.existsSync('\"'\"'/logs/agent/copperline/ready'\"'\"')){clearInterval(t);process.exit(0);}if(++n>400)process.exit(1);},50);'\nstdout: None\nstderr: None\n",
+        "occurred_at": "2026-12-11T17:14:16.421316Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-11T17:11:37.303480Z",
+    "finished_at": "2026-12-11T17:14:27.577626Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T17:11:37.423630Z",
+        "finished_at": "2026-12-11T17:11:41.879546Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T17:11:41.879635Z",
+        "finished_at": "2026-12-11T17:14:16.415732Z"
+    },
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

@@ -1,0 +1,22 @@
+# Failures and prediction scoring
+
+No official held-out task has started. The frozen pre-run predictions are P1=0.05, P2=0.15 and P3=0.02. Outcomes and Brier score are **unscored**, with coverage 0/3. The authored development smokes and deliberately injected missing-file errors predate this prediction window and are not prediction hits.
+
+## Development/integration issues retained as evidence
+
+- Earlier Harbor setup failures and unsupported Docker Desktop dynamic egress controls remain in reports/harbor-smoke and KNOWN_GAPS.md. Offline fixtures use explicit static network_mode:none; this does not prove official task network policies will work on this host.
+- Initial A/B/Best adapter validation rejected undeclared custom option fields. The adapter now supplies a PiOptions-derived schema. This was an authored fixture setup error, not a held-out or provider failure. The launch records are retained; no real inference was involved.
+- The privacy scrub initially also changed a synthetic address expectation and placeholder test port. The unit case was corrected to use generated synthetic addresses and a generic fixture port, with no private server value retained.
+
+The official runner stores first-attempt raw Harbor exceptions, verifier outcomes, native request failures and usage receipts. It stops on missing accounting, verifier or cleanup evidence instead of silently retrying. Every task_started record is retained, and resume does not re-run an already started pair. Pending or ambiguous prediction outcomes stay unknown. Review causal evidence before assigning an occurrence to P1/P2/P3; a generic 401 or 429 alone is insufficient. Compute the mean of (p-y)^2 only for fully resolved outcomes, report coverage, and do not claim a complete three-event score until the evaluation window is complete.
+
+## Official infrastructure setup failure, final-v1
+The first A environment built successfully but adapter configure could not find NVM-installed Pi in a fresh shell PATH. No agent execution, inference request or verifier outcome occurred. The original trial and ledger are retained under runs/final-v1. This is an adapter bootstrap failure, not a model pass/fail or a P1/P2/P3 hit. The correction loads the existing NVM environment before each adapter exec; it does not change model, policy, prompt/task data or resource limits. The full comparable matrix will run under final-v2. This setup failure is explicitly excluded from model-performance counts and must remain visible alongside them. Prediction probabilities and their original pre-evaluation commit are unchanged.
+
+## In-progress official matrix, final-v2
+All five A first attempts have verifier outcomes: one pass (FuseSoC) and four failures. Three A attempts have incomplete gateway accounting; their raw native counts remain available but the runner's reconciled totals exclude an incomplete receipt. These accounting limitations do not erase verifier outcomes or establish savings. No policy, context, output or task limits were changed after observing results, and no model-performance attempt was repeated. Full metrics and traces are retained in runs/final-v2 and traces/final-v2.
+
+B's first environment startup failed before inference or verifier execution because the existing private SSH tunnel was no longer reachable. The startup failure and failed cleanup-status record are retained. Host metadata requests also failed; passwordless SSH recovery was unavailable. Execution is blocked until the user restores the authenticated tunnel and metadata/residency are verified. No alternate provider or paid fallback was used. A later infrastructure-only replacement, if performed, must be separately labeled and must not overwrite this record. Prediction outcomes and Brier coverage remain unresolved while the matrix is incomplete.
+
+## Second private connection interruption
+B completed all five task outcomes, including the separately retained infrastructure-only Hermes replacement. Best completed Hermes and pyinfra with verifier reward zero. Best Copier failed setup before agent execution or inference, with no cleanup evidence; its task wall timestamp spans a long host interruption and is not an inference latency measurement. Private version and residency metadata are unreachable again. Execution stopped before the remaining tasks; no paid fallback or performance retry was used. Residency must be independently verified after reconnection before continuing.

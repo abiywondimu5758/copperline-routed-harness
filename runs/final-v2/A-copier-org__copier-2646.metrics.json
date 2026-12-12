@@ -1,0 +1,56 @@
+{
+  "configuration": "A",
+  "taskId": "copier-org__copier-2646",
+  "integrityComplete": true,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": true,
+  "inputTokens": 132262,
+  "outputTokens": 3925,
+  "cachedInputTokens": 122520,
+  "uncachedInputTokens": 9742,
+  "cacheHitRate": 0.9263431673496545,
+  "paidApiCostUsd": 0,
+  "paidApiCostBreakdown": {
+    "uncachedInput": 0,
+    "cachedInput": 0,
+    "cacheWrite": 0,
+    "output": 0
+  },
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    17625,
+    4497,
+    6914,
+    7190,
+    9749,
+    21033,
+    7453,
+    5778,
+    11324,
+    5697,
+    6497,
+    4292,
+    9023,
+    5325,
+    5218,
+    10934
+  ],
+  "medianLlmCallSeconds": 7.052,
+  "taskWallSeconds": 497.833272,
+  "agentWallSeconds": 292.687098,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "qwen3.8:27b": 16
+  },
+  "rawJob": "runs/final-v2/A-copier-org__copier-2646",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "ca0e682c932402fed7283989daada40c9ad8980787841afec7d7a492d0427f32"
+}
