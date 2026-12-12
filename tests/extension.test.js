@@ -23,8 +23,12 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
       sessionManager:{getBranch:()=>[]},abort:()=>{aborted=true;},waitForIdle:async()=>{}};
     hooks.session_start({},ctx);
     const prompt=hooks.before_agent_start({systemPrompt:'Original instructions'},ctx);
-    assert.ok(prompt.systemPrompt.startsWith('Original instructions'));
-    assert.match(prompt.systemPrompt,/repository-scoped searches/);
+    assert.equal(prompt,undefined);
+    const messages=[{role:'toolResult',content:[{type:'text',text:'x'.repeat(50000)}]}];
+    const before=JSON.stringify(messages);
+    assert.equal(hooks.context({messages}),undefined);
+    assert.equal(JSON.stringify(messages),before);
+    assert.equal(await hooks.agent_before_settle({outcome:'completed',context:{canContinue:true}},ctx),undefined);
     const shell={toolName:'bash',input:{command:'sleep 500'}};
     hooks.tool_call(shell,ctx);assert.equal(shell.input.timeout,30);
     const oversized={toolName:'bash',input:{command:'sleep 500',timeout:1800}};
@@ -36,7 +40,7 @@ test('adapter selects at turn boundary, records actual usage, and pins on off co
     hooks.turn_end({message:{role:'assistant',provider:'offline',model:'frontier',usage:{input:20,cacheRead:0,cacheWrite:0,output:5},stopReason:'stop'}},ctx);
     hooks.agent_end({},ctx);
     const boundary=await hooks.agent_before_settle({outcome:'completed',context:{canContinue:false}},ctx);
-    assert.equal(boundary.continue,true);assert.match(boundary.entries[0].content,/trusted check failed/);
+    assert.equal(boundary,undefined);
     await commands.route.handler('off',ctx);
     const rows=fs.readFileSync(trace,'utf8').trim().split('\n').map(JSON.parse);
     assert.ok(rows.some(r=>r.kind==='extension_loaded'));

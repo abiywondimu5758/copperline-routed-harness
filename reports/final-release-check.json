@@ -1,0 +1,36 @@
+{
+  "originalFrozenFilesVerifiedAgainstSource": 548,
+  "packagedOriginalFilesUnchanged": 533,
+  "intentionallyOmittedAuthFiles": [
+    "runs/final-v2/Best-olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__aySvomU/agent/copperline/auth.json",
+    "runs/final-v2/A-sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__cEUK9cW/agent/copperline/auth.json",
+    "runs/final-v2/Best-pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__QHVnTse/agent/copperline/auth.json",
+    "runs/final-v2/B-sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__os7p42u/agent/copperline/auth.json",
+    "runs/final-v2/Best-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__7GUadce/agent/copperline/auth.json",
+    "runs/final-v2/A-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__k7cHNGo/agent/copperline/auth.json",
+    "runs/final-v2/A-copier-org__copier-2646/copier-org__copier-2646__LoakSL5/agent/copperline/auth.json",
+    "runs/final-v2/A-olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__3HBwxdo/agent/copperline/auth.json",
+    "runs/final-v2/B-copier-org__copier-2646/copier-org__copier-2646__YHBDZWk/agent/copperline/auth.json",
+    "runs/final-v2/A-pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__kggMnwq/agent/copperline/auth.json",
+    "runs/final-v2/B-olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__pvzpyWe/agent/copperline/auth.json",
+    "runs/final-v2/B-pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__dLVgBeK/agent/copperline/auth.json",
+    "runs/final-v2-infrastructure-replacement/B-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__EKwroqz/agent/copperline/auth.json",
+    "runs/final-v2-best-setup-recovery/Best-copier-org__copier-2646/copier-org__copier-2646__uARsJMc/agent/copperline/auth.json",
+    "runs/final-v2-best-ytmusic-setup-recovery/Best-sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__uMoTDZu/agent/copperline/auth.json"
+  ],
+  "preRunPredictionsAndHeldoutUnchanged": true,
+  "nodeTests": {
+    "passed": 43,
+    "failed": 0
+  },
+  "inferenceDuringPackaging": 0,
+  "paidApiSpendDuringPackagingUsd": 0,
+  "releaseContextDefault": "Pi-owned; experimental transformations opt-in",
+  "v2Label": "partial; 7 recorded metrics",
+  "v1HistoricalBlobsUnchanged": 460,
+  "offlineHarborFixture": {
+    "passed": 3,
+    "realInference": false,
+    "heldoutTasks": 0
+  }
+}

@@ -12,8 +12,8 @@
         "output": 0
       },
       "cacheHitRate": 0.0,
-      "medianLlmCallSeconds": 0.002,
-      "medianTaskWallSeconds": 15.727751,
+      "medianLlmCallSeconds": 0.003,
+      "medianTaskWallSeconds": 16.472435,
       "switchCount": 0,
       "physicalModelSwitchCount": 0,
       "passed": 1,
@@ -29,10 +29,10 @@
           "passed": true,
           "exceptionType": null,
           "accountingComplete": true,
-          "inputTokens": 1000,
-          "outputTokens": 100,
+          "inputTokens": 600,
+          "outputTokens": 60,
           "cachedInputTokens": 0,
-          "uncachedInputTokens": 1000,
+          "uncachedInputTokens": 600,
           "cacheHitRate": 0.0,
           "paidApiCostUsd": 0,
           "paidApiCostBreakdown": {
@@ -45,31 +45,27 @@
           "llmCallLatenciesMs": [
             4,
             2,
-            2,
-            2,
-            2,
-            2,
             3,
+            4,
             3,
-            1,
-            2
+            3
           ],
-          "medianLlmCallSeconds": 0.002,
-          "taskWallSeconds": 15.727751,
-          "agentWallSeconds": 1.352506,
+          "medianLlmCallSeconds": 0.003,
+          "taskWallSeconds": 16.472435,
+          "agentWallSeconds": 1.500989,
           "switchCount": 0,
           "physicalModelSwitchCount": 0,
           "freshContextAssignments": 1,
           "modelMix": {
-            "qwen3.8:27b": 10
+            "qwen3.8:27b": 6
           },
-          "rawJob": "reports/harbor-matrix-fixture-20261212-121533/fixture-A",
+          "rawJob": "reports/harbor-matrix-fixture-20261212-161210/fixture-A",
           "cleanup": {
             "status": "passed",
             "ownedModelsReleased": true,
             "apiCashSpendUsd": 0
           },
-          "rawResultSha256": "f5a49c033a089ae4826b444276a6bd95f4c5be7033060e2f61d3c87704fccc43"
+          "rawResultSha256": "dff05acd817ede475861b17de698bac4d9e928526d0d07aae316e71016f105c9"
         }
       ]
     },
@@ -81,8 +77,8 @@
         "output": 0
       },
       "cacheHitRate": 0.0,
-      "medianLlmCallSeconds": 0.002,
-      "medianTaskWallSeconds": 15.650637,
+      "medianLlmCallSeconds": 0.003,
+      "medianTaskWallSeconds": 15.871348,
       "switchCount": 0,
       "physicalModelSwitchCount": 0,
       "passed": 1,
@@ -98,10 +94,10 @@
           "passed": true,
           "exceptionType": null,
           "accountingComplete": true,
-          "inputTokens": 1000,
-          "outputTokens": 100,
+          "inputTokens": 600,
+          "outputTokens": 60,
           "cachedInputTokens": 0,
-          "uncachedInputTokens": 1000,
+          "uncachedInputTokens": 600,
           "cacheHitRate": 0.0,
           "paidApiCostUsd": 0,
           "paidApiCostBreakdown": {
@@ -112,33 +108,29 @@
           },
           "priceBasis": "zero local API prices; hardware/electricity excluded",
           "llmCallLatenciesMs": [
-            4,
-            2,
-            2,
-            2,
-            2,
-            3,
-            3,
+            45,
             3,
             2,
-            2
+            24,
+            3,
+            3
           ],
-          "medianLlmCallSeconds": 0.002,
-          "taskWallSeconds": 15.650637,
-          "agentWallSeconds": 1.352305,
+          "medianLlmCallSeconds": 0.003,
+          "taskWallSeconds": 15.871348,
+          "agentWallSeconds": 1.412349,
           "switchCount": 0,
           "physicalModelSwitchCount": 0,
           "freshContextAssignments": 1,
           "modelMix": {
-            "gpt-oss:20b": 10
+            "gpt-oss:20b": 6
           },
-          "rawJob": "reports/harbor-matrix-fixture-20261212-121533/fixture-B",
+          "rawJob": "reports/harbor-matrix-fixture-20261212-161210/fixture-B",
           "cleanup": {
             "status": "passed",
             "ownedModelsReleased": true,
             "apiCashSpendUsd": 0
           },
-          "rawResultSha256": "9df4f7b7a4034ce192d9afca0524c63569e758889590b58f3acf2386620e95f3"
+          "rawResultSha256": "86b8ef22c24e05867b8dbca66a9f83a26fd34bff082a356edcc7ff2b30ef5c18"
         }
       ]
     },
@@ -150,8 +142,8 @@
         "output": 0
       },
       "cacheHitRate": 0.0,
-      "medianLlmCallSeconds": 0.003,
-      "medianTaskWallSeconds": 15.607713,
+      "medianLlmCallSeconds": 0.0035,
+      "medianTaskWallSeconds": 15.923526,
       "switchCount": 0,
       "physicalModelSwitchCount": 2,
       "passed": 1,
@@ -167,10 +159,10 @@
           "passed": true,
           "exceptionType": null,
           "accountingComplete": true,
-          "inputTokens": 1000,
-          "outputTokens": 100,
+          "inputTokens": 600,
+          "outputTokens": 60,
           "cachedInputTokens": 0,
-          "uncachedInputTokens": 1000,
+          "uncachedInputTokens": 600,
           "cacheHitRate": 0.0,
           "paidApiCostUsd": 0,
           "paidApiCostBreakdown": {
@@ -181,34 +173,30 @@
           },
           "priceBasis": "zero local API prices; hardware/electricity excluded",
           "llmCallLatenciesMs": [
-            5,
+            50,
             3,
             3,
-            2,
-            38,
             4,
-            3,
-            3,
-            2,
-            3
+            4,
+            2
           ],
-          "medianLlmCallSeconds": 0.003,
-          "taskWallSeconds": 15.607713,
-          "agentWallSeconds": 1.435685,
+          "medianLlmCallSeconds": 0.0035,
+          "taskWallSeconds": 15.923526,
+          "agentWallSeconds": 1.445129,
           "switchCount": 0,
           "physicalModelSwitchCount": 2,
           "freshContextAssignments": 1,
           "modelMix": {
-            "qwen3.8:27b": 5,
-            "gpt-oss:20b": 5
+            "qwen3.8:27b": 3,
+            "gpt-oss:20b": 3
           },
-          "rawJob": "reports/harbor-matrix-fixture-20261212-121533/fixture-Best",
+          "rawJob": "reports/harbor-matrix-fixture-20261212-161210/fixture-Best",
           "cleanup": {
             "status": "passed",
             "ownedModelsReleased": true,
             "apiCashSpendUsd": 0
           },
-          "rawResultSha256": "f433fa7583d848de508f96302f40ed0a08b1a517575a2763f3e997abac644b8e"
+          "rawResultSha256": "44de01d010983005c404b41698ebd96dc1feb50fece8cf63f3a62f1a5a86f426"
         }
       ]
     }
@@ -217,5 +205,5 @@
   "status": "passed",
   "realInference": false,
   "network": "all task containers network_mode:none",
-  "job": "reports/harbor-matrix-fixture-20261212-121533"
+  "job": "reports/harbor-matrix-fixture-20261212-161210"
 }

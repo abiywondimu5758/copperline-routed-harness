@@ -1,0 +1,53 @@
+{
+  "configuration": "A",
+  "taskId": "sigma67__ytmusicapi-909_interface",
+  "integrityComplete": true,
+  "reward": 0.0,
+  "passed": false,
+  "exceptionType": null,
+  "accountingComplete": true,
+  "inputTokens": 74937,
+  "outputTokens": 5241,
+  "cachedInputTokens": 33009,
+  "uncachedInputTokens": 41928,
+  "cacheHitRate": 0.4404900116097522,
+  "paidApiCostUsd": 0,
+  "paidApiCostBreakdown": {
+    "uncachedInput": 0,
+    "cachedInput": 0,
+    "cacheWrite": 0,
+    "output": 0
+  },
+  "priceBasis": "zero local API prices; hardware/electricity excluded",
+  "llmCallLatenciesMs": [
+    18749,
+    8021,
+    16230,
+    5567,
+    15830,
+    7829,
+    14622,
+    23444,
+    19754,
+    19733,
+    13954,
+    17958
+  ],
+  "medianLlmCallSeconds": 16.03,
+  "taskWallSeconds": 396.912383,
+  "agentWallSeconds": 193.521673,
+  "switchCount": 0,
+  "physicalModelSwitchCount": 0,
+  "freshContextAssignments": 0,
+  "modelMix": {
+    "qwen3.8:27b": 12
+  },
+  "rawJob": "runs/post-development-v2/A-sigma67__ytmusicapi-909_interface",
+  "cleanup": {
+    "status": "passed",
+    "ownedModelsReleased": true,
+    "apiCashSpendUsd": 0
+  },
+  "rawResultSha256": "6d37b1806e16eb01fcc10fff8e19688e19e8cbf4a29f5b8b652676c08e7ce567",
+  "evaluationLabel": "post-development-v2; prior held-out exposure"
+}

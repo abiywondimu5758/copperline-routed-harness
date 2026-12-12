@@ -1,0 +1,16 @@
+# Final brief and rubric check
+
+| Requirement / rubric | Included evidence | Assessment |
+|---|---|---|
+| Switch economics 15% | quotes, receipts, policy, JSONL traces | Mechanism present; incomplete original usage and no demonstrated savings |
+| Policy and swappable engines 15% | POLICY.md, policy files, signals/conservative engines, tests | Present; local-provider exception user-reported |
+| Context integrity 10% | release defaults, subtask specs, Pi hooks | Parent transformations disabled by default; older development results used experimental transformations |
+| Results integrity 20% | original 15 outcomes, five exact IDs, raw verifier jobs, selected replacement manifest | Completed original matrix preserved; v1 separate; v2 explicitly partial |
+| Predictions 10% | unchanged pre-run predictions, Git bundle, FAILURES.md | Partial Brier 0.7225, coverage 1/3; full score unavailable |
+| Calibrated claims 15% | CLAIMS.md, KNOWN_GAPS.md | Weak results and unknowns disclosed |
+| Explanation 10% | DESIGN.md, MEMO.md, /route | Documentation present; measured Best quality matches A only |
+| Ownership 5% | source, tests, history, adapter and development artifacts | Reproducibility evidence supplied; no guarantee of rubric score |
+| Mandatory documents | README, POLICY, DESIGN, HELDOUT, RESULTS, PREDICTIONS, FAILURES, CLAIMS, KNOWN_GAPS, MEMO | Included |
+| Repository URL + final commit | Git bundle and FINAL-COMMIT.txt | Commit included; remote URL still requires user publication |
+
+This is an honest deadline package, not a claim that all brief goals or rubric maxima are achieved. No submission or publication was performed.

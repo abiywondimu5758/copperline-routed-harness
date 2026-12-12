@@ -95,9 +95,10 @@ export default function extension(pi) {
   pi.on('before_agent_start',event=>{
     if(!first && !haltReason) reset();
     verification=new VerificationGuard();lastTruncated=false;
-    return {systemPrompt:(event.systemPrompt??'')+'\n\n'+developmentGuidance};
+    if(config.experimentalCodingGuidance===true)return {systemPrompt:(event.systemPrompt??'')+'\n\n'+developmentGuidance};
   });
   pi.on('context',event=>{
+    if(config.experimentalContextProjection!==true)return;
     const result=boundedContext(event.messages);
     if(result.trimmed)write({kind:'context_projection',task,trimmedTextBlocks:result.trimmed,fullSessionPreserved:true});
     return {messages:result.messages};
@@ -120,8 +121,8 @@ export default function extension(pi) {
     // Pi owns prompt/history. Conservative character approximation includes system and
     // serialized messages; tool serialization overhead is NOT an exact token count.
     const branch=ctx.sessionManager.getBranch().filter(e=>e.type==='message').map(e=>e.message);
-    const approximate=estimateContextTokens(ctx.getSystemPrompt(),branch);
-    const prefixTokens=local?approximate:(ctx.getContextUsage()?.tokens ?? approximate);
+    const approximate=config.experimentalContextProjection===true?estimateContextTokens(ctx.getSystemPrompt(),branch):Math.ceil((ctx.getSystemPrompt().length+JSON.stringify(branch.map(m=>({role:m.role,content:m.content}))).length)/3);
+    const prefixTokens=config.experimentalContextProjection===true&&local?approximate:(ctx.getContextUsage()?.tokens ?? approximate);
     if(local&&prefixTokens+(config.outputForecastTokens??2048)>16384){haltReason='local_context_forecast_exceeds_16k';write({kind:'context_stop',task,reason:haltReason,estimatedPrefixTokens:prefixTokens});ctx.abort();return;}
     const d=router.decide({paths:config.scopeEvidencePaths??config.trustedPaths,prefixTokens:Math.ceil(prefixTokens),newInputTokens:0,outputTokens:config.outputForecastTokens??512,
       prefixEstimateMethod:'Pi context usage or conservative chars/3 fallback; tools may add overhead'});
@@ -191,6 +192,7 @@ export default function extension(pi) {
   pi.on('agent_end',()=>{if(router.decisions.length)write(report());});
   pi.on('agent_settled',()=>{if(router.decisions.length)write(report());});
   pi.on('agent_before_settle',async event=>{
+    if(config.experimentalVerificationContinuations!==true)return;
     let acceptanceFailure='';
     if(event.outcome==='completed'&&!haltReason&&config.acceptanceChecks?.length){
       for(const check of config.acceptanceChecks){
