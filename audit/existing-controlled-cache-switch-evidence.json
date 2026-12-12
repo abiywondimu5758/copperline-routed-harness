@@ -1,0 +1,15 @@
+{
+  "cohort": "Authored controlled real-model development; not shared held-out comparison",
+  "calls": 10,
+  "inputTokens": 14995,
+  "cachedInputTokens": 9124,
+  "observedInputCacheReadRatio": 0.6084694898299433,
+  "modelLoadSeconds": 52.575690226,
+  "taskWallSeconds": 100.89365891599999,
+  "modelLoadFractionOfWall": 0.5211000452443935,
+  "switchTurnMedianSeconds": 17.467,
+  "nonSwitchTurnMedianSeconds": 3.19,
+  "source": "reports/local-adaptive-smoke-20261211T125341Z/results/run/runtime/parent.jsonl",
+  "sourceSha256": "11ab5d2120f9bf07895086627431a68902d4f08fbd4ea760b7848bd5758740b1",
+  "causalSavingsClaim": false
+}

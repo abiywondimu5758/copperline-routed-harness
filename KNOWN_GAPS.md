@@ -44,3 +44,7 @@ The manual install command now persists registration in a dedicated named volume
 ## Follow-up: pinned default-effort source check
 
 A network-disabled source inspection found Pi 1.8.0 defaults.js sets DEFAULT_THINKING_LEVEL to medium and sdk.js uses that fallback when no setting overrides it. Recorded A explicitly uses high, so the declared label is not the Pi fallback. However, an offline equality assertion shows this local Qwen gateway encodes medium and high as identical native requests with think:true for identical messages/options. Evidence: audit/default-effort-source-check.json. This narrows the baseline concern to declared/configuration conformance and upstream setting assumptions; it is not evidence of a newly run default-effort benchmark or proof of identical stochastic outcomes.
+
+## Deadline-limited recovery update
+
+Six omitted native-count records were recovered separately, totaling 66,466 input and 5,244 output tokens. One retained request record still has unknown counts. Empty/missing journals and whether every dispatched request was captured remain separate evidence limitations. This is not a replacement of original completeness flags, and does not repair unobserved cache partitions. The observed controlled-run cache ratio and loading share are now extracted with source hashes. No new independent calibration, effort experiment, compaction experiment or paid-price run was executed.

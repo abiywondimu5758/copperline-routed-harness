@@ -49,3 +49,5 @@ For A and Best, the observed deployment API fee divided by one passed task is $0
 ## Why unknown partitions are not silently filled
 
 A partial request subtotal can be useful for debugging but cannot support a complete cache-hit denominator. Similarly, an observed zero local fee does not determine how many tokens were generated. The accounting supplement therefore keeps deployment fee facts separate from provider-usage completeness. Detailed request identity, seal behavior and failure attribution are described in [docs/ACCOUNTING-AND-FAILURES.md](docs/ACCOUNTING-AND-FAILURES.md).
+
+Deadline-limited evidence recovery: [FAST-EVIDENCE-RECOVERY.md](FAST-EVIDENCE-RECOVERY.md). Six omitted requests have recoverable native counts in a separate reconstruction; original metrics remain unchanged. Recorded-journal completeness does not establish complete capture of every upstream request.

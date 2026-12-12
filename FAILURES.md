@@ -17,3 +17,5 @@ The retained failed experiments matter because they distinguish an actual invest
 ## Current scoring ledger and bounds
 
 Current outcome records are in evaluation/prediction-outcomes.json, separate from the immutable pre-run JSON. P2 is positive; P1 and P3 remain unresolved under their exact evidence rules. A complete score is unavailable. If both unresolved events were negative the full Brier would be 0.2418; if both were positive it would be 0.8618. These are hypothetical sensitivity bounds, not measured scores. Completing the calculation requires evidence, not assigning convenient outcomes.
+
+Deadline-limited evidence recovery: [FAST-EVIDENCE-RECOVERY.md](FAST-EVIDENCE-RECOVERY.md). Six omitted requests have recoverable native counts in a separate reconstruction; original metrics remain unchanged. Recorded-journal completeness does not establish complete capture of every upstream request.
